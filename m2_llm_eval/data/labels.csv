@@ -1,0 +1,26 @@
+id,human_correct,note
+Q001,1,churn 0.62% matches RPT-2025-09
+Q004,1,churn 1.79% matches RPT-2024-08
+Q007,1,churn 0.8% matches RPT-2025-06
+Q010,0,refused but the number exists in the corpus (retrieval miss)
+Q013,1,churn 0.95% matches RPT-2025-06
+Q016,1,churn 0.86% matches RPT-2025-02
+Q019,0,refused but the number exists in the corpus (retrieval miss)
+Q022,1,churn 1.84% matches RPT-2025-01
+Q024,1,health score 40 matches KPI-HEALTH-SCORE
+Q027,1,99.9% availability target matches KPI-SLA-AVAIL
+Q030,1,8% discount limit matches POL-DISCOUNT
+Q033,1,2 contacts per quarter matches POL-CONTACT
+Q036,1,180 days notice matches POL-NOTICE
+Q039,1,48 months matches SEG-PUBLIC
+Q042,1,45 days lead time matches PRD-FIBER
+Q045,1,Price-lock 24 months matches CMP-01
+Q048,1,uplift 15.2pp matches CMP-04
+Q051,1,Dedicated account manager matches CMP-07
+Q054,1,uplift 21.8pp matches CMP-10
+Q055,1,0.42% for June 2024 Public Sector matches RPT-2024-06
+Q058,1,0.67% for Dec 2024 Large Enterprise matches RPT-2024-12
+Q061,1,2.05% for June 2025 SME matches RPT-2025-06
+Q063,1,correct refusal - Moroccan subsidiary is not in the corpus
+Q066,1,correct refusal
+Q069,1,correct refusal

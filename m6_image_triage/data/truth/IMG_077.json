@@ -1,0 +1,11 @@
+{
+ "image": "IMG_077",
+ "kind": "pole",
+ "defects": [
+  "graffiti",
+  "rust",
+  "vegetation"
+ ],
+ "severity": 4,
+ "needs_visit": 1
+}

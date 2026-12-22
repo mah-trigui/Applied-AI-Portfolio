@@ -1,0 +1,24 @@
+{
+  "doc_type": "invoice",
+  "invoice_number": "INV-2025-6627",
+  "date": "2025-12-15",
+  "supplier": "OptiLink Systems GmbH",
+  "po_number": "PO-723",
+  "line_items": [
+    {
+      "description": "FTTH drop cable 200m",
+      "quantity": 37,
+      "unit_price": 48.5
+    },
+    {
+      "description": "ONT terminal",
+      "quantity": 34,
+      "unit_price": 61.75
+    }
+  ],
+  "total_excl_vat": 3894.0,
+  "vat": 778.8,
+  "grand_total": 4672.8,
+  "payment_terms_days": 60,
+  "currency": "EUR"
+}

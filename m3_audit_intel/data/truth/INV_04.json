@@ -1,0 +1,19 @@
+{
+  "doc_type": "invoice",
+  "invoice_number": "INV-2025-8424",
+  "date": "2025-06-10",
+  "supplier": "NorthWind Civils SA",
+  "po_number": "PO-913",
+  "line_items": [
+    {
+      "description": "Microduct 10/8mm 500m",
+      "quantity": 35,
+      "unit_price": 210.0
+    }
+  ],
+  "total_excl_vat": 7350.0,
+  "vat": 1470.0,
+  "grand_total": 8820.0,
+  "payment_terms_days": 60,
+  "currency": "EUR"
+}

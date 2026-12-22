@@ -1,0 +1,12 @@
+# Settings template. Save a copy named ".env" in the repo root and fill it in.
+# Never commit the real file.
+OPENROUTER_API_KEY=
+GROQ_API_KEY=
+
+# provider:model
+GEN_MODEL=openrouter:nvidia/nemotron-3.5-lightning:free
+STRONG_MODEL=openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+JUDGE_MODEL=openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+
+# Optional local model (CPU, nothing leaves the machine)
+LOCAL_MODEL=local:Qwen/Qwen2.5-0.5B-Instruct

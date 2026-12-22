@@ -1,0 +1,10 @@
+{
+  "doc_type": "expense",
+  "claim_ref": "EXP-6878",
+  "date": "2025-11-13",
+  "submitted_by": "S. Bello",
+  "category": "toll",
+  "amount": 93.67,
+  "approved": true,
+  "returned_to": null
+}

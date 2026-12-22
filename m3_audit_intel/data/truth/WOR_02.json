@@ -1,0 +1,12 @@
+{
+  "doc_type": "workorder",
+  "work_order": "WO-25-22267",
+  "date": "2025-05-16",
+  "technician": "R. Fischer",
+  "region": "North",
+  "status": "partial",
+  "homes_planned": 27,
+  "homes_passed": 22,
+  "labour_hours": 9.0,
+  "issues": "Access denied to one building"
+}

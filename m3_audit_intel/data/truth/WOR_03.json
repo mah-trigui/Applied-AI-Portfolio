@@ -1,0 +1,12 @@
+{
+  "doc_type": "workorder",
+  "work_order": "WO-25-60566",
+  "date": "2025-11-12",
+  "technician": "J. Mornar",
+  "region": "West",
+  "status": "partial",
+  "homes_planned": 102,
+  "homes_passed": 101,
+  "labour_hours": 8.2,
+  "issues": null
+}

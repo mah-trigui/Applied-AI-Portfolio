@@ -1,0 +1,29 @@
+{
+  "doc_type": "invoice",
+  "invoice_number": "INV-2025-3028",
+  "date": "2025-04-21",
+  "supplier": "CablePro Iberia SL",
+  "po_number": "PO-696",
+  "line_items": [
+    {
+      "description": "Microduct 10/8mm 500m",
+      "quantity": 5,
+      "unit_price": 210.0
+    },
+    {
+      "description": "Splice closure 24F",
+      "quantity": 6,
+      "unit_price": 22.0
+    },
+    {
+      "description": "Street cabinet 12U",
+      "quantity": 28,
+      "unit_price": 340.0
+    }
+  ],
+  "total_excl_vat": 10702.0,
+  "vat": 2140.4,
+  "grand_total": 12842.4,
+  "payment_terms_days": 15,
+  "currency": "EUR"
+}

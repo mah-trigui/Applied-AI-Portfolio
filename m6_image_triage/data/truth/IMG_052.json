@@ -1,0 +1,10 @@
+{
+ "image": "IMG_052",
+ "kind": "cabinet",
+ "defects": [
+  "damage",
+  "vegetation"
+ ],
+ "severity": 4,
+ "needs_visit": 1
+}

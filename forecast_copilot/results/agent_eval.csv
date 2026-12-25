@@ -1,7 +1,0 @@
-id,question,tool_ok,grounded,turns,answer,error
-A1,How accurate were span forecasts in the North region overall?,True,True,2,"In the North region, span forecasts had a MAPE of 0.093, hour forecasts had a MAPE of 0.129, and the average bias was +42.5 hours.",
-A2,Estimate the labour hours needed for 60 new FTTH spans in the South.,True,True,1,"For 60 FTTH spans in the South, estimated labour hours are 484 (low), 569 (mid), and 672 (high), based on 12 historical region-months.",
-A3,What was the capacity gap in the East region in March 2025?,True,True,1,"In March 2025, the East region had a capacity gap of 63.0 hours, with 963.0 actual hours against 900.0 planned hours across 7 crews, averaging 137.6 hours per crew.",
-A4,What are the most common delay reasons in the West region?,True,True,1,"The most common delay reasons in the West region are crew shortage (4 occurrences), weather (1 occurrence), and third-party damage (1 occurrence).",
-A5,Compare planned vs actual hours in Metro-Central for June 2025.,True,True,1,"Planned hours were 547.5 and actual hours were 546.5 in Metro-Central for June 2025, resulting in a -1.0 hour gap. With 6 crews averaging 91.1 hours each, the variance aligns with the crew shortage delay reason.",
-A6,How many hours should we plan for 100 spans in North?,True,True,1,"For 100 spans in the North region, the planned labor-hour estimate ranges from 746 to 989 hours, based on 12 historical region-months.",

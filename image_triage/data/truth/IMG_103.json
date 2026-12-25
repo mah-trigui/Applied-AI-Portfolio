@@ -1,0 +1,9 @@
+{
+ "image": "IMG_103",
+ "kind": "pole",
+ "defects": [
+  "rust"
+ ],
+ "severity": 2,
+ "needs_visit": 0
+}

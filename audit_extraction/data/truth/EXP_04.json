@@ -1,0 +1,10 @@
+{
+  "doc_type": "expense",
+  "claim_ref": "EXP-7428",
+  "date": "2025-07-13",
+  "submitted_by": "A. Duarte",
+  "category": "parking",
+  "amount": 72.11,
+  "approved": true,
+  "returned_to": null
+}

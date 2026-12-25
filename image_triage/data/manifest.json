@@ -1,0 +1,1094 @@
+[
+ {
+  "image": "IMG_000",
+  "kind": "cabinet",
+  "defects": [
+   "rust"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_001",
+  "kind": "pole",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_002",
+  "kind": "cabinet",
+  "defects": [
+   "missing_door",
+   "vegetation"
+  ],
+  "severity": 5,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_003",
+  "kind": "pole",
+  "defects": [
+   "vegetation"
+  ],
+  "severity": 1,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_004",
+  "kind": "cabinet",
+  "defects": [
+   "damage",
+   "vegetation"
+  ],
+  "severity": 4,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_005",
+  "kind": "pole",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_006",
+  "kind": "cabinet",
+  "defects": [
+   "damage",
+   "rust",
+   "vegetation"
+  ],
+  "severity": 6,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_007",
+  "kind": "pole",
+  "defects": [
+   "graffiti",
+   "rust"
+  ],
+  "severity": 3,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_008",
+  "kind": "cabinet",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_009",
+  "kind": "pole",
+  "defects": [
+   "rust",
+   "rust"
+  ],
+  "severity": 4,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_010",
+  "kind": "cabinet",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_011",
+  "kind": "pole",
+  "defects": [
+   "rust"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_012",
+  "kind": "cabinet",
+  "defects": [
+   "rust"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_013",
+  "kind": "pole",
+  "defects": [
+   "rust",
+   "rust",
+   "vegetation"
+  ],
+  "severity": 5,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_014",
+  "kind": "cabinet",
+  "defects": [
+   "graffiti",
+   "vegetation"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_015",
+  "kind": "pole",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_016",
+  "kind": "cabinet",
+  "defects": [
+   "damage",
+   "rust"
+  ],
+  "severity": 5,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_017",
+  "kind": "pole",
+  "defects": [
+   "rust"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_018",
+  "kind": "cabinet",
+  "defects": [
+   "damage",
+   "missing_door"
+  ],
+  "severity": 7,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_019",
+  "kind": "pole",
+  "defects": [
+   "rust"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_020",
+  "kind": "cabinet",
+  "defects": [
+   "damage"
+  ],
+  "severity": 3,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_021",
+  "kind": "pole",
+  "defects": [
+   "rust",
+   "rust"
+  ],
+  "severity": 4,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_022",
+  "kind": "cabinet",
+  "defects": [
+   "damage",
+   "missing_door",
+   "vegetation"
+  ],
+  "severity": 8,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_023",
+  "kind": "pole",
+  "defects": [
+   "rust",
+   "rust"
+  ],
+  "severity": 4,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_024",
+  "kind": "cabinet",
+  "defects": [
+   "rust",
+   "vegetation"
+  ],
+  "severity": 3,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_025",
+  "kind": "pole",
+  "defects": [
+   "graffiti",
+   "rust"
+  ],
+  "severity": 3,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_026",
+  "kind": "cabinet",
+  "defects": [
+   "damage"
+  ],
+  "severity": 3,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_027",
+  "kind": "pole",
+  "defects": [
+   "graffiti",
+   "rust"
+  ],
+  "severity": 3,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_028",
+  "kind": "cabinet",
+  "defects": [
+   "graffiti"
+  ],
+  "severity": 1,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_029",
+  "kind": "pole",
+  "defects": [
+   "vegetation"
+  ],
+  "severity": 1,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_030",
+  "kind": "cabinet",
+  "defects": [
+   "rust"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_031",
+  "kind": "pole",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_032",
+  "kind": "cabinet",
+  "defects": [
+   "graffiti",
+   "missing_door",
+   "rust"
+  ],
+  "severity": 7,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_033",
+  "kind": "pole",
+  "defects": [
+   "graffiti"
+  ],
+  "severity": 1,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_034",
+  "kind": "cabinet",
+  "defects": [
+   "damage",
+   "graffiti",
+   "rust"
+  ],
+  "severity": 6,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_035",
+  "kind": "pole",
+  "defects": [
+   "graffiti",
+   "rust",
+   "vegetation"
+  ],
+  "severity": 4,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_036",
+  "kind": "cabinet",
+  "defects": [
+   "missing_door",
+   "rust",
+   "vegetation"
+  ],
+  "severity": 7,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_037",
+  "kind": "pole",
+  "defects": [
+   "rust"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_038",
+  "kind": "cabinet",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_039",
+  "kind": "pole",
+  "defects": [
+   "rust",
+   "rust",
+   "vegetation"
+  ],
+  "severity": 5,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_040",
+  "kind": "cabinet",
+  "defects": [
+   "damage",
+   "vegetation"
+  ],
+  "severity": 4,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_041",
+  "kind": "pole",
+  "defects": [
+   "rust",
+   "rust"
+  ],
+  "severity": 4,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_042",
+  "kind": "cabinet",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_043",
+  "kind": "pole",
+  "defects": [
+   "rust"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_044",
+  "kind": "cabinet",
+  "defects": [
+   "graffiti",
+   "missing_door"
+  ],
+  "severity": 5,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_045",
+  "kind": "pole",
+  "defects": [
+   "rust",
+   "vegetation"
+  ],
+  "severity": 3,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_046",
+  "kind": "cabinet",
+  "defects": [
+   "rust"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_047",
+  "kind": "pole",
+  "defects": [
+   "rust",
+   "rust"
+  ],
+  "severity": 4,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_048",
+  "kind": "cabinet",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_049",
+  "kind": "pole",
+  "defects": [
+   "graffiti",
+   "rust"
+  ],
+  "severity": 3,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_050",
+  "kind": "cabinet",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_051",
+  "kind": "pole",
+  "defects": [
+   "rust",
+   "rust"
+  ],
+  "severity": 4,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_052",
+  "kind": "cabinet",
+  "defects": [
+   "damage",
+   "vegetation"
+  ],
+  "severity": 4,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_053",
+  "kind": "pole",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_054",
+  "kind": "cabinet",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_055",
+  "kind": "pole",
+  "defects": [
+   "rust"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_056",
+  "kind": "cabinet",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_057",
+  "kind": "pole",
+  "defects": [
+   "vegetation"
+  ],
+  "severity": 1,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_058",
+  "kind": "cabinet",
+  "defects": [
+   "rust"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_059",
+  "kind": "pole",
+  "defects": [
+   "rust"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_060",
+  "kind": "cabinet",
+  "defects": [
+   "damage",
+   "graffiti"
+  ],
+  "severity": 4,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_061",
+  "kind": "pole",
+  "defects": [
+   "vegetation"
+  ],
+  "severity": 1,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_062",
+  "kind": "cabinet",
+  "defects": [
+   "damage",
+   "missing_door",
+   "vegetation"
+  ],
+  "severity": 8,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_063",
+  "kind": "pole",
+  "defects": [
+   "graffiti"
+  ],
+  "severity": 1,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_064",
+  "kind": "cabinet",
+  "defects": [
+   "graffiti"
+  ],
+  "severity": 1,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_065",
+  "kind": "pole",
+  "defects": [
+   "rust",
+   "vegetation"
+  ],
+  "severity": 3,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_066",
+  "kind": "cabinet",
+  "defects": [
+   "graffiti",
+   "missing_door"
+  ],
+  "severity": 5,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_067",
+  "kind": "pole",
+  "defects": [
+   "rust"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_068",
+  "kind": "cabinet",
+  "defects": [
+   "missing_door"
+  ],
+  "severity": 4,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_069",
+  "kind": "pole",
+  "defects": [
+   "rust",
+   "rust"
+  ],
+  "severity": 4,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_070",
+  "kind": "cabinet",
+  "defects": [
+   "missing_door"
+  ],
+  "severity": 4,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_071",
+  "kind": "pole",
+  "defects": [
+   "rust",
+   "vegetation"
+  ],
+  "severity": 3,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_072",
+  "kind": "cabinet",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_073",
+  "kind": "pole",
+  "defects": [
+   "graffiti"
+  ],
+  "severity": 1,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_074",
+  "kind": "cabinet",
+  "defects": [
+   "missing_door",
+   "vegetation"
+  ],
+  "severity": 5,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_075",
+  "kind": "pole",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_076",
+  "kind": "cabinet",
+  "defects": [
+   "graffiti"
+  ],
+  "severity": 1,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_077",
+  "kind": "pole",
+  "defects": [
+   "graffiti",
+   "rust",
+   "vegetation"
+  ],
+  "severity": 4,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_078",
+  "kind": "cabinet",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_079",
+  "kind": "pole",
+  "defects": [
+   "rust"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_080",
+  "kind": "cabinet",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_081",
+  "kind": "pole",
+  "defects": [
+   "rust"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_082",
+  "kind": "cabinet",
+  "defects": [
+   "graffiti",
+   "missing_door",
+   "vegetation"
+  ],
+  "severity": 6,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_083",
+  "kind": "pole",
+  "defects": [
+   "rust"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_084",
+  "kind": "cabinet",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_085",
+  "kind": "pole",
+  "defects": [
+   "vegetation"
+  ],
+  "severity": 1,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_086",
+  "kind": "cabinet",
+  "defects": [
+   "graffiti",
+   "missing_door",
+   "rust"
+  ],
+  "severity": 7,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_087",
+  "kind": "pole",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_088",
+  "kind": "cabinet",
+  "defects": [
+   "rust"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_089",
+  "kind": "pole",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_090",
+  "kind": "cabinet",
+  "defects": [
+   "graffiti",
+   "rust"
+  ],
+  "severity": 3,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_091",
+  "kind": "pole",
+  "defects": [
+   "rust"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_092",
+  "kind": "cabinet",
+  "defects": [
+   "vegetation"
+  ],
+  "severity": 1,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_093",
+  "kind": "pole",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_094",
+  "kind": "cabinet",
+  "defects": [
+   "missing_door"
+  ],
+  "severity": 4,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_095",
+  "kind": "pole",
+  "defects": [
+   "graffiti",
+   "vegetation"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_096",
+  "kind": "cabinet",
+  "defects": [
+   "graffiti"
+  ],
+  "severity": 1,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_097",
+  "kind": "pole",
+  "defects": [
+   "graffiti"
+  ],
+  "severity": 1,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_098",
+  "kind": "cabinet",
+  "defects": [
+   "graffiti"
+  ],
+  "severity": 1,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_099",
+  "kind": "pole",
+  "defects": [
+   "rust",
+   "vegetation"
+  ],
+  "severity": 3,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_100",
+  "kind": "cabinet",
+  "defects": [
+   "rust",
+   "vegetation"
+  ],
+  "severity": 3,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_101",
+  "kind": "pole",
+  "defects": [
+   "rust",
+   "vegetation"
+  ],
+  "severity": 3,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_102",
+  "kind": "cabinet",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_103",
+  "kind": "pole",
+  "defects": [
+   "rust"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_104",
+  "kind": "cabinet",
+  "defects": [
+   "damage",
+   "vegetation"
+  ],
+  "severity": 4,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_105",
+  "kind": "pole",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_106",
+  "kind": "cabinet",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_107",
+  "kind": "pole",
+  "defects": [],
+  "severity": 0,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_108",
+  "kind": "cabinet",
+  "defects": [
+   "vegetation"
+  ],
+  "severity": 1,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_109",
+  "kind": "pole",
+  "defects": [
+   "graffiti",
+   "vegetation"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_110",
+  "kind": "cabinet",
+  "defects": [
+   "graffiti",
+   "missing_door"
+  ],
+  "severity": 5,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_111",
+  "kind": "pole",
+  "defects": [
+   "rust"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_112",
+  "kind": "cabinet",
+  "defects": [
+   "vegetation"
+  ],
+  "severity": 1,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_113",
+  "kind": "pole",
+  "defects": [
+   "rust"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_114",
+  "kind": "cabinet",
+  "defects": [
+   "missing_door",
+   "vegetation"
+  ],
+  "severity": 5,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_115",
+  "kind": "pole",
+  "defects": [
+   "graffiti"
+  ],
+  "severity": 1,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_116",
+  "kind": "cabinet",
+  "defects": [
+   "rust"
+  ],
+  "severity": 2,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_117",
+  "kind": "pole",
+  "defects": [
+   "rust",
+   "rust"
+  ],
+  "severity": 4,
+  "needs_visit": 1
+ },
+ {
+  "image": "IMG_118",
+  "kind": "cabinet",
+  "defects": [
+   "vegetation"
+  ],
+  "severity": 1,
+  "needs_visit": 0
+ },
+ {
+  "image": "IMG_119",
+  "kind": "pole",
+  "defects": [
+   "graffiti",
+   "rust",
+   "rust"
+  ],
+  "severity": 5,
+  "needs_visit": 1
+ }
+]

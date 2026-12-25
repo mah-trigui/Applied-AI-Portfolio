@@ -1,0 +1,10 @@
+variant,hit_any,recall_all,mrr
+v1_fixed_k4,0.545,0.5,0.386
+v2_sections_k4,0.545,0.545,0.466
+v3_sections_k2,0.5,0.5,0.455
+v3_sections_k8,0.636,0.591,0.481
+v4_filter_k4,0.636,0.545,0.5
+v5_hybrid_k4,0.909,0.773,0.693
+v6_hybrid_rewrite_k4,0.773,0.773,0.652
+v7_hybrid_idtok_k4,0.909,0.773,0.761
+v8_two_hop_k4,0.909,0.909,0.761

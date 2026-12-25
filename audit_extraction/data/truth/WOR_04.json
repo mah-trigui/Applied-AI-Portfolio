@@ -1,0 +1,12 @@
+{
+  "doc_type": "workorder",
+  "work_order": "WO-25-38600",
+  "date": "2025-05-05",
+  "technician": "R. Fischer",
+  "region": "South",
+  "status": "partial",
+  "homes_planned": 113,
+  "homes_passed": 110,
+  "labour_hours": 10.8,
+  "issues": null
+}

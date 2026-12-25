@@ -1,0 +1,9 @@
+{
+ "image": "IMG_070",
+ "kind": "cabinet",
+ "defects": [
+  "missing_door"
+ ],
+ "severity": 4,
+ "needs_visit": 1
+}

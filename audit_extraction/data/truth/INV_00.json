@@ -1,0 +1,29 @@
+{
+  "doc_type": "invoice",
+  "invoice_number": "INV-2025-6991",
+  "date": "2025-10-02",
+  "supplier": "Atlas Trenching BV",
+  "po_number": "PO-319",
+  "line_items": [
+    {
+      "description": "Splice closure 24F",
+      "quantity": 26,
+      "unit_price": 22.0
+    },
+    {
+      "description": "Trenching per meter",
+      "quantity": 4,
+      "unit_price": 14.9
+    },
+    {
+      "description": "FTTH drop cable 200m",
+      "quantity": 35,
+      "unit_price": 48.5
+    }
+  ],
+  "total_excl_vat": 2329.1,
+  "vat": 465.82,
+  "grand_total": 2794.92,
+  "payment_terms_days": 15,
+  "currency": "EUR"
+}

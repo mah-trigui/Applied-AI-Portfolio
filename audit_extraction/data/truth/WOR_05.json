@@ -1,0 +1,12 @@
+{
+  "doc_type": "workorder",
+  "work_order": "WO-25-31805",
+  "date": "2025-08-13",
+  "technician": "M. Kova",
+  "region": "East",
+  "status": "completed",
+  "homes_planned": 238,
+  "homes_passed": 237,
+  "labour_hours": 10.0,
+  "issues": "Damaged duct section replaced"
+}

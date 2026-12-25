@@ -24,8 +24,8 @@ async def main():
     async with stdio_client(params) as (read, write):
         async with ClientSession(read, write) as session:
             info = await session.initialize()
-            srv = getattr(info, "server_info", None)
-            lines.append(f"protocol: {getattr(info, 'protocol_version', '?')}")
+            srv = getattr(info, "serverInfo", None) or getattr(info, "server_info", None)
+            lines.append(f"protocol: {getattr(info, 'protocolVersion', getattr(info, 'protocol_version', '?'))}")
             lines.append(f"server:   {getattr(srv, 'name', '?')}")
             tools = await session.list_tools()
             expected = {"forecast_accuracy", "estimate_hours", "capacity_gap", "top_delay_reasons"}
@@ -37,13 +37,13 @@ async def main():
             lines.append("\ntools/call capacity_gap(North, 2025-03) ->")
             res = await session.call_tool("capacity_gap",
                                           {"region": "North", "month": "2025-03"})
-            if res.is_error or not res.content:
+            if getattr(res, "isError", False) or getattr(res, "is_error", False) or not res.content:
                 raise RuntimeError("MCP capacity_gap failed")
             for c in res.content:
                 lines.append("  " + getattr(c, "text", str(c)))
             lines.append("\ntools/call top_delay_reasons(North) ->")
             res2 = await session.call_tool("top_delay_reasons", {"region": "North"})
-            if res2.is_error or not res2.content:
+            if getattr(res2, "isError", False) or getattr(res2, "is_error", False) or not res2.content:
                 raise RuntimeError("MCP top_delay_reasons failed")
             for c in res2.content:
                 lines.append("  " + getattr(c, "text", str(c)))

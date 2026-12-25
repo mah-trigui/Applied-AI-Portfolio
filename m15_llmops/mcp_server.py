@@ -15,10 +15,10 @@ import sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from mcp.server.mcpserver import MCPServer  # noqa: E402
+from mcp.server.fastmcp import FastMCP  # noqa: E402
 from m5_forecast_copilot.src.tools import TOOLS  # noqa: E402
 
-server = MCPServer(
+server = FastMCP(
     name="telconova-planning",
     instructions="Deterministic telecom construction-planning tools over "
                  "synthetic TelcoNova history. Numbers come from data, never "

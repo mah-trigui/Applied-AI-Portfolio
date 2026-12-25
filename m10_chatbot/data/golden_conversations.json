@@ -1,0 +1,121 @@
+[
+  {
+    "id": "conv01",
+    "turns": [
+      {
+        "q": "What was the SME churn rate in March 2025?",
+        "intent": "kb",
+        "entities": [
+          "SME",
+          "March",
+          "2025"
+        ]
+      },
+      {
+        "q": "And in April?",
+        "intent": "kb",
+        "entities": [
+          "SME",
+          "April"
+        ],
+        "gold_from": "April SME churn"
+      }
+    ]
+  },
+  {
+    "id": "conv02",
+    "turns": [
+      {
+        "q": "Which retention campaign targeted the Public sector?",
+        "intent": "kb",
+        "entities": [
+          "Public"
+        ]
+      },
+      {
+        "q": "Did it work?",
+        "intent": "kb",
+        "entities": [
+          "campaign"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "conv03",
+    "turns": [
+      {
+        "q": "How did the LARGE segment churn trend over 2025?",
+        "intent": "kb",
+        "entities": [
+          "LARGE"
+        ]
+      },
+      {
+        "q": "What about the SME segment?",
+        "intent": "kb",
+        "entities": [
+          "SME",
+          "churn"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "conv04",
+    "turns": [
+      {
+        "q": "Hello!",
+        "intent": "smalltalk"
+      },
+      {
+        "q": "What can you do?",
+        "intent": "smalltalk"
+      },
+      {
+        "q": "What is TelcoNova's definition of gross churn?",
+        "intent": "kb",
+        "entities": [
+          "gross churn"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "conv05",
+    "turns": [
+      {
+        "q": "Write me a poem about cats.",
+        "intent": "out_of_scope"
+      },
+      {
+        "q": "Fine. What was the churn rate of the LARGE segment in June 2025?",
+        "intent": "kb",
+        "entities": [
+          "LARGE",
+          "June"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "conv06",
+    "turns": [
+      {
+        "q": "How many network sites does TelcoNova have in the North?",
+        "intent": "kb",
+        "entities": [
+          "North"
+        ]
+      },
+      {
+        "q": "And in the South?",
+        "intent": "kb",
+        "entities": [
+          "South",
+          "sites"
+        ]
+      }
+    ]
+  }
+]

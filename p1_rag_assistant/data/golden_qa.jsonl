@@ -1,0 +1,69 @@
+{"type": "numeric", "question": "What was the logo churn rate (%) for Large Enterprise accounts in September 2025?", "expected_number": 0.62, "source_doc_ids": ["RPT-2025-09"], "id": "Q001", "split": "dev"}
+{"type": "numeric", "question": "What was the mean time to repair, MTTR (hours) for Wholesale Carrier accounts in January 2024?", "expected_number": 6.4, "source_doc_ids": ["RPT-2024-01"], "id": "Q002", "split": "test"}
+{"type": "numeric", "question": "What was the logo churn rate (%) for Wholesale Carrier accounts in September 2024?", "expected_number": 0.71, "source_doc_ids": ["RPT-2024-09"], "id": "Q003", "split": "test"}
+{"type": "numeric", "question": "What was the logo churn rate (%) for SME accounts in August 2024?", "expected_number": 1.79, "source_doc_ids": ["RPT-2024-08"], "id": "Q004", "split": "dev"}
+{"type": "numeric", "question": "What was the logo churn rate (%) for Public Sector accounts in December 2025?", "expected_number": 0.39, "source_doc_ids": ["RPT-2025-12"], "id": "Q005", "split": "test"}
+{"type": "numeric", "question": "What was the mean time to repair, MTTR (hours) for Public Sector accounts in October 2025?", "expected_number": 6.4, "source_doc_ids": ["RPT-2025-10"], "id": "Q006", "split": "test"}
+{"type": "numeric", "question": "What was the logo churn rate (%) for Large Enterprise accounts in June 2025?", "expected_number": 0.8, "source_doc_ids": ["RPT-2025-06"], "id": "Q007", "split": "dev"}
+{"type": "numeric", "question": "What was the revenue churn rate (%) for Wholesale Carrier accounts in July 2025?", "expected_number": 0.98, "source_doc_ids": ["RPT-2025-07"], "id": "Q008", "split": "test"}
+{"type": "numeric", "question": "What was the logo churn rate (%) for SME accounts in February 2024?", "expected_number": 1.87, "source_doc_ids": ["RPT-2024-02"], "id": "Q009", "split": "test"}
+{"type": "numeric", "question": "What was the logo churn rate (%) for Wholesale Carrier accounts in March 2024?", "expected_number": 1.07, "source_doc_ids": ["RPT-2024-03"], "id": "Q010", "split": "dev"}
+{"type": "numeric", "question": "What was the mean time to repair, MTTR (hours) for Large Enterprise accounts in August 2024?", "expected_number": 5.6, "source_doc_ids": ["RPT-2024-08"], "id": "Q011", "split": "test"}
+{"type": "numeric", "question": "What was the logo churn rate (%) for Large Enterprise accounts in August 2025?", "expected_number": 0.67, "source_doc_ids": ["RPT-2025-08"], "id": "Q012", "split": "test"}
+{"type": "numeric", "question": "What was the logo churn rate (%) for Wholesale Carrier accounts in June 2025?", "expected_number": 0.95, "source_doc_ids": ["RPT-2025-06"], "id": "Q013", "split": "dev"}
+{"type": "numeric", "question": "What was the mean time to repair, MTTR (hours) for Wholesale Carrier accounts in November 2025?", "expected_number": 4.0, "source_doc_ids": ["RPT-2025-11"], "id": "Q014", "split": "test"}
+{"type": "numeric", "question": "What was the mean time to repair, MTTR (hours) for Large Enterprise accounts in November 2025?", "expected_number": 3.5, "source_doc_ids": ["RPT-2025-11"], "id": "Q015", "split": "test"}
+{"type": "numeric", "question": "What was the logo churn rate (%) for Large Enterprise accounts in February 2025?", "expected_number": 0.86, "source_doc_ids": ["RPT-2025-02"], "id": "Q016", "split": "dev"}
+{"type": "numeric", "question": "What was the mean time to repair, MTTR (hours) for Large Enterprise accounts in March 2025?", "expected_number": 5.2, "source_doc_ids": ["RPT-2025-03"], "id": "Q017", "split": "test"}
+{"type": "numeric", "question": "What was the mean time to repair, MTTR (hours) for SME accounts in June 2024?", "expected_number": 3.1, "source_doc_ids": ["RPT-2024-06"], "id": "Q018", "split": "test"}
+{"type": "numeric", "question": "What was the revenue churn rate (%) for Public Sector accounts in February 2025?", "expected_number": 0.4, "source_doc_ids": ["RPT-2025-02"], "id": "Q019", "split": "dev"}
+{"type": "numeric", "question": "What was the revenue churn rate (%) for Wholesale Carrier accounts in July 2024?", "expected_number": 0.82, "source_doc_ids": ["RPT-2024-07"], "id": "Q020", "split": "test"}
+{"type": "numeric", "question": "What was the logo churn rate (%) for Large Enterprise accounts in April 2024?", "expected_number": 0.78, "source_doc_ids": ["RPT-2024-04"], "id": "Q021", "split": "test"}
+{"type": "numeric", "question": "What was the logo churn rate (%) for SME accounts in January 2025?", "expected_number": 1.84, "source_doc_ids": ["RPT-2025-01"], "id": "Q022", "split": "dev"}
+{"type": "numeric", "question": "What was the revenue churn rate (%) for Large Enterprise accounts in December 2024?", "expected_number": 0.67, "source_doc_ids": ["RPT-2024-12"], "id": "Q023", "split": "test"}
+{"type": "factual", "question": "Below what health score is a business account flagged as at risk?", "expected_keywords": ["40"], "source_doc_ids": ["KPI-HEALTH-SCORE"], "id": "Q024", "split": "dev"}
+{"type": "factual", "question": "What is the company target for net revenue retention?", "expected_keywords": ["102"], "source_doc_ids": ["KPI-NRR"], "id": "Q025", "split": "test"}
+{"type": "factual", "question": "What is the contractual availability target for the Fiber Leased Line product?", "expected_keywords": ["99.95"], "source_doc_ids": ["KPI-SLA-AVAIL"], "id": "Q026", "split": "test"}
+{"type": "factual", "question": "What is the availability target for SD-WAN?", "expected_keywords": ["99.9"], "source_doc_ids": ["KPI-SLA-AVAIL"], "id": "Q027", "split": "dev"}
+{"type": "factual", "question": "What is the MTTR target for priority-1 incidents?", "expected_keywords": ["4 hours"], "source_doc_ids": ["KPI-MTTR"], "id": "Q028", "split": "test"}
+{"type": "factual", "question": "How many days before the contract end date does the renewal window open?", "expected_keywords": ["120 days"], "source_doc_ids": ["KPI-RENEWAL"], "id": "Q029", "split": "test"}
+{"type": "factual", "question": "What is the maximum discount an account manager can approve alone?", "expected_keywords": ["8%"], "source_doc_ids": ["POL-DISCOUNT"], "id": "Q030", "split": "dev"}
+{"type": "factual", "question": "Who must approve a 12% retention discount?", "expected_keywords": ["sales director"], "source_doc_ids": ["POL-DISCOUNT"], "id": "Q031", "split": "test"}
+{"type": "factual", "question": "What is the maximum SLA credit as a share of the monthly fee?", "expected_keywords": ["30%"], "source_doc_ids": ["POL-SLA-CREDIT"], "id": "Q032", "split": "test"}
+{"type": "factual", "question": "How many retention contacts can an account receive per quarter at most?", "expected_keywords": ["2 retention contacts"], "source_doc_ids": ["POL-CONTACT"], "id": "Q033", "split": "dev"}
+{"type": "factual", "question": "For how long are call detail records of business accounts retained?", "expected_keywords": ["12 months"], "source_doc_ids": ["POL-PRIVACY"], "id": "Q034", "split": "test"}
+{"type": "factual", "question": "What termination notice period applies to SME accounts?", "expected_keywords": ["90 days"], "source_doc_ids": ["POL-NOTICE"], "id": "Q035", "split": "test"}
+{"type": "factual", "question": "What termination notice period applies to Large Enterprise accounts?", "expected_keywords": ["180 days"], "source_doc_ids": ["POL-NOTICE"], "id": "Q036", "split": "dev"}
+{"type": "factual", "question": "What is the typical contract length for SME accounts?", "expected_keywords": ["24 months"], "source_doc_ids": ["SEG-SME"], "id": "Q037", "split": "test"}
+{"type": "factual", "question": "What is the typical contract length for Large Enterprise accounts?", "expected_keywords": ["36 months"], "source_doc_ids": ["SEG-LARGE"], "id": "Q038", "split": "test"}
+{"type": "factual", "question": "How long are Public Sector contracts?", "expected_keywords": ["48 months"], "source_doc_ids": ["SEG-PUBLIC"], "id": "Q039", "split": "dev"}
+{"type": "factual", "question": "What is the contract length for Wholesale Carrier accounts?", "expected_keywords": ["12 months"], "source_doc_ids": ["SEG-CARRIER"], "id": "Q040", "split": "test"}
+{"type": "factual", "question": "What is the standard installation lead time for SD-WAN?", "expected_keywords": ["21 days"], "source_doc_ids": ["PRD-SDWAN"], "id": "Q041", "split": "test"}
+{"type": "factual", "question": "What is the standard lead time for a Fiber Leased Line?", "expected_keywords": ["45 days"], "source_doc_ids": ["PRD-FIBER"], "id": "Q042", "split": "dev"}
+{"type": "factual", "question": "What is the minimum order for IoT Connectivity?", "expected_keywords": ["500 SIM"], "source_doc_ids": ["PRD-IOT"], "id": "Q043", "split": "test"}
+{"type": "factual", "question": "How many seats are included in a Cloud PBX subscription?", "expected_keywords": ["10 seats"], "source_doc_ids": ["PRD-PBX"], "id": "Q044", "split": "test"}
+{"type": "campaign", "question": "What offer was used in campaign CMP-01?", "expected_keywords": ["Price-lock 24 months"], "source_doc_ids": ["CMP-01"], "id": "Q045", "split": "dev"}
+{"type": "campaign", "question": "What uplift in percentage points did campaign CMP-02 achieve?", "expected_number": 15.2, "source_doc_ids": ["CMP-02"], "id": "Q046", "split": "test"}
+{"type": "campaign", "question": "What offer was used in campaign CMP-03?", "expected_keywords": ["Extra SLA credit 10%"], "source_doc_ids": ["CMP-03"], "id": "Q047", "split": "test"}
+{"type": "campaign", "question": "What uplift in percentage points did campaign CMP-04 achieve?", "expected_number": 15.2, "source_doc_ids": ["CMP-04"], "id": "Q048", "split": "dev"}
+{"type": "campaign", "question": "What offer was used in campaign CMP-05?", "expected_keywords": ["Free Cloud PBX seats"], "source_doc_ids": ["CMP-05"], "id": "Q049", "split": "test"}
+{"type": "campaign", "question": "What uplift in percentage points did campaign CMP-06 achieve?", "expected_number": 35.2, "source_doc_ids": ["CMP-06"], "id": "Q050", "split": "test"}
+{"type": "campaign", "question": "What offer was used in campaign CMP-07?", "expected_keywords": ["Dedicated account manager"], "source_doc_ids": ["CMP-07"], "id": "Q051", "split": "dev"}
+{"type": "campaign", "question": "What uplift in percentage points did campaign CMP-08 achieve?", "expected_number": 32.2, "source_doc_ids": ["CMP-08"], "id": "Q052", "split": "test"}
+{"type": "campaign", "question": "What offer was used in campaign CMP-09?", "expected_keywords": ["Free IoT SIM pack"], "source_doc_ids": ["CMP-09"], "id": "Q053", "split": "test"}
+{"type": "campaign", "question": "What uplift in percentage points did campaign CMP-10 achieve?", "expected_number": 21.8, "source_doc_ids": ["CMP-10"], "id": "Q054", "split": "dev"}
+{"type": "multi_doc", "question": "What was the logo churn rate for Public Sector accounts in the month campaign CMP-03 started?", "expected_number": 0.42, "source_doc_ids": ["CMP-03", "RPT-2024-06"], "id": "Q055", "split": "dev"}
+{"type": "multi_doc", "question": "What was the logo churn rate for Wholesale Carrier accounts in the month campaign CMP-04 started?", "expected_number": 0.86, "source_doc_ids": ["CMP-04", "RPT-2024-08"], "id": "Q056", "split": "test"}
+{"type": "multi_doc", "question": "What was the logo churn rate for SME accounts in the month campaign CMP-05 started?", "expected_number": 1.47, "source_doc_ids": ["CMP-05", "RPT-2024-10"], "id": "Q057", "split": "test"}
+{"type": "multi_doc", "question": "What was the logo churn rate for Large Enterprise accounts in the month campaign CMP-06 started?", "expected_number": 0.67, "source_doc_ids": ["CMP-06", "RPT-2024-12"], "id": "Q058", "split": "dev"}
+{"type": "multi_doc", "question": "What was the logo churn rate for Public Sector accounts in the month campaign CMP-07 started?", "expected_number": 0.42, "source_doc_ids": ["CMP-07", "RPT-2025-02"], "id": "Q059", "split": "test"}
+{"type": "multi_doc", "question": "What was the logo churn rate for Wholesale Carrier accounts in the month campaign CMP-08 started?", "expected_number": 1.05, "source_doc_ids": ["CMP-08", "RPT-2025-04"], "id": "Q060", "split": "test"}
+{"type": "multi_doc", "question": "What was the logo churn rate for SME accounts in the month campaign CMP-09 started?", "expected_number": 2.05, "source_doc_ids": ["CMP-09", "RPT-2025-06"], "id": "Q061", "split": "dev"}
+{"type": "multi_doc", "question": "What was the logo churn rate for Large Enterprise accounts in the month campaign CMP-10 started?", "expected_number": 0.67, "source_doc_ids": ["CMP-10", "RPT-2025-08"], "id": "Q062", "split": "test"}
+{"type": "unanswerable", "question": "What was the logo churn rate of TelcoNova's Moroccan subsidiary in 2025?", "source_doc_ids": [], "id": "Q063", "split": "dev"}
+{"type": "unanswerable", "question": "What will the SME logo churn rate be in March 2026?", "source_doc_ids": [], "id": "Q064", "split": "test"}
+{"type": "unanswerable", "question": "What is the monthly price of the competitor's SD-WAN offer?", "source_doc_ids": [], "id": "Q065", "split": "test"}
+{"type": "unanswerable", "question": "How many employees work in the retention team?", "source_doc_ids": [], "id": "Q066", "split": "dev"}
+{"type": "unanswerable", "question": "What is the consumer prepaid churn rate in December 2025?", "source_doc_ids": [], "id": "Q067", "split": "test"}
+{"type": "unanswerable", "question": "What is the 5G coverage percentage in rural areas?", "source_doc_ids": [], "id": "Q068", "split": "test"}
+{"type": "unanswerable", "question": "Who is the CEO of TelcoNova Business?", "source_doc_ids": [], "id": "Q069", "split": "dev"}

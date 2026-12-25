@@ -1,0 +1,51 @@
+# secrets and local config
+.env
+.env.*
+*.env
+*.key
+*.pem
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# generated at runtime (all reproducible from the generators)
+.cache/
+logs/
+chroma_db/
+**/.sparktmp/
+**/spark-warehouse/
+**/data_pandas/
+*.parquet
+*.duckdb*
+*.sqlite3
+*.log
+
+# generated datasets and outputs
+p1_rag_assistant/data/corpus/
+p1_rag_assistant/data/facts_*.csv
+m3_audit_intel/data/
+m4_text2sql/data/*.duckdb*
+m5_forecast_copilot/data/
+m6_image_triage/data/
+m7_site_quality/data/sites.csv
+m8_llm_features/data/
+m13_spark_lab/data/
+m14_finetune/results_api.jsonl
+m11_multiagent/results/demo_run.json
+**/feedback.jsonl
+
+# model weights / training output
+adapter/
+out/
+base.jsonl
+qlora.jsonl
+.ipynb_checkpoints/
+
+# private material must never be committed
+**/private/
+*.private.*
+CV_*.md
+real files/

@@ -1,0 +1,26 @@
+id,type,correct,cited_gold,latency_s,prompt_tokens,answer
+Q001,numeric,True,True,174.44,586,The logo churn rate for Large Enterprise accounts in September 2025 was 0.62% [RPT-2025-09].
+Q004,numeric,True,True,0.04,590,The logo churn rate for SME accounts in August 2024 was 1.79%. [RPT-2024-08]
+Q007,numeric,True,True,0.03,582,The logo churn rate for Large Enterprise accounts in June 2025 was 0.8% [RPT-2025-06].
+Q010,numeric,False,False,0.04,591,I don't know based on the available documents.
+Q013,numeric,True,True,0.04,592,The logo churn rate for Wholesale Carrier accounts in June 2025 was 0.95%. [RPT-2025-06]
+Q016,numeric,True,True,0.04,585,"The logo churn rate for Large Enterprise accounts in February 2025 was 0.86%, as reported in [RPT-2025-02]."
+Q019,numeric,False,False,0.04,585,I don't know based on the available documents.
+Q022,numeric,True,True,0.04,597,The logo churn rate for SME accounts in January 2025 was 1.84% [RPT-2025-01].
+Q024,factual,True,True,0.04,418,"An account with a health score below 40 is flagged 'at risk' and is added to the retention watchlist."" [KPI-HEALTH-SCORE]"
+Q027,factual,True,True,0.04,342,The availability target for SD-WAN is 99.9 percent. [KPI-SLA-AVAIL]
+Q030,factual,True,True,0.04,426,An account manager can approve a discount of up to 8% alone. [POL-DISCOUNT]
+Q033,factual,True,True,0.04,446,"An account can receive at most 2 retention contacts per quarter, all channels combined. [POL-CONTACT]"
+Q036,factual,True,True,0.04,444,Large Enterprise accounts must give 180 days notice.[POL-NOTICE]
+Q039,factual,True,True,0.04,385,"According to [SEG-PUBLIC], Public Sector contracts last 48 months."
+Q042,factual,True,True,0.04,340,The standard lead time for a Fiber Leased Line is 45 days. [PRD-FIBER]
+Q045,campaign,True,True,0.04,551,The offer used in campaign CMP-01 was Price-lock 24 months with a 5% discount [CMP-01].
+Q048,campaign,True,True,0.04,684,The uplift for campaign CMP-04 was 15.2 percentage points.[CMP-04]
+Q051,campaign,True,True,0.04,546,"The offer used in campaign CMP-07 was a Dedicated account manager, as stated in [CMP-07]."
+Q054,campaign,True,True,0.04,681,CMP-10 achieved an uplift of 21.8 percentage points. [CMP-10]
+Q055,multi_doc,True,True,7.34,621,"The logo churn rate for Public Sector accounts in June 2024, when campaign CMP-03 started, was 0.42% [RPT-2024-06]."
+Q058,multi_doc,True,True,10.27,635,"The logo churn rate for Large Enterprise accounts in December 2024, the month campaign CMP-06 started, was 0.67%. [RPT-2024-12]"
+Q061,multi_doc,True,True,9.38,638,"The logo churn rate for SME accounts in June 2025, the month when campaign CMP-09 started on 2025-06-01, was 2.05% [RPT-2025-06]."
+Q063,unanswerable,True,,0.09,553,I don't know based on the available documents.
+Q066,unanswerable,True,,0.04,497,I don't know based on the available documents.
+Q069,unanswerable,True,,0.02,323,I don't know based on the available documents.

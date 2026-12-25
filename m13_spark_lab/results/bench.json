@@ -1,0 +1,18 @@
+{
+  "spark": {
+    "rows": 5000000,
+    "days": 1825,
+    "top_cells": 5475,
+    "subscribers": 200000,
+    "total_revenue": 1319799.87,
+    "elapsed_s": 51.2
+  },
+  "pandas": {
+    "rows": 5000000,
+    "days": 1825,
+    "top_cells": 5475,
+    "subscribers": 200000,
+    "total_revenue": 1319799.87,
+    "elapsed_s": 9.8
+  }
+}

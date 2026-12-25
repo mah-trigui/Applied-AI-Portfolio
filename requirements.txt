@@ -1,0 +1,45 @@
+# core
+openai
+python-dotenv
+pydantic
+pandas
+numpy
+scipy
+scikit-learn
+pyyaml
+
+# retrieval / embeddings
+chromadb
+sentence-transformers
+rank_bm25
+
+# apps
+streamlit
+fastapi
+uvicorn[standard]
+matplotlib
+pillow
+
+# data / sql
+duckdb
+sqlparse
+
+# documents
+pypdf
+reportlab
+
+# agents / protocol
+langgraph>=1,<2
+mcp>=2,<3
+
+# testing
+pytest
+httpx
+tenacity
+
+# optional: local models (m14 fine-tuning, local inference)
+# torch
+# transformers
+
+# optional: Spark lab (m13)
+# pyspark

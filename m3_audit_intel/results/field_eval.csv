@@ -1,0 +1,157 @@
+doc,field,status,pred,truth
+EXP_00,claim_ref,exact,EXP-6878,EXP-6878
+EXP_00,date,exact,2025-11-13,2025-11-13
+EXP_00,submitted_by,exact,S. Bello,S. Bello
+EXP_00,category,exact,toll,toll
+EXP_00,amount,exact,93.67,93.67
+EXP_00,approved,exact,True,True
+EXP_00,returned_to,abstain_ok,,
+EXP_01,claim_ref,exact,EXP-4800,EXP-4800
+EXP_01,date,exact,2025-11-08,2025-11-08
+EXP_01,submitted_by,exact,J. Mornar,J. Mornar
+EXP_01,category,exact,lodging,lodging
+EXP_01,amount,exact,245.66,245.66
+EXP_01,approved,exact,True,True
+EXP_01,returned_to,abstain_ok,,
+EXP_02,claim_ref,exact,EXP-5304,EXP-5304
+EXP_02,date,exact,2025-05-01,2025-05-01
+EXP_02,submitted_by,exact,S. Bello,S. Bello
+EXP_02,category,exact,meals,meals
+EXP_02,amount,exact,215.62,215.62
+EXP_02,approved,exact,False,False
+EXP_02,returned_to,exact,Atlas Trenching BV,Atlas Trenching BV
+EXP_03,claim_ref,exact,EXP-6220,EXP-6220
+EXP_03,date,exact,2025-03-23,2025-03-23
+EXP_03,submitted_by,exact,M. Kova,M. Kova
+EXP_03,category,exact,fuel,fuel
+EXP_03,amount,exact,457.35,457.35
+EXP_03,approved,exact,True,True
+EXP_03,returned_to,abstain_ok,,
+EXP_04,claim_ref,exact,EXP-7428,EXP-7428
+EXP_04,date,exact,2025-07-13,2025-07-13
+EXP_04,submitted_by,exact,A. Duarte,A. Duarte
+EXP_04,category,exact,parking,parking
+EXP_04,amount,exact,72.11,72.11
+EXP_04,approved,exact,True,True
+EXP_04,returned_to,abstain_ok,,
+EXP_05,claim_ref,exact,EXP-4122,EXP-4122
+EXP_05,date,exact,2025-02-07,2025-02-07
+EXP_05,submitted_by,exact,A. Duarte,A. Duarte
+EXP_05,category,exact,meals,meals
+EXP_05,amount,exact,98.85,98.85
+EXP_05,approved,exact,False,False
+EXP_05,returned_to,exact,FiberWorks Ltd,FiberWorks Ltd
+INV_00,invoice_number,exact,INV-2025-6991,INV-2025-6991
+INV_00,date,exact,2025-10-02,2025-10-02
+INV_00,supplier,exact,Atlas Trenching BV,Atlas Trenching BV
+INV_00,po_number,exact,PO-319,PO-319
+INV_00,line_items,exact,"[{'description': 'Splice closure 24F', 'quantity': 26, 'unit_price': 22.0}, {'description': 'Trenching per meter', 'quantity': 4, 'unit_price': 14.9}, {'description': 'FTTH drop cable 200m', 'quantity': 35, 'unit_price': 48.5}]","[{'description': 'Splice closure 24F', 'quantity': 26, 'unit_price': 22.0}, {'description': 'Trenching per meter', 'quantity': 4, 'unit_price': 14.9}, {'description': 'FTTH drop cable 200m', 'quantity': 35, 'unit_price': 48.5}]"
+INV_00,total_excl_vat,exact,2329.1,2329.1
+INV_00,vat,exact,465.82,465.82
+INV_00,grand_total,exact,2794.92,2794.92
+INV_00,payment_terms_days,exact,15,15
+INV_00,currency,exact,EUR,EUR
+INV_01,invoice_number,exact,INV-2025-3028,INV-2025-3028
+INV_01,date,exact,2025-04-21,2025-04-21
+INV_01,supplier,exact,CablePro Iberia SL,CablePro Iberia SL
+INV_01,po_number,exact,PO-696,PO-696
+INV_01,line_items,exact,"[{'description': 'Microduct 10/8mm 500m', 'quantity': 5, 'unit_price': 210.0}, {'description': 'Splice closure 24F', 'quantity': 6, 'unit_price': 22.0}, {'description': 'Street cabinet 12U', 'quantity': 28, 'unit_price': 340.0}]","[{'description': 'Microduct 10/8mm 500m', 'quantity': 5, 'unit_price': 210.0}, {'description': 'Splice closure 24F', 'quantity': 6, 'unit_price': 22.0}, {'description': 'Street cabinet 12U', 'quantity': 28, 'unit_price': 340.0}]"
+INV_01,total_excl_vat,exact,10702.0,10702.0
+INV_01,vat,exact,2140.4,2140.4
+INV_01,grand_total,exact,12842.4,12842.4
+INV_01,payment_terms_days,exact,15,15
+INV_01,currency,exact,EUR,EUR
+INV_02,invoice_number,exact,INV-2025-9858,INV-2025-9858
+INV_02,date,exact,2025-02-19,2025-02-19
+INV_02,supplier,exact,OptiLink Systems GmbH,OptiLink Systems GmbH
+INV_02,po_number,exact,PO-673,PO-673
+INV_02,line_items,exact,"[{'description': 'Microduct 10/8mm 500m', 'quantity': 4, 'unit_price': 210.0}, {'description': 'Splice closure 24F', 'quantity': 3, 'unit_price': 22.0}, {'description': 'Street cabinet 12U', 'quantity': 9, 'unit_price': 340.0}, {'description': 'ONT terminal', 'quantity': 27, 'unit_price': 61.75}]","[{'description': 'Microduct 10/8mm 500m', 'quantity': 4, 'unit_price': 210.0}, {'description': 'Splice closure 24F', 'quantity': 3, 'unit_price': 22.0}, {'description': 'Street cabinet 12U', 'quantity': 9, 'unit_price': 340.0}, {'description': 'ONT terminal', 'quantity': 27, 'unit_price': 61.75}]"
+INV_02,total_excl_vat,exact,5633.25,5633.25
+INV_02,vat,exact,1126.65,1126.65
+INV_02,grand_total,exact,6759.9,6759.9
+INV_02,payment_terms_days,exact,30,30
+INV_02,currency,exact,EUR,EUR
+INV_03,invoice_number,exact,INV-2025-2596,INV-2025-2596
+INV_03,date,exact,2025-09-23,2025-09-23
+INV_03,supplier,exact,FiberWorks Ltd,FiberWorks Ltd
+INV_03,po_number,exact,PO-677,PO-677
+INV_03,line_items,exact,"[{'description': 'Street cabinet 12U', 'quantity': 37, 'unit_price': 340.0}, {'description': 'Trenching per meter', 'quantity': 13, 'unit_price': 14.9}]","[{'description': 'Street cabinet 12U', 'quantity': 37, 'unit_price': 340.0}, {'description': 'Trenching per meter', 'quantity': 13, 'unit_price': 14.9}]"
+INV_03,total_excl_vat,exact,12773.7,12773.7
+INV_03,vat,exact,2554.74,2554.74
+INV_03,grand_total,exact,15328.44,15328.44
+INV_03,payment_terms_days,exact,45,45
+INV_03,currency,exact,EUR,EUR
+INV_04,invoice_number,exact,INV-2025-8424,INV-2025-8424
+INV_04,date,exact,2025-06-10,2025-06-10
+INV_04,supplier,exact,NorthWind Civils SA,NorthWind Civils SA
+INV_04,po_number,exact,PO-913,PO-913
+INV_04,line_items,exact,"[{'description': 'Microduct 10/8mm 500m', 'quantity': 35, 'unit_price': 210.0}]","[{'description': 'Microduct 10/8mm 500m', 'quantity': 35, 'unit_price': 210.0}]"
+INV_04,total_excl_vat,exact,7350.0,7350.0
+INV_04,vat,exact,1470.0,1470.0
+INV_04,grand_total,exact,8820.0,8820.0
+INV_04,payment_terms_days,exact,60,60
+INV_04,currency,exact,EUR,EUR
+INV_05,invoice_number,exact,INV-2025-6627,INV-2025-6627
+INV_05,date,exact,2025-12-15,2025-12-15
+INV_05,supplier,exact,OptiLink Systems GmbH,OptiLink Systems GmbH
+INV_05,po_number,exact,PO-723,PO-723
+INV_05,line_items,exact,"[{'description': 'FTTH drop cable 200m', 'quantity': 37, 'unit_price': 48.5}, {'description': 'ONT terminal', 'quantity': 34, 'unit_price': 61.75}]","[{'description': 'FTTH drop cable 200m', 'quantity': 37, 'unit_price': 48.5}, {'description': 'ONT terminal', 'quantity': 34, 'unit_price': 61.75}]"
+INV_05,total_excl_vat,exact,3894.0,3894.0
+INV_05,vat,exact,778.8,778.8
+INV_05,grand_total,exact,4672.8,4672.8
+INV_05,payment_terms_days,exact,60,60
+INV_05,currency,exact,EUR,EUR
+WOR_00,work_order,exact,WO-25-77100,WO-25-77100
+WOR_00,date,exact,2025-07-06,2025-07-06
+WOR_00,technician,exact,K. Nielsen,K. Nielsen
+WOR_00,region,exact,South,South
+WOR_00,status,exact,completed,completed
+WOR_00,homes_planned,missed,,137
+WOR_00,homes_passed,missed,,134
+WOR_00,labour_hours,exact,3.3,3.3
+WOR_00,issues,exact,Awaiting permit for last span,Awaiting permit for last span
+WOR_01,work_order,exact,WO-25-85107,WO-25-85107
+WOR_01,date,exact,2025-06-11,2025-06-11
+WOR_01,technician,exact,R. Fischer,R. Fischer
+WOR_01,region,exact,East,East
+WOR_01,status,exact,partial,partial
+WOR_01,homes_planned,exact,164,164
+WOR_01,homes_passed,exact,161,161
+WOR_01,labour_hours,exact,7.9,7.9
+WOR_01,issues,abstain_ok,,
+WOR_02,work_order,exact,WO-25-22267,WO-25-22267
+WOR_02,date,exact,2025-05-16,2025-05-16
+WOR_02,technician,exact,R. Fischer,R. Fischer
+WOR_02,region,exact,North,North
+WOR_02,status,exact,partial,partial
+WOR_02,homes_planned,missed,,27
+WOR_02,homes_passed,missed,,22
+WOR_02,labour_hours,exact,9.0,9.0
+WOR_02,issues,exact,Access denied to one building,Access denied to one building
+WOR_03,work_order,exact,WO-25-60566,WO-25-60566
+WOR_03,date,exact,2025-11-12,2025-11-12
+WOR_03,technician,exact,J. Mornar,J. Mornar
+WOR_03,region,exact,West,West
+WOR_03,status,exact,partial,partial
+WOR_03,homes_planned,missed,,102
+WOR_03,homes_passed,exact,101,101
+WOR_03,labour_hours,exact,8.2,8.2
+WOR_03,issues,abstain_ok,,
+WOR_04,work_order,exact,WO-25-38600,WO-25-38600
+WOR_04,date,exact,2025-05-05,2025-05-05
+WOR_04,technician,exact,R. Fischer,R. Fischer
+WOR_04,region,exact,South,South
+WOR_04,status,exact,partial,partial
+WOR_04,homes_planned,exact,113,113
+WOR_04,homes_passed,exact,110,110
+WOR_04,labour_hours,exact,10.8,10.8
+WOR_04,issues,abstain_ok,,
+WOR_05,work_order,exact,WO-25-31805,WO-25-31805
+WOR_05,date,exact,2025-08-13,2025-08-13
+WOR_05,technician,exact,M. Kova,M. Kova
+WOR_05,region,exact,East,East
+WOR_05,status,exact,completed,completed
+WOR_05,homes_planned,exact,238,238
+WOR_05,homes_passed,exact,237,237
+WOR_05,labour_hours,exact,10.0,10.0
+WOR_05,issues,exact,Damaged duct section replaced,Damaged duct section replaced

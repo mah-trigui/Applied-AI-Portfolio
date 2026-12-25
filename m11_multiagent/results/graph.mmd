@@ -1,0 +1,22 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	supervisor(supervisor)
+	sql_agent(sql_agent)
+	forecast_agent(forecast_agent)
+	writer(writer)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> supervisor;
+	forecast_agent --> writer;
+	sql_agent -.-> forecast_agent;
+	sql_agent -.-> writer;
+	supervisor -. &nbsp;forecast_agent_direct&nbsp; .-> forecast_agent;
+	supervisor -. &nbsp;both&nbsp; .-> sql_agent;
+	writer --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

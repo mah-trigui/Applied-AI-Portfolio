@@ -1,0 +1,33 @@
+# Copy this file to ".env" in the repo root and fill in ONE provider key.
+# Never commit the real .env file.
+
+# --- choose one provider key -------------------------------------------------
+OPENROUTER_API_KEY=
+GROQ_API_KEY=
+
+# Any other OpenAI-compatible server works too, with no code change:
+#   MYPROVIDER_BASE_URL=https://api.example.com/v1
+#   MYPROVIDER_API_KEY=...
+#   GEN_MODEL=myprovider:some-model-id
+
+# --- model selection: format is  provider:model-id ---------------------------
+# Fast non-reasoning model, good default for live demos (recommended):
+GEN_MODEL=groq:llama-3.3-70b-versatile
+
+# Free alternatives. Reasoning models can take 10 s to 4 min per answer:
+# GEN_MODEL=openrouter:nvidia/nemotron-3.5-lightning:free
+# GEN_MODEL=openrouter:meta-llama/llama-3.3-70b-instruct:free
+
+# Used for LLM-as-judge and extraction checks. Prefer a strong model here.
+STRONG_MODEL=groq:llama-3.3-70b-versatile
+JUDGE_MODEL=groq:llama-3.3-70b-versatile
+
+# No key at all - runs on your CPU, nothing leaves the machine:
+# GEN_MODEL=local:Qwen/Qwen2.5-0.5B-Instruct
+
+# Local Ollama server (http://localhost:11434), also no key needed:
+# GEN_MODEL=ollama:llama3.2
+
+# --- optional tuning ---------------------------------------------------------
+# Minimum seconds between API calls (free-tier rate-limit guard). Default 2.5.
+MIN_INTERVAL_S=2.5

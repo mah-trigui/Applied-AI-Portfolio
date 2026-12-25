@@ -1,0 +1,14 @@
+protocol: 2025-11-25
+server:   telconova-planning
+
+tools/list ->
+  - forecast_accuracy: MAPE of span/hour forecasts and planning bias over historical months.
+  - estimate_hours: Low/mid/high labour-hour estimate for new spans from history.
+  - capacity_gap: Planned vs actual hours, crews and delay reason for one region-month.
+  - top_delay_reasons: Most frequent construction delay reasons in the history.
+
+tools/call capacity_gap(North, 2025-03) ->
+  {"region":"North","month":"2025-03","planned_hours":802.5,"actual_hours":978.8,"gap_hours":176.3,"crews":2,"hours_per_crew":489.4,"delay_reason":null}
+
+tools/call top_delay_reasons(North) ->
+  {"counts":[["permit delay",3],["weather",2],["third-party damage",1]]}

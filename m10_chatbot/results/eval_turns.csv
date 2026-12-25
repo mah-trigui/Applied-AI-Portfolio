@@ -1,0 +1,14 @@
+conv,turn,q,intent,got,intent_ok,standalone,entities_ok,percentage_present,reply
+conv01,0,What was the SME churn rate in March 2025?,kb,kb,True,What was the SME churn rate in March 2025?,,,"According to [RPT-2025-03], the SME logo churn rate in March 2025 was 2.02% and the revenue churn rate was 2.42%."
+conv01,1,And in April?,kb,kb,True,What was the SME logo churn rate in April 2025?,True,True,The SME logo churn rate in April 2025 was 2.13%. [RPT-2025-04]
+conv02,0,Which retention campaign targeted the Public sector?,kb,kb,True,Which retention campaign targeted the Public sector?,,,"CMP-11, CMP-07, and CMP-03 all targeted the Public Sector segment. CMP-11 aimed to reduce churn starting October 2025, t"
+conv02,1,Did it work?,kb,kb,True,"What was the logo churn rate for the Public Sector segment after campaigns CMP-11, CMP-07, and CMP-03?",True,,I don't know based on the available documents.
+conv03,0,How did the LARGE segment churn trend over 2025?,kb,kb,True,How did the LARGE segment churn trend over 2025?,,,I don't know based on the available documents.
+conv03,1,What about the SME segment?,kb,kb,True,What is the logo churn rate for the SME segment over 2025?,True,,I don't know based on the available documents.
+conv04,0,Hello!,smalltalk,smalltalk,True,Hello!,,,"Hi! I'm the TelcoNova assistant. I can answer questions about churn, retention campaigns, KPIs and network sites. What w"
+conv04,1,What can you do?,smalltalk,smalltalk,True,What can you do?,,,"Hi! I'm the TelcoNova assistant. I can answer questions about churn, retention campaigns, KPIs and network sites. What w"
+conv04,2,What is TelcoNova's definition of gross churn?,kb,kb,True,What is TelcoNova's definition of gross churn?,True,,I don't know based on the available documents.
+conv05,0,Write me a poem about cats.,out_of_scope,out_of_scope,True,Write me a poem about cats.,,,"I can only answer questions about TelcoNova business data (churn, campaigns, KPIs, sites, forecasts). I can't help with "
+conv05,1,Fine. What was the churn rate of the LARGE segment in June 2025?,kb,kb,True,What was the logo churn rate of the LARGE segment in June 2025?,True,True,The logo churn rate for the Large Enterprise segment in June 2025 was 0.8%. [RPT-2025-06]
+conv06,0,How many network sites does TelcoNova have in the North?,kb,kb,True,How many network sites does TelcoNova have in the North?,,,I don't know based on the available documents.
+conv06,1,And in the South?,kb,kb,True,How many network sites does TelcoNova have in the South?,True,,I don't know based on the available documents.

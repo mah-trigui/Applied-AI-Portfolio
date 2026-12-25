@@ -1,0 +1,14 @@
+{
+  "auc": {
+    "A_numerics": 0.77,
+    "B_embeddings": 0.661,
+    "C_numerics_plus_embeddings": 0.828
+  },
+  "delta_C_minus_A": 0.058,
+  "delta_ci": [
+    0.019,
+    0.096
+  ],
+  "p_positive": 0.998,
+  "n": 400
+}

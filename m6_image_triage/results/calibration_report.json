@@ -1,0 +1,71 @@
+{
+ "per_defect": {
+  "rust": {
+   "brier": 0.1843,
+   "ece": 0.237,
+   "thr": 0.7,
+   "precision_at_thr": 1.0,
+   "recall_at_thr": 0.438,
+   "flag_rate_at_thr": 0.167
+  },
+  "damage": {
+   "brier": 0.1696,
+   "ece": 0.257,
+   "thr": 0.9,
+   "precision_at_thr": 1.0,
+   "recall_at_thr": 0.333,
+   "flag_rate_at_thr": 0.024
+  },
+  "vegetation": {
+   "brier": 0.0047,
+   "ece": 0.061,
+   "thr": 0.1,
+   "precision_at_thr": 1.0,
+   "recall_at_thr": 1.0,
+   "flag_rate_at_thr": 0.31
+  },
+  "graffiti": {
+   "brier": 0.0309,
+   "ece": 0.164,
+   "thr": 0.2,
+   "precision_at_thr": 1.0,
+   "recall_at_thr": 1.0,
+   "flag_rate_at_thr": 0.167
+  },
+  "missing_door": {
+   "brier": 0.0005,
+   "ece": 0.023,
+   "thr": 0.05,
+   "precision_at_thr": 1.0,
+   "recall_at_thr": 1.0,
+   "flag_rate_at_thr": 0.119
+  }
+ },
+ "drift": {
+  "rust": {
+   "psi": 5.861,
+   "ece_before": 0.237,
+   "ece_after": 0.382
+  },
+  "damage": {
+   "psi": 6.708,
+   "ece_before": 0.257,
+   "ece_after": 0.062
+  },
+  "vegetation": {
+   "psi": 0.011,
+   "ece_before": 0.061,
+   "ece_after": 0.061
+  },
+  "graffiti": {
+   "psi": 0.0,
+   "ece_before": 0.164,
+   "ece_after": 0.164
+  },
+  "missing_door": {
+   "psi": 0.0,
+   "ece_before": 0.023,
+   "ece_after": 0.047
+  }
+ }
+}

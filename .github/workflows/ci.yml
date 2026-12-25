@@ -26,5 +26,5 @@ jobs:
 
       - name: Exercise local planning tools over MCP
         run: |
-          python -m m5_forecast_copilot.src.make_history
-          python -m m15_llmops.mcp_client_demo
+          python -m forecast_copilot.src.make_history
+          python -m llmops.mcp_client_demo

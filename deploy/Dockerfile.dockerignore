@@ -1,0 +1,13 @@
+**
+!deploy/
+!deploy/requirements-api.txt
+!shared/
+!shared/*.py
+!rag_assistant/
+!rag_assistant/src/
+!rag_assistant/src/*.py
+!chatbot/
+!chatbot/server.py
+!chatbot/__init__.py
+!chatbot/src/
+!chatbot/src/*.py

@@ -47,7 +47,7 @@ def _table(df, title, col_widths, colour_cols=(), fontsize=8, row_h=0.5):
 
 
 def m3():
-    df = pd.read_csv(ROOT / "m3_audit_intel/results/field_eval.csv")
+    df = pd.read_csv(ROOT / "audit_extraction/results/field_eval.csv")
     df["family"] = df["doc"].str[:3]
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))
     counts = df["status"].value_counts()
@@ -64,11 +64,11 @@ def m3():
     for i, v in enumerate(ok.values):
         axes[1].text(i, v + 0.02, f"{v:.3f}", ha="center")
     fig.suptitle("M3 - Structured extraction: 0 hallucinated fields", fontweight="bold")
-    _save(fig, "m3_audit_intel", "01_field_eval.png")
+    _save(fig, "audit_extraction", "01_field_eval.png")
 
 
 def m4():
-    df = pd.read_csv(ROOT / "m4_text2sql/results/execacc_dev.csv")
+    df = pd.read_csv(ROOT / "text2sql/results/execacc_dev.csv")
     view = pd.DataFrame({
         "id": df["id"],
         "question": ["\n".join(textwrap.wrap(q, 40)) for q in df["question"]],
@@ -77,11 +77,11 @@ def m4():
     })
     fig = _table(view, f"M4 - Text-to-SQL execution accuracy: {int(df['correct'].sum())}/{len(df)}",
                  [0.5, 3.6, 5.4, 1.5], colour_cols=("result matches gold",), fontsize=7, row_h=0.75)
-    _save(fig, "m4_text2sql", "01_execution_accuracy.png")
+    _save(fig, "text2sql", "01_execution_accuracy.png")
 
 
 def m5():
-    df = pd.read_csv(ROOT / "m5_forecast_copilot/results/agent_eval.csv")
+    df = pd.read_csv(ROOT / "forecast_copilot/results/agent_eval.csv")
     view = pd.DataFrame({
         "id": df["id"],
         "question": ["\n".join(textwrap.wrap(q, 36)) for q in df["question"]],
@@ -94,11 +94,11 @@ def m5():
                        f"groundedness {int(df['grounded'].sum())}/{len(df)}",
                  [0.5, 3.2, 1.0, 1.4, 0.6, 4.6], colour_cols=("right tool", "numbers grounded"),
                  fontsize=7, row_h=0.8)
-    _save(fig, "m5_forecast_copilot", "01_agent_eval.png")
+    _save(fig, "forecast_copilot", "01_agent_eval.png")
 
 
 def m8():
-    r = json.loads((ROOT / "m8_llm_features/results/ablation.json").read_text())
+    r = json.loads((ROOT / "embedding_features/results/ablation.json").read_text())
     labels = ["A: numeric only", "B: embeddings only", "C: numeric + embeddings"]
     vals = [r["auc"]["A_numerics"], r["auc"]["B_embeddings"], r["auc"]["C_numerics_plus_embeddings"]]
     fig, ax = plt.subplots(figsize=(7, 4.2))
@@ -111,11 +111,11 @@ def m8():
     ax.set_title(f"M8 - Churn ablation (n={r['n']}): C - A = +{r['delta_C_minus_A']:.3f}, "
                  f"95% CI [{lo:+.3f}, {hi:+.3f}]", fontsize=10)
     plt.setp(ax.get_xticklabels(), fontsize=8)
-    _save(fig, "m8_llm_features", "01_ablation.png")
+    _save(fig, "embedding_features", "01_ablation.png")
 
 
 def m9():
-    from m9_migration.src.equivalence import run_all
+    from code_migration.src.equivalence import run_all
 
     res = run_all()
     rows = []
@@ -129,7 +129,7 @@ def m9():
     df = pd.DataFrame(rows, columns=["snippet", "verdict", "detail"])
     fig = _table(df, "M9 - Legacy to modern pandas: automatic equivalence check",
                  [2.6, 1.3, 5.2], colour_cols=("verdict",), fontsize=8, row_h=0.6)
-    _save(fig, "m9_migration", "01_equivalence.png")
+    _save(fig, "code_migration", "01_equivalence.png")
 
 
 if __name__ == "__main__":

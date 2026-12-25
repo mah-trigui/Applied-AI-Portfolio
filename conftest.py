@@ -16,9 +16,9 @@ def pytest_configure(config):
     if str(ROOT) not in sys.path:
         sys.path.insert(0, str(ROOT))
 
-    corpus = ROOT / "p1_rag_assistant" / "data" / "corpus"
+    corpus = ROOT / "rag_assistant" / "data" / "corpus"
     if not list(corpus.glob("*.md")):
-        from p1_rag_assistant.src import make_corpus, make_facts
+        from rag_assistant.src import make_corpus, make_facts
 
         make_facts.main()
         make_corpus.main()

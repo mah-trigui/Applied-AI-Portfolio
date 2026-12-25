@@ -51,7 +51,7 @@ def page_overview():
         ("🧪 Embedding Features", "Ablation: do ticket embeddings beat numerics alone?", OFF),
         ("🧭 Migration Equivalence", "Legacy vs modern pandas: equivalence checks", OFF),
         ("🧵 Site Data Quality", "Rule-based QA over the site registry (no LLM)", OFF),
-        ("⚖️ LLM Evaluation", "Judge scores, human calibration, perturbations", OFF),
+        ("⚖️ LLM Evaluation", "Judge scores, bootstrap CIs, perturbations", OFF),
         ("📊 LLMOps Monitor", "Latency / tokens / cost over the call log", OFF),
         ("⚡ Spark Lab", "5M-record PySpark vs pandas summary checks", OFF),
     ]
@@ -61,23 +61,23 @@ def page_overview():
             "and **Text-to-SQL Analyst** - they answer plain-language questions.")
 
 def page_rag():
-    ensure("p1_rag_assistant/data/corpus/RPT-2025-03.md",
-           "p1_rag_assistant.src.make_facts")
-    ensure("p1_rag_assistant/data/corpus/RPT-2025-03.md",
-           "p1_rag_assistant.src.make_corpus")
-    if not (ROOT / "p1_rag_assistant" / "chroma_db" / "chroma.sqlite3").exists():
+    ensure("rag_assistant/data/corpus/RPT-2025-03.md",
+           "rag_assistant.src.make_facts")
+    ensure("rag_assistant/data/corpus/RPT-2025-03.md",
+           "rag_assistant.src.make_corpus")
+    if not (ROOT / "rag_assistant" / "chroma_db" / "chroma.sqlite3").exists():
         with st.spinner("Building the vector index (downloads MiniLM once)..."):
             try:
-                from p1_rag_assistant.src.index import build
+                from rag_assistant.src.index import build
 
                 build("sections")
             except Exception as exc:  # offline / no model cached yet
                 st.error(f"Could not build the index: {exc}\n\n"
-                         "Run `python -m p1_rag_assistant.src.index` once with "
+                         "Run `python -m rag_assistant.src.index` once with "
                          "internet access, then reload this page.")
                 return
-    from p1_rag_assistant.src.answer import answer
-    from p1_rag_assistant.src.retrieve import VARIANTS
+    from rag_assistant.src.answer import answer
+    from rag_assistant.src.retrieve import VARIANTS
 
     st.header("💬 RAG Assistant")
     st.caption(f"**{LIVE}** - retrieval over 54 synthetic TelcoNova documents. The "
@@ -100,7 +100,7 @@ def page_rag():
         with st.expander(f"Retrieved context ({len(r['chunks'])} chunks)"):
             for ch in r["chunks"]:
                 st.markdown(f"`{ch.get('doc_id', '?')}` - {ch['text'][:220]}...")
-    res = ROOT / "p1_rag_assistant" / "results"
+    res = ROOT / "rag_assistant" / "results"
     if res.exists():
         with st.expander("Saved retrieval comparison (dev set)"):
             for f in sorted(res.glob("retrieval_*_dev.csv")):
@@ -109,9 +109,9 @@ def page_rag():
 
 
 def page_chatbot():
-    from m10_chatbot.src.brain import chat_turn
-    from m10_chatbot.src.feedback import log_feedback
-    from m10_chatbot.src.session import STORE
+    from chatbot.src.brain import chat_turn
+    from chatbot.src.feedback import log_feedback
+    from chatbot.src.session import STORE
 
     st.header("🤖 Support Chatbot")
     st.caption(f"**{LIVE}** - multi-turn chat on top of the RAG system. Try a "
@@ -160,8 +160,8 @@ def page_chatbot():
             st.toast("Feedback recorded - this answer will be reviewed.")
 
 def page_sql():
-    ensure("m4_text2sql/data/telconova.duckdb", "m4_text2sql.src.make_db", "build")
-    from m4_text2sql.src.agent import answer as sql_answer
+    ensure("text2sql/data/telconova.duckdb", "text2sql.src.make_db", "build")
+    from text2sql.src.agent import answer as sql_answer
 
     st.header("🗄️ Text-to-SQL Analyst")
     st.caption(f"**{LIVE}** - question to schema retrieval to LLM-written SQL to "
@@ -182,9 +182,9 @@ def page_sql():
 
 
 def page_forecast():
-    ensure("m5_forecast_copilot/data/planning_history.csv",
-           "m5_forecast_copilot.src.make_history", "build")
-    from m5_forecast_copilot.src.agent import run as agent_run
+    ensure("forecast_copilot/data/planning_history.csv",
+           "forecast_copilot.src.make_history", "build")
+    from forecast_copilot.src.agent import run as agent_run
 
     st.header("📈 Planning Copilot")
     st.caption(f"**{LIVE}** - the model may only use numbers returned by "
@@ -204,7 +204,7 @@ def page_forecast():
 
 
 def page_multiagent():
-    from m11_multiagent.src.graph import ask
+    from multiagent.src.graph import ask
 
     st.header("🕸️ Multi-Agent Analyst")
     st.caption(f"**{LIVE}** - a LangGraph supervisor routes each question to a SQL "
@@ -224,8 +224,8 @@ def page_multiagent():
 
 
 def page_docs():
-    from m3_audit_intel.src.extract import extract
-    from m3_audit_intel.src import make_pdfs
+    from audit_extraction.src.extract import extract
+    from audit_extraction.src import make_pdfs
 
     st.header("📄 Document Intelligence")
     st.caption(f"**{LIVE}** - synthetic audit PDFs to strict JSON to Pydantic "
@@ -249,7 +249,7 @@ def page_docs():
     col1, col2 = st.columns(2)
     with col1:
         st.markdown("**Source PDF**")
-        from m3_audit_intel.src.extract import pdf_text
+        from audit_extraction.src.extract import pdf_text
 
         st.text_area("Extracted PDF text (input to the model)",
                      pdf_text(path)[:1500], height=320)
@@ -270,13 +270,13 @@ def page_images():
     st.header("📷 Site Image Triage")
     st.caption("**MIXED** - vision-LLM defect detection with per-defect confidence, "
                "plus an offline calibration report (is that confidence honest?).")
-    folder = ROOT / "m6_image_triage" / "data" / "images"
+    folder = ROOT / "image_triage" / "data" / "images"
     if not list(folder.glob("*.png")):
-        ensure("m6_image_triage/data/images/IMG_000.png",
-               "m6_image_triage.src.make_images", "generate")
+        ensure("image_triage/data/images/IMG_000.png",
+               "image_triage.src.make_images", "generate")
     imgs = sorted(folder.glob("*.png"))
     if not imgs:
-        st.warning("No sample images. Run: python -m m6_image_triage.src.make_images")
+        st.warning("No sample images. Run: python -m image_triage.src.make_images")
         return
     cid = st.selectbox("Site image", [x.stem for x in imgs])
     i1, i2 = st.columns(2)
@@ -285,14 +285,14 @@ def page_images():
     with i2:
         st.markdown("**Triage result**")
         if st.button("Triage image", type="primary"):
-            from m6_image_triage.src.triage import triage
+            from image_triage.src.triage import triage
             with st.spinner("Vision model inspecting..."):
                 r = triage(cid)
             if r["ok"]:
                 st.json(r["data"])
             else:
                 st.error(r["error"])
-    rep = ROOT / "m6_image_triage" / "results" / "calibration_report.json"
+    rep = ROOT / "image_triage" / "results" / "calibration_report.json"
     if rep.exists():
         with st.expander("Offline calibration report", expanded=True):
             st.json(json.loads(rep.read_text(encoding="utf-8")))
@@ -305,13 +305,13 @@ def page_embeddings():
     st.header("🧪 Embedding-Based Tabular ML")
     st.caption(f"**{OFF}** - same model, same split: numerics only vs MiniLM ticket "
                "embeddings vs both. Paired bootstrap CI on the difference.")
-    saved = ROOT / "m8_llm_features" / "results" / "ablation.json"
+    saved = ROOT / "embedding_features" / "results" / "ablation.json"
     if saved.exists():
         st.session_state.wb_m8 = json.loads(saved.read_text(encoding="utf-8"))
     if st.button("Run ablation (about 1 min, local MiniLM)", type="primary"):
-        ensure("m8_llm_features/data/churn_tickets.csv",
-               "m8_llm_features.src.make_churn", "build")
-        from m8_llm_features.src.ablation import run
+        ensure("embedding_features/data/churn_tickets.csv",
+               "embedding_features.src.make_churn", "build")
+        from embedding_features.src.ablation import run
         with st.spinner("Embedding 400 tickets + cross-validating..."):
             st.session_state.wb_m8 = run()
     res = st.session_state.get("wb_m8")
@@ -328,11 +328,11 @@ def page_embeddings():
                    "so the lift is statistical, not vibes.")
     else:
         st.info("No saved result yet. Run the ablation above, or generate data with "
-                "python -m m8_llm_features.src.make_churn")
+                "python -m embedding_features.src.make_churn")
 
 
 def page_migration():
-    from m9_migration.src.equivalence import run_all
+    from code_migration.src.equivalence import run_all
 
     st.header("🧭 Migration Equivalence")
     st.caption(f"**{OFF}** - legacy pandas vs modern rewrite: the checks assert both "
@@ -347,12 +347,12 @@ def page_migration():
 
 
 def page_quality():
-    from m7_site_quality.src.qa_rules import load, check, summary
+    from site_quality.src.qa_rules import load, check, summary
 
     st.header("🧵 Site Data Quality")
     st.caption(f"**{OFF}** - deterministic rules over the synthetic site registry. "
                "No LLM: deterministic checks do not need one.")
-    ensure("m7_site_quality/data/sites.csv", "m7_site_quality.src.make_sites", "build")
+    ensure("site_quality/data/sites.csv", "site_quality.src.make_sites", "build")
     rows = load()
     s = summary(rows)
     c1, c2 = st.columns(2)
@@ -367,8 +367,8 @@ def page_quality():
 def page_eval():
     st.header("⚖️ LLM Evaluation Harness")
     st.caption(f"**{OFF}** - saved results from the LLM-as-judge harness: scores, "
-               "human calibration and perturbation robustness.")
-    res = ROOT / "m2_llm_eval" / "results"
+               "bootstrap confidence intervals and perturbation robustness.")
+    res = ROOT / "llm_eval" / "results"
     judged = res / "judged_v8_two_hop_k4_dev.csv"
     if judged.exists():
         df = pd.read_csv(judged)
@@ -387,12 +387,11 @@ def page_eval():
             st.caption("Does the judge still pass an answer after the number is "
                        "swapped or the citation broken? If yes, the judge is too "
                        "lenient to be trusted.")
-    st.caption("Interactive version with calibration: "
-               "streamlit run m2_llm_eval/dashboard.py")
+    st.caption("Interactive version: streamlit run llm_eval/dashboard.py")
 
 
 def page_ops():
-    from m15_llmops.src.observability import read_log, summarize
+    from llmops.src.observability import read_log, summarize
 
     st.header("📊 LLMOps Monitor")
     st.caption(f"**{OFF}** - metadata of every LLM call made through the shared "
@@ -420,9 +419,9 @@ def page_spark():
     st.header("⚡ Spark Lab - 5M records")
     st.caption(f"**{OFF}** - synthetic CDR table (5M rows, 2025, five regions). "
                "PySpark and pandas must agree on every summary check.")
-    bench = ROOT / "m13_spark_lab" / "results" / "bench.json"
+    bench = ROOT / "spark_lab" / "results" / "bench.json"
     if not bench.exists():
-        st.warning("No saved benchmark. Run: python -m m13_spark_lab.src.spark_etl")
+        st.warning("No saved benchmark. Run: python -m spark_lab.src.spark_etl")
         return
     d = json.loads(bench.read_text(encoding="utf-8"))
     rows = []

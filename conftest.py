@@ -1,8 +1,12 @@
-"""Generate the small synthetic datasets the test suite needs.
+"""Portfolio Root workspace module: conftest.
+
+Create the small fictitious datasets the test suite needs.
 
 Datasets are seeded generators rather than committed files, so a fresh clone
 must build them before tests run. This is offline and takes a few seconds.
-"""
+
+All data in this workspace is fictitious TelcoNova data."""
+# Applied AI Portfolio | portfolio root | conftest (synthetic TelcoNova data)
 import pathlib
 
 import pytest

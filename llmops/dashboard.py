@@ -1,9 +1,14 @@
-"""LLMOps dashboard — Streamlit view over the repo's LLM call log.
+"""TelcoNova sample-data code for llmops (dashboard).
+
+LLMOps dashboard - Streamlit view over the repo's LLM call log.
 
 Run from repo root:
     streamlit run llmops/dashboard.py
-"""
-import pathlib, sys
+
+All data in this workspace is fictitious TelcoNova data."""
+# --- llmops / dashboard -----------------------------------------
+import pathlib
+import sys
 
 import pandas as pd
 import streamlit as st

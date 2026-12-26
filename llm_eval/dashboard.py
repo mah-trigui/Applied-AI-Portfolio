@@ -1,8 +1,14 @@
-"""LLM evaluation dashboard: judge scores, CIs, perturbations, regression.
+"""Part of the Applied AI Portfolio (llm eval / dashboard).
+
+LLM evaluation dashboard: judge scores, CIs, perturbations, regression.
 
 Run from the repo root:  streamlit run llm_eval/dashboard.py
-"""
-import json, sys, pathlib
+
+No real subscriber or network records are used."""
+# Portfolio code: llm_eval/dashboard.py
+import json
+import pathlib
+import sys
 import pandas as pd
 import streamlit as st
 

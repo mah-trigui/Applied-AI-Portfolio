@@ -1,3 +1,5 @@
+# --- rag_assistant / test_chunking ------------------------------
+
 from rag_assistant.src.docs import load_docs
 from rag_assistant.src.chunking import CHUNKERS
 
@@ -11,5 +13,5 @@ def test_chunkers_cover_all_docs():
 
 
 def test_sections_have_title_prefix():
-    d = [x for x in load_docs() if x["doc_id"] == "RPT-2025-03"][0]
-    assert all(c["text"].startswith(d["title"]) for c in CHUNKERS["sections"](d))
+    doc = [x for x in load_docs() if x["doc_id"] == "RPT-2025-03"][0]
+    assert all(c["text"].startswith(doc["title"]) for c in CHUNKERS["sections"](doc))

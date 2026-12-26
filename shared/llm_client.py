@@ -1,4 +1,10 @@
-import hashlib, json, os, pathlib, time
+# Portfolio code: shared/llm_client.py
+
+import hashlib
+import json
+import os
+import pathlib
+import time
 from functools import lru_cache
 from dotenv import load_dotenv
 from openai import OpenAI, RateLimitError, APIConnectionError
@@ -39,29 +45,29 @@ def base_url(provider: str) -> str:
     return url
 
 
-def _client(provider: str) -> OpenAI:
-    key = os.getenv(f"{provider.upper()}_API_KEY") or "ollama"
-    return OpenAI(base_url=base_url(provider), api_key=key)
+def _make_openai_client(provider: str) -> OpenAI:
+    cache_key = os.getenv(f"{provider.upper()}_API_KEY") or "ollama"
+    return OpenAI(base_url=base_url(provider), api_key=cache_key)
 
 
 @lru_cache(maxsize=2)
-def _local_model(model_name: str):
+def _load_local_pair(model_name: str):
     from transformers import AutoModelForCausalLM, AutoTokenizer
     tok = AutoTokenizer.from_pretrained(model_name)
     return tok, AutoModelForCausalLM.from_pretrained(model_name)
 
 
-def _call_local(model_name, messages, max_new_tokens=256):
+def _run_local_generation(model_name, messages, max_new_tokens=256):
     """Run a Hugging Face model on this machine; the prompt never leaves the PC."""
     import torch
-    tok, model = _local_model(model_name)
+    tok, engine = _load_local_pair(model_name)
     ids = tok.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt", return_dict=True)
-    t0 = time.time()
+    start_s = time.time()
     with torch.no_grad():
-        out = model.generate(**ids, max_new_tokens=max_new_tokens, do_sample=False)
-    new = out[0][ids["input_ids"].shape[1]:]
-    text = tok.decode(new, skip_special_tokens=True)
-    return text, time.time() - t0, ids["input_ids"].shape[1], len(new)
+        payload = engine.generate(**ids, max_new_tokens=max_new_tokens, do_sample=False)
+    new = payload[0][ids["input_ids"].shape[1]:]
+    body = tok.decode(new, skip_special_tokens=True)
+    return body, time.time() - start_s, ids["input_ids"].shape[1], len(new)
 
 
 @retry(
@@ -70,41 +76,51 @@ def _call_local(model_name, messages, max_new_tokens=256):
     wait=wait_exponential(multiplier=2, min=4, max=60),
     reraise=True,
 )
-def _call(provider, model_name, messages, temperature, json_mode):
+def _send_completion(provider, model_name, messages, temperature, json_mode):
     global _last_call
     gap = MIN_INTERVAL - (time.time() - _last_call)
     if gap > 0:
         time.sleep(gap)
     kwargs = {"response_format": {"type": "json_object"}} if json_mode else {}
-    t0 = time.time()
-    resp = _client(provider).chat.completions.create(
+    started_at = time.time()
+    resp = _make_openai_client(provider).chat.completions.create(
         model=model_name, messages=messages, temperature=temperature, **kwargs
     )
     _last_call = time.time()
-    return resp, time.time() - t0
+    return resp, time.time() - started_at
+
+
+def _cache_file(spec, messages, temperature, json_mode):
+    """Deterministic cache path for a generation request."""
+    digest = hashlib.sha256(
+        json.dumps([spec, messages, temperature, json_mode], sort_keys=True).encode()
+    ).hexdigest()
+    return CACHE_DIR / f"{digest}.json"
+
+
+def _persist_call(fpath, payload):
+    """Store the response in the cache and append to the JSONL log."""
+    fpath.write_text(json.dumps(payload), encoding="utf-8")
+    with LOG_FILE.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps({**payload, "ts": time.time()}) + "\n")
 
 
 def chat(messages, model=None, temperature=0.0, json_mode=False, use_cache=True) -> dict:
-    """Return {text, model, latency_s, prompt_tokens, completion_tokens, cached}."""
+    """Produce {text, model, latency_s, prompt_tokens, completion_tokens, cached}."""
     spec = model or os.environ["GEN_MODEL"]
     provider, model_name = spec.split(":", 1)
-    key = hashlib.sha256(
-        json.dumps([spec, messages, temperature, json_mode], sort_keys=True).encode()
-    ).hexdigest()
-    path = CACHE_DIR / f"{key}.json"
-    if use_cache and path.exists():
-        return {**json.loads(path.read_text(encoding="utf-8")), "cached": True}
+    fpath = _cache_file(spec, messages, temperature, json_mode)
+    if use_cache and fpath.exists():
+        return {**json.loads(fpath.read_text(encoding="utf-8")), "cached": True}
     if provider == "local":
-        text, latency, p_tok, c_tok = _call_local(model_name, messages)
-        out = {"text": text, "model": spec, "latency_s": round(latency, 3),
+        blob_text, latency, p_tok, c_tok = _run_local_generation(model_name, messages)
+        result_set = {"text": blob_text, "model": spec, "latency_s": round(latency, 3),
                "prompt_tokens": p_tok, "completion_tokens": c_tok, "cached": False}
-        path.write_text(json.dumps(out), encoding="utf-8")
-        with LOG_FILE.open("a", encoding="utf-8") as f:
-            f.write(json.dumps({**out, "ts": time.time()}) + "\n")
-        return out
-    resp, latency = _call(provider, model_name, messages, temperature, json_mode)
+        _persist_call(fpath, result_set)
+        return result_set
+    resp, latency = _send_completion(provider, model_name, messages, temperature, json_mode)
     usage = resp.usage
-    out = {
+    result_set = {
         "text": resp.choices[0].message.content or "",
         "model": spec,
         "latency_s": round(latency, 3),
@@ -112,7 +128,5 @@ def chat(messages, model=None, temperature=0.0, json_mode=False, use_cache=True)
         "completion_tokens": getattr(usage, "completion_tokens", None),
         "cached": False,
     }
-    path.write_text(json.dumps(out), encoding="utf-8")
-    with LOG_FILE.open("a", encoding="utf-8") as f:
-        f.write(json.dumps({**out, "ts": time.time()}) + "\n")
-    return out
+    _persist_call(fpath, result_set)
+    return result_set

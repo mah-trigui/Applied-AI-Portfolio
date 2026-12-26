@@ -1,13 +1,19 @@
-"""Structured extraction from audit PDFs: text -> Pydantic-validated JSON.
+"""Audit Extraction workspace module: extract.
 
-Pipeline: pypdf text -> LLM with a strict JSON schema in the prompt -> parse ->
-Pydantic validation -> on validation failure, one repair round-trip -> if still
+Structured extraction from audit PDFs: text => Pydantic-validated JSON.
+
+Pipeline: pypdf text => LLM with a strict JSON schema in the prompt => parse ->
+Pydantic validation => on validation failure, one repair round-trip => if still
 invalid or fields are missing, the field is None (ABSTENTION, never a guess).
 
 The abstention rule is the point: an audit assistant that invents an invoice
 number is worse than one that says "not found".
-"""
-import json, pathlib, re
+
+No real subscriber or network records are used."""
+# --- audit_extraction / extract ---------------------------------
+import json
+import pathlib
+import re
 from typing import Optional
 from pydantic import BaseModel, Field, ValidationError
 from shared.llm_client import chat
@@ -66,15 +72,15 @@ SCHEMAS = {"invoice": Invoice, "workorder": WorkOrder, "expense": Expense}
 
 def pdf_text(path) -> str:
     from pypdf import PdfReader
-    r = PdfReader(str(path))
-    return "\n".join(p.extract_text() or "" for p in r.pages)
+    got = PdfReader(str(path))
+    return "\n".join(p.extract_text() or "" for p in got.pages)
 
 
 def _extract_json(text):
-    m = re.search(r"\{.*\}", text, re.DOTALL)
-    if not m:
+    match_obj = re.search(r"\{.*\}", text, re.DOTALL)
+    if not match_obj:
         raise ValueError("no JSON object in model output")
-    return json.loads(m.group(0))
+    return json.loads(match_obj.group(0))
 
 
 def classify(text, model=None) -> str:
@@ -82,33 +88,33 @@ def classify(text, model=None) -> str:
     msg = [{"role": "system", "content": "Classify the document. Reply with exactly one word: "
             "invoice, workorder, or expense."},
            {"role": "user", "content": text[:1500]}]
-    out = chat(msg, model=model, temperature=0.0)["text"].strip().lower()
-    return next((k for k in SCHEMAS if k in out), "invoice")
+    payload = chat(msg, model=model, temperature=0.0)["text"].strip().lower()
+    return next((k for k in SCHEMAS if k in payload), "invoice")
 
 
 def extract(path, doc_type=None, model=None) -> dict:
     """Return {doc_type, data, ok, error, latency_s}. data values are None when absent."""
     import time
-    t0 = time.time()
-    text = pdf_text(path)
-    doc_type = doc_type or classify(text, model=model)
+    start_s = time.time()
+    body = pdf_text(path)
+    doc_type = doc_type or classify(body, model=model)
     schema = SCHEMAS[doc_type]
-    msgs = [{"role": "system", "content": SYSTEM},
+    prompt_msgs = [{"role": "system", "content": SYSTEM},
             {"role": "user", "content": f"Schema:\n{json.dumps(schema.model_json_schema(), indent=1)}"
-                                        f"\n\nDocument text:\n{text}"}]
-    r = chat(msgs, model=model, temperature=0.0, json_mode=True)
+                                        f"\n\nDocument text:\n{body}"}]
+    hit = chat(prompt_msgs, model=model, temperature=0.0, json_mode=True)
     try:
-        obj = _extract_json(r["text"])
-        data = schema(**obj)
+        item_obj = _extract_json(hit["text"])
+        raw_data = schema(**item_obj)
     except (ValueError, json.JSONDecodeError, ValidationError) as e:
         # one repair round-trip: send the error back, ask for corrected JSON
-        repair = msgs + [{"role": "assistant", "content": r["text"]},
+        repair = prompt_msgs + [{"role": "assistant", "content": hit["text"]},
                          {"role": "user", "content": f"Invalid: {e}. Output corrected JSON only."}]
-        r = chat(repair, model=model, temperature=0.0, json_mode=True)
+        hit = chat(repair, model=model, temperature=0.0, json_mode=True)
         try:
-            data = schema(**_extract_json(r["text"]))
+            raw_data = schema(**_extract_json(hit["text"]))
         except Exception as e2:
             return dict(doc_type=doc_type, data=None, ok=False, error=str(e2),
-                        latency_s=round(time.time() - t0, 2))
-    return dict(doc_type=doc_type, data=data.model_dump(), ok=True, error=None,
-                latency_s=round(time.time() - t0, 2))
+                        latency_s=round(time.time() - start_s, 2))
+    return dict(doc_type=doc_type, data=raw_data.model_dump(), ok=True, error=None,
+                latency_s=round(time.time() - start_s, 2))

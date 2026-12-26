@@ -1,4 +1,9 @@
-"""Optional hosted baseline. Explicit opt-in: 300 synthetic prompts may exceed free quota."""
+"""Applied AI Portfolio - Finetune / api_baseline.
+
+Optional hosted baseline. Explicit opt-in: 300 fictitious prompts may exceed free quota.
+
+Uses only generated TelcoNova sample data."""
+# Portfolio code: finetune/src/api_baseline.py
 import argparse
 import json
 from pathlib import Path
@@ -14,10 +19,10 @@ def main():
     root = Path(__file__).resolve().parents[1]
     _, test = split(root / "dataset.jsonl")
     predictions = []
-    for row in test:
+    for entry in test:
         result = chat([{"role": "system", "content": SYSTEM},
-                       {"role": "user", "content": row["input"]}], temperature=0.0)
-        predictions.append({"input": row["input"], "pred": result["text"]})
+                       {"role": "user", "content": entry["input"]}], temperature=0.0)
+        predictions.append({"input": entry["input"], "pred": result["text"]})
     print(evaluate(test, predictions))
     with (root / "results_api.jsonl").open("w", encoding="utf-8") as output:
         for item in predictions:

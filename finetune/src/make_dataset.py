@@ -1,10 +1,14 @@
-"""Builds the M14 fine-tuning dataset: churn feature row -> gold 3-line analyst summary.
+"""Applied AI Portfolio - Finetune / make_dataset.
+
+Assembles the fine-tuning fine-tuning dataset: churn feature row -> gold 3-line analyst summary.
 
 Deterministic rule-based gold labels (no LLM in the loop) so the eval is honest.
 
 Usage (repo root):
     python -X utf8 -m finetune.src.make_dataset
-"""
+
+Uses only generated TelcoNova sample data."""
+# Portfolio code: finetune/src/make_dataset.py
 from __future__ import annotations
 
 import json
@@ -32,21 +36,21 @@ def gold_summary(row: dict) -> str:
     """3 deterministic lines: risk band | top driver | recommended action."""
     band = "high" if row["churn_score"] >= 0.7 else ("medium" if row["churn_score"] >= 0.4 else "low")
     # only genuinely adverse values can be a driver
-    adverse = [(k, row[k]) for k in DRIVERS if _z(k, row[k]) > 0.5]
-    adverse.sort(key=lambda kv: -_z(kv[0], kv[1]))
-    lines = [f"RISK: {band} (score {row['churn_score']:.2f})"]
+    adverse = [(k, row[k]) for k in DRIVERS if _standardize(k, row[k]) > 0.5]
+    adverse.sort(key=lambda kv: -_standardize(kv[0], kv[1]))
+    text_lines = [f"RISK: {band} (score {row['churn_score']:.2f})"]
     if adverse:
-        key, val = adverse[0]
-        _, tmpl = DRIVERS[key]
-        v = int(val) if float(val).is_integer() else round(float(val), 1)
-        lines.append("DRIVER: " + tmpl.format(v=v))
+        cache_key, val = adverse[0]
+        _, tmpl = DRIVERS[cache_key]
+        value_v = int(val) if float(val).is_integer() else round(float(val), 1)
+        text_lines.append("DRIVER: " + tmpl.format(v=value_v))
     else:
-        lines.append("DRIVER: none significant")
+        text_lines.append("DRIVER: none significant")
     action = ("retention call + tailored discount" if band == "high"
               else "proactive check-in" if band == "medium"
               else "no action")
-    lines.append(f"ACTION: {action}")
-    return "\n".join(lines)
+    text_lines.append(f"ACTION: {action}")
+    return "\n".join(text_lines)
 
 
 _ZSTATS = {"tenure_months": (30, 20), "monthly_charges": (48, 18),
@@ -55,39 +59,39 @@ _ZSTATS = {"tenure_months": (30, 20), "monthly_charges": (48, 18),
            "contract_days_left": (200, 120)}
 
 
-def _z(key: str, val: float) -> float:
+def _standardize(key: str, val: float) -> float:
     mu, sd = _ZSTATS[key]
     direction = -1 if key in {"tenure_months", "contract_days_left", "data_used_gb"} else 1
     return direction * (val - mu) / sd
 
 
 def main(n: int = 1500, seed: int = 42):
-    rng = random.Random(seed)
-    rows = []
-    for i in range(n):
-        row = {
-            "subscriber_id": f"SUB-{i:05d}",
-            "segment": rng.choice(SEGMENTS),
-            "tenure_months": round(rng.uniform(1, 90), 1),
-            "monthly_charges": max(0, round(rng.gauss(48, 18), 2)),
-            "complaints_90d": max(0, int(rng.gauss(1.2, 1.5))),
-            "outage_minutes_90d": max(0, int(rng.gauss(90, 120))),
-            "late_payments_180d": max(0, int(rng.gauss(0.8, 1.1))),
-            "data_used_gb": round(max(0.1, rng.gauss(9, 6)), 1),
-            "contract_days_left": max(0, int(rng.gauss(200, 120))),
+    gen = random.Random(seed)
+    records = []
+    for idx in range(n):
+        entry = {
+            "subscriber_id": f"SUB-{idx:05d}",
+            "segment": gen.choice(SEGMENTS),
+            "tenure_months": round(gen.uniform(1, 90), 1),
+            "monthly_charges": max(0, round(gen.gauss(48, 18), 2)),
+            "complaints_90d": max(0, int(gen.gauss(1.2, 1.5))),
+            "outage_minutes_90d": max(0, int(gen.gauss(90, 120))),
+            "late_payments_180d": max(0, int(gen.gauss(0.8, 1.1))),
+            "data_used_gb": round(max(0.1, gen.gauss(9, 6)), 1),
+            "contract_days_left": max(0, int(gen.gauss(200, 120))),
         }
-        # synthetic score driven by the features (so drivers and score agree)
-        z = sum(_z(k, v) for k, v in row.items() if k in DRIVERS)
-        row["churn_score"] = round(min(0.98, max(0.02, 0.55 + z / 10 + rng.gauss(0, 0.08))), 2)
-        rows.append(row)
+        # fictitious score driven by the features (so drivers and score agree)
+        z = sum(_standardize(k, v) for k, v in entry.items() if k in DRIVERS)
+        entry["churn_score"] = round(min(0.98, max(0.02, 0.55 + z / 10 + gen.gauss(0, 0.08))), 2)
+        records.append(entry)
 
-    df = pd.DataFrame(rows)
+    frame = pd.DataFrame(records)
     with OUT.open("w", encoding="utf-8") as fh:
-        for _, r in df.iterrows():
-            d = r.to_dict()
-            user = json.dumps({k: d[k] for k in list(DRIVERS) + ["segment", "churn_score"]})
-            fh.write(json.dumps({"input": user, "output": gold_summary(d)}, ensure_ascii=False) + "\n")
-    print(f"wrote {len(df)} examples -> {OUT}")
+        for _, got in frame.iterrows():
+            doc = got.to_dict()
+            user = json.dumps({k: doc[k] for k in list(DRIVERS) + ["segment", "churn_score"]})
+            fh.write(json.dumps({"input": user, "output": gold_summary(doc)}, ensure_ascii=False) + "\n")
+    print(f"wrote {len(frame)} examples -> {OUT}")
 
 
 if __name__ == "__main__":

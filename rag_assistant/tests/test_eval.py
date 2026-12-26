@@ -1,10 +1,12 @@
+# Portfolio code: rag_assistant/tests/test_eval.py
+
 from rag_assistant.src.quick_eval import answer_correct
 
 
 def test_numeric_tolerance():
-    q = {"type": "numeric", "expected_number": 1.85}
-    assert answer_correct(q, {"answer": "1.85% [RPT-2025-03]"})
-    assert not answer_correct(q, {"answer": "1.9%"})
+    ask = {"type": "numeric", "expected_number": 1.85}
+    assert answer_correct(ask, {"answer": "1.85% [RPT-2025-03]"})
+    assert not answer_correct(ask, {"answer": "1.9%"})
 
 
 def test_keywords_and_refusal():

@@ -1,8 +1,12 @@
-"""TelcoNova Retention RAG Assistant — Streamlit UI.
+"""Rag Assistant workspace module: app.
+
+TelcoNova Retention RAG Assistant - Streamlit UI.
 
 Run from the repo root:
     .venv/Scripts/streamlit.exe run rag_assistant/app.py
-"""
+
+Uses only generated TelcoNova sample data."""
+# --- rag_assistant / app ----------------------------------------
 import pathlib
 import sys
 
@@ -46,8 +50,8 @@ def load_corpus():
 
 @st.cache_data
 def load_eval():
-    p = RESULTS / "retrieval_summary_dev.csv"
-    return pd.read_csv(p) if p.exists() else None
+    fpath = RESULTS / "retrieval_summary_dev.csv"
+    return pd.read_csv(fpath) if fpath.exists() else None
 
 
 st.title("📡 TelcoNova Retention RAG Assistant")
@@ -61,7 +65,7 @@ if n_chunks == 0:
 
 tab_qa, tab_corpus, tab_eval = st.tabs(["💬 Ask", "📚 Corpus", "📊 Evaluation"])
 
-# ---------------------------------------------------------------- Ask tab
+# -- Ask tab --
 with tab_qa:
     left, right = st.columns([2, 1])
     with left:
@@ -84,10 +88,10 @@ with tab_qa:
             r = answer(question, variant)
         st.subheader("Answer")
         st.markdown(f"**{r['answer']}**")
-        m1, m2, m3 = st.columns(3)
-        m1.metric("Latency", f"{r['latency_s']} s")
-        m2.metric("Prompt tokens", r["prompt_tokens"] or "?")
-        m3.metric("Citations", len(r["cited"]))
+        col_latency, col_tokens, col_cites = st.columns(3)
+        col_latency.metric("Latency", f"{r['latency_s']} s")
+        col_tokens.metric("Prompt tokens", r["prompt_tokens"] or "?")
+        col_cites.metric("Citations", len(r["cited"]))
         if r["cited"]:
             st.markdown("**Sources:** " + " ".join(f"`[{d}]`" for d in r["cited"]))
         with st.expander(f"Retrieved chunks ({len(r['chunks'])})"):
@@ -96,7 +100,7 @@ with tab_qa:
                 st.text(c["text"][:400] + ("..." if len(c["text"]) > 400 else ""))
                 st.divider()
 
-# ---------------------------------------------------------------- Corpus tab
+# -- Corpus tab --
 with tab_corpus:
     docs = load_corpus()
     st.caption(f"{len(docs)} documents · {n_chunks} indexed chunks (sections chunker)")
@@ -109,7 +113,7 @@ with tab_corpus:
         st.markdown(f"`{d['doc_id']}` · {d['type']} · {d['date']}")
         st.markdown(d["body"])
 
-# ---------------------------------------------------------------- Eval tab
+# -- Eval tab --
 with tab_eval:
     st.subheader("Retrieval variants — dev split")
     ev = load_eval()

@@ -1,14 +1,19 @@
-"""Offline tests for M15 (observability + MCP tool registration). No API, no server."""
+"""TelcoNova sample-data code for llmops (test_m15).
+
+Unit checks covering LLM operations (observability + MCP tool registration). No API, no server.
+
+No real subscriber or network records are used."""
+# Portfolio code: llmops/tests/test_m15.py
 import json
 import pathlib
 
 from llmops.src.observability import summarize, read_log
 
 
-def _write(tmp_path, rows):
-    p = tmp_path / "calls.jsonl"
-    p.write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
-    return p
+def _emit_line(tmp_path, rows):
+    fpath = tmp_path / "calls.jsonl"
+    fpath.write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
+    return fpath
 
 
 def test_summarize_empty(tmp_path):
@@ -17,14 +22,14 @@ def test_summarize_empty(tmp_path):
 
 
 def test_summarize_tolerates_torn_lines(tmp_path):
-    p = _write(tmp_path, [{"ts": 1, "model": "groq:x", "latency_s": 1.0,
+    loc = _emit_line(tmp_path, [{"ts": 1, "model": "groq:x", "latency_s": 1.0,
                            "prompt_tokens": 10, "completion_tokens": 5, "cached": False}])
-    p.write_text(p.read_text(encoding="utf-8") + "\n{torn json", encoding="utf-8")
-    assert len(read_log(p)) == 1
+    loc.write_text(loc.read_text(encoding="utf-8") + "\n{torn json", encoding="utf-8")
+    assert len(read_log(loc)) == 1
 
 
 def test_summarize_metrics(tmp_path):
-    rows = [
+    records = [
         {"ts": 1, "model": "groq:x", "latency_s": 1.0, "prompt_tokens": 100,
          "completion_tokens": 50, "cached": False},
         {"ts": 2, "model": "groq:x", "latency_s": 3.0, "prompt_tokens": 100,
@@ -32,13 +37,13 @@ def test_summarize_metrics(tmp_path):
         {"ts": 3, "model": "openrouter:y", "latency_s": 2.0, "prompt_tokens": 0,
          "completion_tokens": 0, "cached": False},
     ]
-    s = summarize(rows)
-    assert s["n"] == 3
-    assert s["cache_hit_rate"] == round(1 / 3, 3)
-    assert s["models"] == {"groq:x": 2, "openrouter:y": 1}
-    assert s["p50_latency_s"] == 2.0
-    assert s["prompt_tokens"] == 200 and s["completion_tokens"] == 100
-    assert s["est_cost_usd"] > 0
+    txt = summarize(records)
+    assert txt["n"] == 3
+    assert txt["cache_hit_rate"] == round(1 / 3, 3)
+    assert txt["models"] == {"groq:x": 2, "openrouter:y": 1}
+    assert txt["p50_latency_s"] == 2.0
+    assert txt["prompt_tokens"] == 200 and txt["completion_tokens"] == 100
+    assert txt["est_cost_usd"] > 0
 
 
 def test_mcp_server_registers_four_tools():

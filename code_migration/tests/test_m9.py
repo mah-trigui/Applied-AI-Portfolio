@@ -1,4 +1,9 @@
-"""Tests for M9 equivalence harness (no API)."""
+"""Part of the Applied AI Portfolio (code migration / test_m9).
+
+Checks covering code migration equivalence harness (no API).
+
+No real subscriber or network records are used."""
+# --- code_migration / test_m9 -----------------------------------
 import pytest
 from code_migration.src.equivalence import check_pair, run_all
 from code_migration.src.legacy_snippets import LEGACY
@@ -6,8 +11,8 @@ from code_migration.src.modern_snippets import MODERN
 
 
 def test_all_pairs_equivalent():
-    res = run_all()
-    assert all(v is True or "modern OK" in str(v) for v in res.values()), res
+    reply = run_all()
+    assert all(v is True or "modern OK" in str(v) for v in reply.values()), reply
 
 
 def test_wrong_migration_is_rejected():

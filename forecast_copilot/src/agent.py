@@ -1,14 +1,19 @@
-"""Tool-calling agent loop for the planning copilot.
+"""Applied AI Portfolio - Forecast Copilot / agent.
+
+Tool-calling agent loop for the planning copilot.
 
 Protocol: the model must reply with a single JSON object per turn, either
 {"tool": name, "args": {...}} to call a tool, or {"answer": "..."} to finish.
 Guardrails:
-- unknown tool / bad args -> the error text is fed back, model retries (max turns)
+- unknown tool / bad args => the error text is fed back, model retries (max turns)
 - the final answer may only cite numbers that appeared in a tool result
-  (verified by _numbers_grounded); an ungrounded answer is rejected once and
+  (verified by _numbers_grounded); an unevidence-backed answer is rejected once and
   the model is told which numbers are not in any tool output.
-"""
-import json, re
+
+All data in this workspace is fictitious TelcoNova data."""
+# Applied AI Portfolio | forecast_copilot | agent (synthetic TelcoNova data)
+import json
+import re
 from shared.llm_client import chat
 from forecast_copilot.src.tools import TOOLS, TOOL_DOCS
 
@@ -22,60 +27,64 @@ You answer ONLY with tool-grounded numbers. Rules:
 
 
 def _parse(text):
-    m = re.search(r"\{.*\}", text, re.DOTALL)
-    if not m:
+    match_obj = re.search(r"\{.*\}", text, re.DOTALL)
+    if not match_obj:
         return None
     try:
-        return json.loads(m.group(0))
+        return json.loads(match_obj.group(0))
     except json.JSONDecodeError:
         return None
 
 
-def _numbers_in(obj):
+def _pull_numbers_from(obj):
     """All numbers appearing in a tool result, as strings for citation check."""
     return set(re.findall(r"-?\d+(?:\.\d+)?", json.dumps(obj)))
 
 
 def _numbers_grounded(answer, seen_numbers):
     """Every number in the answer must appear in some tool result."""
-    for n in re.findall(r"-?\d+(?:\.\d+)?", answer):
-        if n not in seen_numbers and n.rstrip("0").rstrip(".") not in {
+    for cnt in re.findall(r"-?\d+(?:\.\d+)?", answer):
+        if cnt not in seen_numbers and cnt.rstrip("0").rstrip(".") not in {
                 x.rstrip("0").rstrip(".") for x in seen_numbers}:
-            return False, n
+            return False, cnt
     return True, None
 
 
+def _invoke_tool(label, args):
+    """Run a registered planning tool, converting bad calls into error payloads."""
+    if label not in TOOLS:
+        return {"error": f"unknown tool {label!r}"}
+    try:
+        return TOOLS[label](**(args or {}))
+    except TypeError as e:
+        return {"error": f"bad args: {e}"}
+
+
 def run(question, model=None, max_turns=6):
-    msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": question}]
+    prompt_msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": question}]
     seen_numbers, trace = set(), []
     rejected_once = False
     for _ in range(max_turns):
-        r = chat(msgs, model=model, temperature=0.0, json_mode=True)
-        obj = _parse(r["text"])
-        if obj is None:
-            msgs.append({"role": "assistant", "content": r["text"]})
-            msgs.append({"role": "user", "content": "Invalid reply. One JSON object only."})
+        got = chat(prompt_msgs, model=model, temperature=0.0, json_mode=True)
+        item_obj = _parse(got["text"])
+        if item_obj is None:
+            prompt_msgs.append({"role": "assistant", "content": got["text"]})
+            prompt_msgs.append({"role": "user", "content": "Invalid reply. One JSON object only."})
             continue
-        if "answer" in obj:
-            ok, bad = _numbers_grounded(obj["answer"], seen_numbers)
-            if not ok and not rejected_once:
+        if "answer" in item_obj:
+            passed, bad = _numbers_grounded(item_obj["answer"], seen_numbers)
+            if not passed and not rejected_once:
                 rejected_once = True
-                msgs.append({"role": "assistant", "content": r["text"]})
-                msgs.append({"role": "user", "content":
+                prompt_msgs.append({"role": "assistant", "content": got["text"]})
+                prompt_msgs.append({"role": "user", "content":
                              f"Number {bad} is not in any tool result. Call a tool or remove it."})
                 continue
-            return dict(answer=obj["answer"], grounded=ok, trace=trace, turns=len(trace))
-        name = obj.get("tool")
-        if name not in TOOLS:
-            out = {"error": f"unknown tool {name!r}"}
-        else:
-            try:
-                out = TOOLS[name](**(obj.get("args") or {}))
-            except TypeError as e:
-                out = {"error": f"bad args: {e}"}
-        trace.append(dict(tool=name, args=obj.get("args"), result=out))
-        seen_numbers |= _numbers_in(out)
-        msgs.append({"role": "assistant", "content": r["text"]})
-        msgs.append({"role": "user", "content": f"Tool result: {json.dumps(out)}"})
+            return dict(answer=item_obj["answer"], grounded=passed, trace=trace, turns=len(trace))
+        label = item_obj.get("tool")
+        payload = _invoke_tool(label, item_obj.get("args"))
+        trace.append(dict(tool=label, args=item_obj.get("args"), result=payload))
+        seen_numbers |= _pull_numbers_from(payload)
+        prompt_msgs.append({"role": "assistant", "content": got["text"]})
+        prompt_msgs.append({"role": "user", "content": f"Tool result: {json.dumps(payload)}"})
     return dict(answer=None, grounded=False, trace=trace, turns=len(trace),
                 error="max turns exceeded")

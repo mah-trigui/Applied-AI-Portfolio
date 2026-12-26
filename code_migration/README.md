@@ -8,10 +8,10 @@ tests as the hand-written migration, on randomised inputs.
 
 | Case | Legacy pattern | Modern fix |
 |---|---|---|
-| M1 | chained assignment (`sub['x']=1` on a filter view) | vectorised boolean assignment |
-| M2 | `df.append(frame)` loop | `pd.concat` (append removed in pandas 2.0) |
-| M3 | `apply` with global side-effect | `cumsum` |
-| M4 | `groupby.agg(lambda s: s.mean())` | `.mean()` |
+| chained assignment (`sub['x']=1` on a filter view) | vectorised boolean assignment |
+| `df.append(frame)` loop | `pd.concat` (append removed in pandas 2.0) |
+| `apply` with global side-effect | `cumsum` |
+| `groupby.agg(lambda s: s.mean())` | `.mean()` |
 
 ## How acceptance works
 
@@ -29,7 +29,7 @@ of `> 50`) **fails** the check — the gate discriminates, it doesn't rubber-sta
 ## Results (measured, no API needed for the harness)
 
 - 4/4 hand-written migrations pass equivalence on this pandas (2.x).
-- M2's legacy code **crashes** on pandas 2.x — the harness reports that as the
+- The append-loop's legacy code **crashes** on pandas 2.x — the harness reports that as the
   migration finding itself ("legacy broken; modern OK").
 - Wrong-migration rejection test passes (the gate catches a plausible bug).
 

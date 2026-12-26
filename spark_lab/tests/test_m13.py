@@ -1,5 +1,11 @@
-"""Offline tests for M13 (no Spark session, no big data): generator correctness
-and pandas-reference logic on a tiny frame."""
+"""Part of the Applied AI Portfolio (spark lab / test_m13).
+
+Unit checks covering Spark lab (no Spark session, no big data): generator correctness
+
+and pandas-reference logic on a tiny frame.
+
+Uses only generated TelcoNova sample data."""
+# Portfolio code: spark_lab/tests/test_m13.py
 import numpy as np
 import pandas as pd
 import pytest
@@ -22,10 +28,10 @@ def test_generator_shape_and_dtypes(small):
 
 
 def test_voice_data_exclusivity(small):
-    v = small[small.call_type == "voice"]
-    d = small[small.call_type == "data"]
-    assert (v.data_mb == 0).all()
-    assert (d.duration_s == 0).all()
+    val = small[small.call_type == "voice"]
+    doc = small[small.call_type == "data"]
+    assert (val.data_mb == 0).all()
+    assert (doc.duration_s == 0).all()
     assert (small.cost_eur >= 0).all()
 
 

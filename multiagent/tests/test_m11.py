@@ -1,8 +1,12 @@
-"""Offline tests for the M11 LangGraph multi-agent graph.
+"""Applied AI Portfolio - Multiagent / test_m11.
+
+Unit checks covering the multi-agent demo LangGraph multi-agent graph.
 
 The LLM and the two specialist agents are stubbed; we test graph wiring,
 routing, the both-path data flow, and the writer's number-grounding check.
-"""
+
+Uses only generated TelcoNova sample data."""
+# --- multiagent / test_m11 --------------------------------------
 import json
 import pytest
 
@@ -29,7 +33,7 @@ def stub(monkeypatch):
     return calls
 
 
-def _route_chat(route):
+def _classify_intent(route):
     def chat_(msgs, **kw):
         if "supervisor" in msgs[0]["content"] or "Route the user question" in msgs[0]["content"]:
             return {"text": json.dumps({"route": route, "reason": "t"})}
@@ -38,34 +42,34 @@ def _route_chat(route):
 
 
 def test_sql_route_only_calls_sql_agent(monkeypatch, stub):
-    monkeypatch.setattr(G, "chat", _route_chat("sql"))
-    out = G.ask("how many sites?")
-    assert out["route"] == "sql"
+    monkeypatch.setattr(G, "chat", _classify_intent("sql"))
+    payload = G.ask("how many sites?")
+    assert payload["route"] == "sql"
     assert stub["sql"] == 1 and stub["fc"] == 0
-    nodes = [t["node"] for t in out["trace"]]
+    nodes = [t["node"] for t in payload["trace"]]
     assert nodes == ["supervisor", "sql_agent", "writer"]
 
 
 def test_forecast_route_only_calls_forecast(monkeypatch, stub):
-    monkeypatch.setattr(G, "chat", _route_chat("forecast"))
-    out = G.ask("capacity gap?")
-    assert out["route"] == "forecast"
+    monkeypatch.setattr(G, "chat", _classify_intent("forecast"))
+    result_set = G.ask("capacity gap?")
+    assert result_set["route"] == "forecast"
     assert stub["sql"] == 0 and stub["fc"] == 1
-    assert [t["node"] for t in out["trace"]] == ["supervisor", "forecast_agent", "writer"]
+    assert [t["node"] for t in result_set["trace"]] == ["supervisor", "forecast_agent", "writer"]
 
 
 def test_both_route_chains_sql_into_forecast(monkeypatch, stub):
-    monkeypatch.setattr(G, "chat", _route_chat("both"))
-    out = G.ask("compare churn and capacity in North?")
+    monkeypatch.setattr(G, "chat", _classify_intent("both"))
+    final_out = G.ask("compare churn and capacity in North?")
     assert stub["sql"] == 1 and stub["fc"] == 1
-    nodes = [t["node"] for t in out["trace"]]
+    nodes = [t["node"] for t in final_out["trace"]]
     assert nodes == ["supervisor", "sql_agent", "forecast_agent", "writer"]
-    assert out["grounded"] is True
+    assert final_out["grounded"] is True
 
 
 def test_both_passes_sql_rows_to_forecast(monkeypatch):
     seen = {}
-    monkeypatch.setattr(G, "chat", _route_chat("both"))
+    monkeypatch.setattr(G, "chat", _classify_intent("both"))
     monkeypatch.setattr(G, "sql_answer", lambda q: dict(sql="SELECT 7", ok=True,
                                                         error=None, rows=[{"n": 7}]))
     def fake_fc(q):

@@ -1,4 +1,6 @@
-"""Field-level evaluation of PDF extraction against ground truth.
+"""Audit Extraction workspace module: eval_fields.
+
+Field-level evaluation of PDF extraction against ground truth.
 
 Metrics per document type:
 - exact  : field value equals truth (numbers with tolerance, strings normalized)
@@ -9,18 +11,22 @@ Metrics per document type:
 Headline numbers: field accuracy and hallucination rate. An extractor with 90%
 accuracy and 8% hallucination is WORSE than 85% accuracy and 0% hallucination
 for an audit workflow - this metric makes that visible.
-"""
-import json, sys, pathlib
+
+Uses only generated TelcoNova sample data."""
+# Portfolio code: audit_extraction/src/eval_fields.py
+import json
+import pathlib
+import sys
 import pandas as pd
 from audit_extraction.src.extract import extract
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-M3 = ROOT / "audit_extraction"
-RESULTS = M3 / "results"
+AUDIT_ROOT = ROOT / "audit_extraction"
+RESULTS = AUDIT_ROOT / "results"
 RESULTS.mkdir(exist_ok=True)
 
 
-def _norm(v):
+def _normalize_text(v):
     if isinstance(v, str):
         return " ".join(v.lower().split())
     return v
@@ -34,25 +40,25 @@ def field_equal(pred, truth):
             return False
     if isinstance(truth, list):  # line items: compare as sets of (desc, qty)
         try:
-            p = {(i["description"].lower(), i["quantity"]) for i in pred}
-            t = {(i["description"].lower(), i["quantity"]) for i in truth}
-            return p == t
+            fpath = {(i["description"].lower(), i["quantity"]) for i in pred}
+            stamp = {(i["description"].lower(), i["quantity"]) for i in truth}
+            return fpath == stamp
         except (KeyError, AttributeError, TypeError):
             return False
-    return _norm(pred) == _norm(truth)
+    return _normalize_text(pred) == _normalize_text(truth)
 
 
 def eval_doc(cid, use_truth_type=True):
-    truth = json.loads((M3 / "data" / "truth" / f"{cid}.json").read_text(encoding="utf-8"))
+    truth = json.loads((AUDIT_ROOT / "data" / "truth" / f"{cid}.json").read_text(encoding="utf-8"))
     doc_type = truth["doc_type"] if use_truth_type else None
-    r = extract(M3 / "data" / "pdfs" / f"{cid}.pdf", doc_type=doc_type)
-    rows = []
-    if not r["ok"]:
+    got = extract(AUDIT_ROOT / "data" / "pdfs" / f"{cid}.pdf", doc_type=doc_type)
+    records = []
+    if not got["ok"]:
         return [dict(doc=cid, field="_extract_", status="error", pred=None, truth=None)]
-    for k, tv in truth.items():
-        if k == "doc_type":
+    for top_k, tv in truth.items():
+        if top_k == "doc_type":
             continue
-        pv = r["data"].get(k)
+        pv = got["data"].get(top_k)
         if pv is None and tv is None:
             status = "abstain_ok"
         elif pv is None:
@@ -61,27 +67,27 @@ def eval_doc(cid, use_truth_type=True):
             status = "exact"
         else:
             status = "hallucinated"
-        rows.append(dict(doc=cid, field=k, status=status, pred=pv, truth=tv))
-    return rows
+        records.append(dict(doc=cid, field=top_k, status=status, pred=pv, truth=tv))
+    return records
 
 
 def run(cids=None):
-    cids = cids or sorted(p.stem for p in (M3 / "data" / "truth").glob("*.json"))
-    rows = [row for cid in cids for row in eval_doc(cid)]
-    df = pd.DataFrame(rows)
-    df.to_csv(RESULTS / "field_eval.csv", index=False)
-    total = len(df)
-    print(df.status.value_counts().to_string())
-    graded = df[df.status != "abstain_ok"]
-    print(f"\nfield accuracy   : {(df.status == 'exact').mean():.3f}  (n={total} fields)")
+    cids = cids or sorted(p.stem for p in (AUDIT_ROOT / "data" / "truth").glob("*.json"))
+    entries = [row for cid in cids for row in eval_doc(cid)]
+    frame = pd.DataFrame(entries)
+    frame.to_csv(RESULTS / "field_eval.csv", index=False)
+    total = len(frame)
+    print(frame.status.value_counts().to_string())
+    graded = frame[frame.status != "abstain_ok"]
+    print(f"\nfield accuracy   : {(frame.status == 'exact').mean():.3f}  (n={total} fields)")
     print(f"hallucination    : {(graded.status == 'hallucinated').mean():.3f}  "
           f"(of {len(graded)} answered fields)")
     print(f"missed           : {(graded.status == 'missed').mean():.3f}")
     print("\nby doc type:")
-    df["family"] = df.doc.str[:3]
-    print(df.groupby("family").apply(
+    frame["family"] = frame.doc.str[:3]
+    print(frame.groupby("family").apply(
         lambda g: (g.status == "exact").mean(), include_groups=False).round(3).to_string())
-    return df
+    return frame
 
 
 if __name__ == "__main__":

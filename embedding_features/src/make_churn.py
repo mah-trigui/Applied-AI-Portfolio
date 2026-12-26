@@ -1,12 +1,18 @@
-"""Synthetic churn dataset with free-text complaint tickets (Tier C).
+"""Embedding Features workspace module: make_churn.
+
+Fictitious churn dataset with free-text complaint tickets (Tier C).
 
 Each customer: numeric features (tenure, monthly charge, support tickets) +
 one complaint ticket whose text sentiment is correlated with churn beyond what
 the numeric features explain. That correlation is the experiment: does adding
 MiniLM embeddings of the ticket improve a churn model over numerics alone?
 This is the "LLM/embedding features" pattern (ablation-tested, leakage-aware).
-"""
-import csv, pathlib, random
+
+All data in this workspace is fictitious TelcoNova data."""
+# Applied AI Portfolio | embedding_features | make_churn (synthetic TelcoNova data)
+import csv
+import pathlib
+import random
 
 DATA = pathlib.Path(__file__).resolve().parents[1] / "data"
 
@@ -24,28 +30,28 @@ MID = ["Service is fine, nothing special. No major issues lately.",
 
 
 def build(seed=13, n=400):
-    rng = random.Random(seed)
+    gen = random.Random(seed)
     DATA.mkdir(parents=True, exist_ok=True)
-    rows = []
-    for i in range(n):
-        tenure = rng.randint(1, 60)
-        charge = round(rng.uniform(20, 120), 2)
-        tickets = rng.randint(0, 8)
+    records = []
+    for idx in range(n):
+        tenure = gen.randint(1, 60)
+        charge = round(gen.uniform(20, 120), 2)
+        tickets = gen.randint(0, 8)
         # churn logit: numerics + a hidden sentiment effect the numerics don't capture
-        sentiment = rng.choice([-1, -1, 0, 1, 1])  # slightly skewed negative
+        sentiment = gen.choice([-1, -1, 0, 1, 1])  # slightly skewed negative
         logit = (-0.04 * tenure + 0.02 * charge + 0.35 * tickets
                  - 0.9 * sentiment - 2.2)
-        churn = 1 / (1 + pow(2.718281828, -logit)) > rng.random()
+        churn = 1 / (1 + pow(2.718281828, -logit)) > gen.random()
         pool = NEG if sentiment < 0 else (MID if sentiment == 0 else POS)
-        rows.append(dict(customer_id=f"C{i:04d}", tenure_months=tenure,
+        records.append(dict(customer_id=f"C{idx:04d}", tenure_months=tenure,
                          monthly_charge=charge, support_tickets=tickets,
-                         churned=int(churn), ticket=rng.choice(pool)))
-    path = DATA / "churn_tickets.csv"
-    with path.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
-        w.writeheader()
-        w.writerows(rows)
-    print(f"wrote {len(rows)} customers to {path}")
+                         churned=int(churn), ticket=gen.choice(pool)))
+    fpath = DATA / "churn_tickets.csv"
+    with fpath.open("w", newline="", encoding="utf-8") as handle:
+        width_v = csv.DictWriter(handle, fieldnames=list(records[0]))
+        width_v.writeheader()
+        width_v.writerows(records)
+    print(f"wrote {len(records)} customers to {fpath}")
 
 
 if __name__ == "__main__":

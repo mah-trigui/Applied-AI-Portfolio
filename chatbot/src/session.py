@@ -1,8 +1,12 @@
-"""In-memory conversation sessions.
+"""TelcoNova sample-data code for chatbot (session).
+
+In-memory conversation sessions.
 
 POC limitation (stated on purpose): sessions live in process memory only —
 no persistence, single worker. A production bot would use Redis/Postgres.
-"""
+
+No real subscriber or network records are used."""
+# Portfolio code: chatbot/src/session.py
 import itertools
 import threading
 

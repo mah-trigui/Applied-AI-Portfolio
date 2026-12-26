@@ -1,10 +1,15 @@
-"""Golden multi-agent questions: expected route + facts the answer must contain.
+"""TelcoNova sample-data code for multiagent (make_golden).
 
-Regions/months verified against the actual synthetic data:
-- M4 warehouse: regions East/Metro-Central/North/South/West, kpi 2025-01..2025-12
-- M5 planning history: same regions, months 2025-01..2025-12
-"""
-import json, pathlib
+Golden multi-agent questions: expected route + facts the answer must contain.
+
+Regions/months verified against the actual fictitious data:
+- warehouse: regions East/Metro-Central/North/South/West, kpi 2025-01..2025-12
+- planning history: same regions, months 2025-01..2025-12
+
+No real subscriber or network records are used."""
+# Applied AI Portfolio | multiagent | make_golden (synthetic TelcoNova data)
+import json
+import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 

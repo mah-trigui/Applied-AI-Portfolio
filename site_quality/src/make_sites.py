@@ -1,17 +1,24 @@
-"""Synthetic air-quality-style monitoring site registry with realistic data-quality
+"""Site Quality workspace module: make_sites.
+
+Fictitious air-quality-style monitoring site registry with realistic data-quality
+
 defects (Tier C: generated, but modelled on the defect patterns of public EPA-style
 site lists). The QA agent finds and fixes these; the geo assistant answers
 location questions with SQL.
 
 Defect families (each seeded on purpose so recall is measurable):
-- coordinates (0,0)            -> placeholder null-island rows
-- swapped lat/lon              -> lon in the lat column (|lat|>90 or implausible)
-- duplicate site ids           -> same id twice with conflicting values
-- missing required fields      -> NULL name / country
-- mixed datums                 -> WGS84 vs NAD83 flagged in a column
-- impossible values            -> negative elevation, future install dates
-"""
-import csv, pathlib, random
+- coordinates (0,0)            => placeholder null-island rows
+- swapped lat/lon              => lon in the lat column (|lat|>90 or implausible)
+- duplicate site ids           => same id twice with conflicting values
+- missing required fields      => NULL name / country
+- mixed datums                 => WGS84 vs NAD83 flagged in a column
+- impossible values            => negative elevation, future install dates
+
+Uses only generated TelcoNova sample data."""
+# --- site_quality / make_sites ----------------------------------
+import csv
+import pathlib
+import random
 
 DATA = pathlib.Path(__file__).resolve().parents[1] / "data"
 CITIES = [("Havenport", "Northland", 51.2, 4.4), ("Nordvik", "Northland", 52.8, 5.1),
@@ -23,57 +30,57 @@ PARAMS = ["PM2.5", "PM10", "NO2", "O3", "SO2"]
 
 
 def build(seed=3, n=140):
-    rng = random.Random(seed)
+    gen = random.Random(seed)
     DATA.mkdir(parents=True, exist_ok=True)
-    rows, truth_defects = [], []
-    for i in range(n):
-        city, country, lat, lon = rng.choice(CITIES)
-        row = dict(site_id=f"AQ-{i:04d}", name=f"{city} Station {i}", city=city,
-                   country=country, latitude=round(lat + rng.uniform(-0.5, 0.5), 4),
-                   longitude=round(lon + rng.uniform(-0.5, 0.5), 4),
-                   elevation_m=round(rng.uniform(2, 800), 1), datum="WGS84",
-                   parameter=rng.choice(PARAMS),
-                   install_date=f"20{rng.randint(5, 24):02d}-{rng.randint(1, 12):02d}-01")
+    records, truth_defects = [], []
+    for idx in range(n):
+        city, country, lat, lon = gen.choice(CITIES)
+        entry = dict(site_id=f"AQ-{idx:04d}", name=f"{city} Station {idx}", city=city,
+                   country=country, latitude=round(lat + gen.uniform(-0.5, 0.5), 4),
+                   longitude=round(lon + gen.uniform(-0.5, 0.5), 4),
+                   elevation_m=round(gen.uniform(2, 800), 1), datum="WGS84",
+                   parameter=gen.choice(PARAMS),
+                   install_date=f"20{gen.randint(5, 24):02d}-{gen.randint(1, 12):02d}-01")
         defect = None
-        r = rng.random()
-        if r < 0.06:
-            row["latitude"] = row["longitude"] = 0.0
+        got = gen.random()
+        if got < 0.06:
+            entry["latitude"] = entry["longitude"] = 0.0
             defect = "null_island"
-        elif r < 0.10:
+        elif got < 0.10:
             # genuine swap: put the (larger) longitude value into the latitude
             # column so |lat| > 90 and the rule can catch it
-            row["latitude"], row["longitude"] = row["longitude"] + 95, row["latitude"]
+            entry["latitude"], entry["longitude"] = entry["longitude"] + 95, entry["latitude"]
             defect = "swapped_coords"
-        elif r < 0.13:
-            row["elevation_m"] = round(rng.uniform(-500, -1), 1)
+        elif got < 0.13:
+            entry["elevation_m"] = round(gen.uniform(-500, -1), 1)
             defect = "negative_elevation"
-        elif r < 0.16:
-            row["install_date"] = f"20{rng.randint(30, 60)}-01-01"
+        elif got < 0.16:
+            entry["install_date"] = f"20{gen.randint(30, 60)}-01-01"
             defect = "future_date"
-        elif r < 0.19:
-            row["name"] = ""
+        elif got < 0.19:
+            entry["name"] = ""
             defect = "missing_name"
-        elif r < 0.21:
-            row["datum"] = "NAD83"
+        elif got < 0.21:
+            entry["datum"] = "NAD83"
             defect = None  # not a defect per se, but a mixed-datum flag for joins
-        rows.append(row)
+        records.append(entry)
         if defect:
-            truth_defects.append(dict(site_id=row["site_id"], defect=defect))
+            truth_defects.append(dict(site_id=entry["site_id"], defect=defect))
     # duplicates: copy 4 rows with conflicting elevation
-    for dup in rng.sample([r for r in rows if r["name"]], 4):
+    for dup in gen.sample([r for r in records if r["name"]], 4):
         d2 = dict(dup)
-        d2["elevation_m"] = round(float(dup["elevation_m"]) + rng.uniform(50, 300), 1)
-        rows.append(d2)
+        d2["elevation_m"] = round(float(dup["elevation_m"]) + gen.uniform(50, 300), 1)
+        records.append(d2)
         truth_defects.append(dict(site_id=dup["site_id"], defect="duplicate_id"))
-    rng.shuffle(rows)
-    path = DATA / "sites.csv"
-    with path.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
-        w.writeheader()
-        w.writerows(rows)
+    gen.shuffle(records)
+    fpath = DATA / "sites.csv"
+    with fpath.open("w", newline="", encoding="utf-8") as handle:
+        width_v = csv.DictWriter(handle, fieldnames=list(records[0]))
+        width_v.writeheader()
+        width_v.writerows(records)
     (DATA / "defect_truth.csv").write_text(
         "\n".join(f"{d['site_id']},{d['defect']}" for d in truth_defects), encoding="utf-8")
-    print(f"wrote {len(rows)} rows, {len(truth_defects)} seeded defects")
+    print(f"wrote {len(records)} rows, {len(truth_defects)} seeded defects")
 
 
 if __name__ == "__main__":

@@ -1,9 +1,14 @@
-"""FastAPI service for the TelcoNova support chatbot (deployable in M12).
+"""Part of the Applied AI Portfolio (chatbot / server).
+
+FastAPI service for the TelcoNova support chatbot (deployable in API deployment).
 
 Run from repo root:
     uvicorn chatbot.server:app --port 8090
-"""
-import pathlib, sys
+
+All data in this workspace is fictitious TelcoNova data."""
+# --- chatbot / server -------------------------------------------
+import pathlib
+import sys
 from typing import Literal
 from uuid import uuid4
 

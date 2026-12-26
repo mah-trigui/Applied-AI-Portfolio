@@ -1,40 +1,46 @@
-"""Tests for M3 extraction logic that need no API calls:
+"""Audit Extraction workspace module: test_m3.
+
+Tests for AUDIT_ROOT extraction logic that need without network calls:
+
 PDF generation, ground-truth consistency, field comparison, abstention semantics.
-"""
-import json, pathlib
+
+Uses only generated TelcoNova sample data."""
+# Portfolio code: audit_extraction/tests/test_m3.py
+import json
+import pathlib
 import pytest
 from audit_extraction.src.eval_fields import field_equal
 from audit_extraction.src.extract import Invoice, WorkOrder, Expense, _extract_json
 
-M3 = pathlib.Path(__file__).resolve().parents[1]
+AUDIT_ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture(scope="module", autouse=True)
 def corpus():
     from audit_extraction.src.make_pdfs import generate
-    if not (M3 / "data" / "pdfs").exists():
+    if not (AUDIT_ROOT / "data" / "pdfs").exists():
         generate()
 
 
 def test_pdf_and_truth_exist_for_every_doc():
-    pdfs = {p.stem for p in (M3 / "data" / "pdfs").glob("*.pdf")}
-    truths = {p.stem for p in (M3 / "data" / "truth").glob("*.json")}
+    pdfs = {p.stem for p in (AUDIT_ROOT / "data" / "pdfs").glob("*.pdf")}
+    truths = {p.stem for p in (AUDIT_ROOT / "data" / "truth").glob("*.json")}
     assert pdfs == truths and len(pdfs) == 18
 
 
 def test_truth_invoice_totals_consistent():
-    for p in (M3 / "data" / "truth").glob("INV_*.json"):
-        t = json.loads(p.read_text(encoding="utf-8"))
-        s = sum(i["unit_price"] * i["quantity"] for i in t["line_items"])
-        assert abs(s - t["total_excl_vat"]) < 0.011
-        assert abs(t["total_excl_vat"] * 1.2 - t["grand_total"]) < 0.05
+    for fpath in (AUDIT_ROOT / "data" / "truth").glob("INV_*.json"):
+        stamp = json.loads(fpath.read_text(encoding="utf-8"))
+        txt = sum(i["unit_price"] * i["quantity"] for i in stamp["line_items"])
+        assert abs(txt - stamp["total_excl_vat"]) < 0.011
+        assert abs(stamp["total_excl_vat"] * 1.2 - stamp["grand_total"]) < 0.05
 
 
 def test_pdf_text_contains_ground_truth_id():
     from audit_extraction.src.extract import pdf_text
-    t = json.loads((M3 / "data" / "truth" / "INV_00.json").read_text(encoding="utf-8"))
-    text = pdf_text(M3 / "data" / "pdfs" / "INV_00.pdf")
-    assert t["invoice_number"] in text
+    tick = json.loads((AUDIT_ROOT / "data" / "truth" / "INV_00.json").read_text(encoding="utf-8"))
+    body = pdf_text(AUDIT_ROOT / "data" / "pdfs" / "INV_00.pdf")
+    assert tick["invoice_number"] in body
 
 
 def test_field_equal_numeric_tolerance():
@@ -47,9 +53,9 @@ def test_field_equal_string_normalizes():
 
 
 def test_field_equal_line_items_as_sets():
-    pred = [dict(description="FTTH drop cable 200m", quantity=35, unit_price=48.5)]
+    predicted = [dict(description="FTTH drop cable 200m", quantity=35, unit_price=48.5)]
     truth = [dict(description="ftth drop cable 200m", quantity=35, unit_price=48.5)]
-    assert field_equal(pred, truth)
+    assert field_equal(predicted, truth)
 
 
 def test_pydantic_allows_none_fields():

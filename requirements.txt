@@ -37,9 +37,9 @@ pytest
 httpx
 tenacity
 
-# optional: local models (m14 fine-tuning, local inference)
+# optional: local models (fine-tuning, local inference)
 # torch
 # transformers
 
-# optional: Spark lab (m13)
+# optional: Spark lab
 # pyspark

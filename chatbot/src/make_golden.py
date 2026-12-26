@@ -1,13 +1,18 @@
-"""Multi-turn golden conversations for the chatbot eval.
+"""Part of the Applied AI Portfolio (chatbot / make_golden).
 
-Built on the P1 world facts (same synthetic TelcoNova world) so the final
-turn's gold answer can be checked with P1's rule-based checker. Each turn:
+Multi-turn golden conversations for the chatbot eval.
+
+Built on the RAG assistant world facts (same fictitious TelcoNova world) so the final
+turn's gold answer can be checked with RAG assistant's rule-based checker. Each turn:
   - q: what the user types
   - intent: expected router intent
   - entities: strings the standalone rewrite MUST contain (rule-based check)
-  - gold: (final turns only) expected answer facts, P1 format
-"""
-import json, pathlib
+  - gold: (final turns only) expected answer facts, RAG assistant format
+
+No real subscriber or network records are used."""
+# Applied AI Portfolio | chatbot | make_golden (synthetic TelcoNova data)
+import json
+import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "data"

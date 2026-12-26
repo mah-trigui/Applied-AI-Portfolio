@@ -1,10 +1,14 @@
-"""Equivalence harness: legacy vs migrated code must behave identically.
+"""TelcoNova sample-data code for code migration (equivalence).
+
+Equivalence harness: pre-migration vs migrated code must behave identically.
 
 For each migration pair: generate random DataFrames, run both functions,
 compare outputs (frames with assert_frame_equal, series with assert_series_
 equal). This is the safety net for LLM-translated code: the model's output is
 accepted only when it passes the same property tests as the hand-written one.
-"""
+
+Uses only generated TelcoNova sample data."""
+# --- code_migration / equivalence -------------------------------
 import numpy as np
 import pandas as pd
 from pandas.testing import assert_frame_equal, assert_series_equal
@@ -13,21 +17,21 @@ from code_migration.src.legacy_snippets import LEGACY
 from code_migration.src.modern_snippets import MODERN
 
 
-def _exec(code, name):
+def _run_sql_checked(code, name):
     ns = {"pd": pd, "np": np}
     exec(code, ns)
     return ns[name]
 
 
 def random_frames(seed=0, n=3):
-    rng = np.random.default_rng(seed)
+    gen = np.random.default_rng(seed)
     frames = []
-    for i in range(n):
-        m = rng.integers(3, 12)
+    for idx in range(n):
+        match_obj = gen.integers(3, 12)
         frames.append(pd.DataFrame({
-            "charge": rng.uniform(10, 100, m).round(2),
-            "region": rng.choice(["N", "S", "E"], m),
-            "amount": rng.integers(1, 50, m).astype(float)}))
+            "charge": gen.uniform(10, 100, match_obj).round(2),
+            "region": gen.choice(["N", "S", "E"], match_obj),
+            "amount": gen.integers(1, 50, match_obj).astype(float)}))
     return frames
 
 
@@ -35,43 +39,43 @@ ENTRY = {"M1_chained_assign": "add_flag", "M2_append_loop": "concat_frames",
          "M3_apply_side_effect": "running_total", "M4_deprecated_agg": "charge_by_region"}
 
 
-def _call(fn, key, frames):
+def _send_completion(fn, key, frames):
     if key == "M2_append_loop":
         return fn(frames)
     return fn(frames[0].copy())
 
 
 def check_pair(key, legacy_code=None, modern_code=None):
-    legacy = _exec(legacy_code or LEGACY[key], ENTRY[key])
-    modern = _exec(modern_code or MODERN[key], ENTRY[key])
-    for seed in range(5):
-        frames = random_frames(seed)
+    legacy = _run_sql_checked(legacy_code or LEGACY[key], ENTRY[key])
+    modern = _run_sql_checked(modern_code or MODERN[key], ENTRY[key])
+    for rng_seed in range(5):
+        frames = random_frames(rng_seed)
         if key == "M3_apply_side_effect":
-            # legacy uses module-global state: reset it so each call is a
+            # pre-migration uses module-global state: reset it so each call is a
             # fresh run, matching the stateless modern version
             legacy.__globals__["total"] = 0
         try:
-            a = _call(legacy, key, frames)
+            lhs = _send_completion(legacy, key, frames)
         except AttributeError as e:
-            # the legacy API is GONE in this pandas version: that is itself
+            # the pre-migration API is GONE in this pandas version: that is itself
             # the migration finding - the modern code must still run clean
-            _call(modern, key, frames)
+            _send_completion(modern, key, frames)
             return f"legacy broken on this pandas ({e}); modern OK"
-        b = _call(modern, key, frames)
-        if isinstance(a, pd.Series):
-            assert_series_equal(a, b, check_names=False)
+        rhs = _send_completion(modern, key, frames)
+        if isinstance(lhs, pd.Series):
+            assert_series_equal(lhs, rhs, check_names=False)
         else:
-            assert_frame_equal(a.reset_index(drop=True), b.reset_index(drop=True))
+            assert_frame_equal(lhs.reset_index(drop=True), rhs.reset_index(drop=True))
     return True
 
 
 def run_all():
     results = {}
-    for key in LEGACY:
+    for cache_key in LEGACY:
         try:
-            results[key] = check_pair(key)
+            results[cache_key] = check_pair(cache_key)
         except AssertionError as e:
-            results[key] = f"FAIL: {e}"
+            results[cache_key] = f"FAIL: {e}"
     return results
 
 

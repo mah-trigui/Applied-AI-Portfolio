@@ -1,3 +1,5 @@
+# --- rag_assistant / test_shared --------------------------------
+
 from shared.embeddings import embed
 
 

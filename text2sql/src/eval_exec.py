@@ -1,12 +1,18 @@
-"""Execution accuracy: run gold SQL and agent SQL on the same DB, compare results.
+"""Text2Sql workspace module: eval_exec.
+
+Execution accuracy: run gold SQL and agent SQL on the same DB, compare results.
 
 Execution accuracy (the standard text-to-SQL metric, Spider-style): a question
 counts as correct iff the agent's SQL returns the same result set as the gold
 SQL (order-insensitive for unordered results, tolerant float compare).
 Also reports valid-SQL rate and guard rejections separately, so "wrong answer"
 and "unsafe/blocked" are not conflated.
-"""
-import json, sys, pathlib
+
+No real subscriber or network records are used."""
+# Portfolio code: text2sql/src/eval_exec.py
+import json
+import pathlib
+import sys
 import duckdb
 from text2sql.src.agent import answer, guard
 
@@ -16,50 +22,50 @@ RESULTS = ROOT / "results"
 RESULTS.mkdir(exist_ok=True)
 
 
-def _norm_rows(rows):
-    out = []
-    for r in rows:
-        out.append(tuple(round(v, 2) if isinstance(v, float) else
+def _canonical_rows(rows):
+    payload = []
+    for got in rows:
+        payload.append(tuple(round(v, 2) if isinstance(v, float) else
                          (str(v).lower().strip() if not isinstance(v, (int, float)) and v is not None else v)
-                         for v in r))
-    return out
+                         for v in got))
+    return payload
 
 
 def results_equal(a, b, ordered_hint=False):
-    ra, rb = _norm_rows(a), _norm_rows(b)
+    ra, rb = _canonical_rows(a), _canonical_rows(b)
     if ra == rb:
         return True
     return sorted(map(str, ra)) == sorted(map(str, rb))
 
 
 def run(split="dev"):
-    qs = [json.loads(l) for l in (ROOT / "data" / "golden_sql.jsonl")
+    questions = [json.loads(l) for l in (ROOT / "data" / "golden_sql.jsonl")
           .read_text(encoding="utf-8").splitlines() if l.strip()]
-    qs = [q for q in qs if q["split"] == split]
-    con = duckdb.connect(str(DB), read_only=True)
-    rows = []
-    for q in qs:
-        gold = con.execute(q["gold_sql"]).fetchall()
-        a = answer(q["question"])
-        if a["ok"] and a["rows"] is not None:
+    questions = [q for q in questions if q["split"] == split]
+    conn = duckdb.connect(str(DB), read_only=True)
+    records = []
+    for ask in questions:
+        reference = conn.execute(ask["gold_sql"]).fetchall()
+        lhs = answer(ask["question"])
+        if lhs["ok"] and lhs["rows"] is not None:
             try:
-                pred = con.execute(a["sql"]).fetchall()
-                correct = results_equal(pred, gold)
+                predicted = conn.execute(lhs["sql"]).fetchall()
+                correct = results_equal(predicted, reference)
             except duckdb.Error:
-                correct, a["error"] = False, "pred sql fails on rerun"
+                correct, lhs["error"] = False, "pred sql fails on rerun"
         else:
             correct = False
-        rows.append(dict(id=q["id"], question=q["question"], correct=correct,
-                         sql_ok=a["ok"], error=a["error"], sql=a["sql"],
-                         tables=a["tables"]))
-        print(f"{q['id']} correct={correct} sql_ok={a['ok']} {a['error'] or ''}")
-    con.close()
+        records.append(dict(id=ask["id"], question=ask["question"], correct=correct,
+                         sql_ok=lhs["ok"], error=lhs["error"], sql=lhs["sql"],
+                         tables=lhs["tables"]))
+        print(f"{ask['id']} correct={correct} sql_ok={lhs['ok']} {lhs['error'] or ''}")
+    conn.close()
     import pandas as pd
-    df = pd.DataFrame(rows)
-    df.to_csv(RESULTS / f"execacc_{split}.csv", index=False)
-    print(f"\nexecution accuracy : {df.correct.mean():.3f} (n={len(df)})")
-    print(f"valid SQL rate     : {df.sql_ok.mean():.3f}")
-    return df
+    frame = pd.DataFrame(records)
+    frame.to_csv(RESULTS / f"execacc_{split}.csv", index=False)
+    print(f"\nexecution accuracy : {frame.correct.mean():.3f} (n={len(frame)})")
+    print(f"valid SQL rate     : {frame.sql_ok.mean():.3f}")
+    return frame
 
 
 if __name__ == "__main__":

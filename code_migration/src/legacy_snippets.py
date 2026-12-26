@@ -1,9 +1,13 @@
-"""Legacy pandas snippets to migrate (the 'before' side of M9).
+"""Part of the Applied AI Portfolio (code migration / legacy_snippets).
+
+Pre-migration pandas snippets to migrate (the 'before' side of code migration).
 
 Deliberately old-style: chained assignment (SettingWithCopy), .ix-style
 positioning, deprecated append loops, apply-with-side-effects. The migration
 assistant translates these and the equivalence tests prove behaviour is kept.
-"""
+
+All data in this workspace is fictitious TelcoNova data."""
+# --- code_migration / legacy_snippets ---------------------------
 
 LEGACY = {
     "M1_chained_assign": """

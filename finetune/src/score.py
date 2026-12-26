@@ -1,4 +1,9 @@
-"""Shared prompt, fixed split and strict three-line evaluation. No ML imports."""
+"""Applied AI Portfolio - Finetune / score.
+
+Shared prompt, fixed split and strict three-line evaluation. No ML imports.
+
+Uses only generated TelcoNova sample data."""
+# --- finetune / score -------------------------------------------
 import json
 from pathlib import Path
 import random
@@ -14,11 +19,11 @@ SYSTEM = (
 
 
 def split(path):
-    rows = [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines()]
-    if len(rows) != 1500 or len({r["input"] for r in rows}) != len(rows):
+    records = [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines()]
+    if len(records) != 1500 or len({r["input"] for r in records}) != len(records):
         raise ValueError("Expected 1,500 distinct input records")
-    random.Random(42).shuffle(rows)
-    return rows[:1200], rows[1200:]
+    random.Random(42).shuffle(records)
+    return records[:1200], records[1200:]
 
 
 def score_one(gold, pred):
@@ -26,11 +31,11 @@ def score_one(gold, pred):
 
 
 def evaluate(held_out, predictions):
-    gold = {r["input"]: r["output"] for r in held_out}
-    if not gold or len(predictions) != len(gold) or {p["input"] for p in predictions} != set(gold):
+    reference = {r["input"]: r["output"] for r in held_out}
+    if not reference or len(predictions) != len(reference) or {p["input"] for p in predictions} != set(reference):
         raise ValueError("Provide exactly one prediction per held-out input")
-    correct = sum(score_one(gold[p["input"]], p["pred"]) for p in predictions)
-    return {"n": len(gold), "correct": correct, "exact_match": correct / len(gold)}
+    correct = sum(score_one(reference[p["input"]], p["pred"]) for p in predictions)
+    return {"n": len(reference), "correct": correct, "exact_match": correct / len(reference)}
 
 
 if __name__ == "__main__":

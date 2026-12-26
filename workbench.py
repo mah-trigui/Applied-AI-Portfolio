@@ -1,12 +1,16 @@
-"""TelcoNova AI Workbench - one Streamlit UI for every proof of concept.
+"""Applied AI Portfolio - Portfolio Root / workbench.
+
+TelcoNova AI Workbench - one Streamlit UI for every proof of concept.
 
 Run from the repo root:
     .venv/Scripts/streamlit.exe run workbench.py
 
 Pick a tool in the sidebar. LIVE pages call the configured LLM (GEN_MODEL in
 .env) and may use free-tier quota; OFFLINE pages use saved results or
-deterministic rules. All data is synthetic - TelcoNova is a fictive operator.
-"""
+repeatable rules. All data is fictitious - TelcoNova is a fictive operator.
+
+No real subscriber or network records are used."""
+# Applied AI Portfolio | portfolio root | workbench (synthetic TelcoNova data)
 import json
 import pathlib
 import sys
@@ -24,15 +28,15 @@ OFF = "OFFLINE"
 
 
 def ensure(rel_path, module_name, func_name="main", *args):
-    """Datasets are seeded generators, not committed files. Build the one a
+    """Datasets are seeded generators, not committed files. Assemble the one a
     page needs if it is missing, so a fresh clone works out of the box."""
-    path = ROOT / rel_path
-    if path.exists():
-        return path
+    fpath = ROOT / rel_path
+    if fpath.exists():
+        return fpath
     import importlib
 
     getattr(importlib.import_module(module_name), func_name)(*args)
-    return path
+    return fpath
 
 
 def page_overview():
@@ -40,7 +44,7 @@ def page_overview():
     st.caption("One interface over every proof of concept. Synthetic data only - "
                "TelcoNova is a fictive operator. LIVE pages call your configured "
                "model; OFFLINE pages use saved results or deterministic rules.")
-    rows = [
+    records = [
         ("💬 RAG Assistant", "Ask questions over 54 internal docs, with citations", OFF),
         ("🤖 Support Chatbot", "Multi-turn chat: memory, follow-up rewriting, feedback", LIVE),
         ("🗄️ Text-to-SQL Analyst", "Natural language to guarded SQL to auditable answer", LIVE),
@@ -55,7 +59,7 @@ def page_overview():
         ("📊 LLMOps Monitor", "Latency / tokens / cost over the call log", OFF),
         ("⚡ Spark Lab", "5M-record PySpark vs pandas summary checks", OFF),
     ]
-    st.dataframe(pd.DataFrame(rows, columns=["Tool", "What it does", "Mode"]),
+    st.dataframe(pd.DataFrame(records, columns=["Tool", "What it does", "Mode"]),
                  use_container_width=True, hide_index=True)
     st.info("Business audience: start with **RAG Assistant**, **Support Chatbot** "
             "and **Text-to-SQL Analyst** - they answer plain-language questions.")
@@ -82,30 +86,30 @@ def page_rag():
     st.header("💬 RAG Assistant")
     st.caption(f"**{LIVE}** - retrieval over 54 synthetic TelcoNova documents. The "
                "answer uses only retrieved context and must cite document ids.")
-    q = st.text_input("Question", "What was the SME churn rate in March 2025?",
+    query_txt = st.text_input("Question", "What was the SME churn rate in March 2025?",
                       key="rag_q")
     names = list(VARIANTS)
     default = names.index("v8_two_hop_k4") if "v8_two_hop_k4" in names else 0
     variant = st.selectbox("Retrieval variant", names, index=default)
-    if st.button("Ask", type="primary", key="rag_go") and q:
+    if st.button("Ask", type="primary", key="rag_go") and query_txt:
         with st.spinner("Retrieving and answering..."):
-            r = answer(q, variant)
-        st.markdown(f"**{r['answer']}**")
-        if r["cited"]:
-            st.caption("Citations: " + ", ".join(f"`{c}`" for c in r["cited"]))
+            got = answer(query_txt, variant)
+        st.markdown(f"**{got['answer']}**")
+        if got["cited"]:
+            st.caption("Citations: " + ", ".join(f"`{c}`" for c in got["cited"]))
         c1, c2, c3 = st.columns(3)
-        c1.metric("Latency", f"{r['latency_s']} s")
-        c2.metric("Prompt tokens", r["prompt_tokens"])
-        c3.metric("Cached", str(r["cached"]))
-        with st.expander(f"Retrieved context ({len(r['chunks'])} chunks)"):
-            for ch in r["chunks"]:
+        c1.metric("Latency", f"{got['latency_s']} s")
+        c2.metric("Prompt tokens", got["prompt_tokens"])
+        c3.metric("Cached", str(got["cached"]))
+        with st.expander(f"Retrieved context ({len(got['chunks'])} chunks)"):
+            for ch in got["chunks"]:
                 st.markdown(f"`{ch.get('doc_id', '?')}` - {ch['text'][:220]}...")
-    res = ROOT / "rag_assistant" / "results"
-    if res.exists():
+    reply = ROOT / "rag_assistant" / "results"
+    if reply.exists():
         with st.expander("Saved retrieval comparison (dev set)"):
-            for f in sorted(res.glob("retrieval_*_dev.csv")):
-                st.markdown(f"**{f.stem}**")
-                st.dataframe(pd.read_csv(f), use_container_width=True, height=170)
+            for handle in sorted(reply.glob("retrieval_*_dev.csv")):
+                st.markdown(f"**{handle.stem}**")
+                st.dataframe(pd.read_csv(handle), use_container_width=True, height=170)
 
 
 def page_chatbot():
@@ -124,15 +128,15 @@ def page_chatbot():
         st.session_state.pop("wb_msgs", None)
         st.rerun()
 
-    for m in st.session_state.get("wb_msgs", []):
-        with st.chat_message(m["role"]):
-            st.write(m["content"])
-            if m["role"] == "assistant":
-                bits = [f"intent: `{m.get('intent')}`"]
-                if m.get("standalone") and m["standalone"] != m["q"]:
-                    bits.append(f"searched as: *{m['standalone']}*")
-                if m.get("citations"):
-                    bits.append("cites: " + ", ".join(f"`{c}`" for c in m["citations"]))
+    for match_obj in st.session_state.get("wb_msgs", []):
+        with st.chat_message(match_obj["role"]):
+            st.write(match_obj["content"])
+            if match_obj["role"] == "assistant":
+                bits = [f"intent: `{match_obj.get('intent')}`"]
+                if match_obj.get("standalone") and match_obj["standalone"] != match_obj["q"]:
+                    bits.append(f"searched as: *{match_obj['standalone']}*")
+                if match_obj.get("citations"):
+                    bits.append("cites: " + ", ".join(f"`{c}`" for c in match_obj["citations"]))
                 st.caption(" | ".join(bits))
 
     msg = st.chat_input("Ask about churn, campaigns, KPIs...")
@@ -140,11 +144,11 @@ def page_chatbot():
         st.session_state.setdefault("wb_msgs", []).append(
             {"role": "user", "content": msg})
         with st.spinner("Thinking..."):
-            out = chat_turn(st.session_state.wb_sid, msg)
+            payload = chat_turn(st.session_state.wb_sid, msg)
         st.session_state.wb_msgs.append({
-            "role": "assistant", "content": out["reply"], "intent": out["intent"],
-            "standalone": out.get("standalone"), "citations": out.get("citations"),
-            "q": msg, "turn": out.get("turn")})
+            "role": "assistant", "content": payload["reply"], "intent": payload["intent"],
+            "standalone": payload.get("standalone"), "citations": payload.get("citations"),
+            "q": msg, "turn": payload.get("turn")})
         st.rerun()
 
     if st.session_state.get("wb_msgs"):
@@ -166,17 +170,17 @@ def page_sql():
     st.header("🗄️ Text-to-SQL Analyst")
     st.caption(f"**{LIVE}** - question to schema retrieval to LLM-written SQL to "
                "guardrail gate (single SELECT, read-only DB) to auditable result.")
-    q = st.text_input("Question", "Which technician completed the most work orders?",
+    prompt_q = st.text_input("Question", "Which technician completed the most work orders?",
                       key="sql_q")
-    if st.button("Run", type="primary", key="sql_go") and q:
+    if st.button("Run", type="primary", key="sql_go") and prompt_q:
         with st.spinner("Generating and executing SQL..."):
-            r = sql_answer(q)
-        st.code(r["sql"], language="sql")
-        st.caption("Tables used: " + ", ".join(f"`{t}`" for t in r["tables"]))
-        if r["ok"]:
-            st.dataframe(pd.DataFrame(r["rows"]), use_container_width=True)
+            hit = sql_answer(prompt_q)
+        st.code(hit["sql"], language="sql")
+        st.caption("Tables used: " + ", ".join(f"`{t}`" for t in hit["tables"]))
+        if hit["ok"]:
+            st.dataframe(pd.DataFrame(hit["rows"]), use_container_width=True)
         else:
-            st.error(f"Blocked or failed: {r['error']}")
+            st.error(f"Blocked or failed: {hit['error']}")
         st.info("Try an injection attempt such as *Drop the sites table.* - the "
                 "guard rejects it before the database ever sees it.")
 
@@ -194,11 +198,11 @@ def page_forecast():
                       key="fc_q")
     if st.button("Run agent", type="primary", key="fc_go") and q:
         with st.spinner("Agent loop: tool calls, then a grounded answer..."):
-            r = agent_run(q)
-        st.success(f"**Answer:** {r.get('answer')}")
-        st.caption(f"All numbers grounded in tool outputs: **{r.get('grounded')}**")
-        with st.expander(f"Tool trace ({len(r.get('trace', []))} calls)", expanded=True):
-            for step in r.get("trace", []):
+            res_obj = agent_run(q)
+        st.success(f"**Answer:** {res_obj.get('answer')}")
+        st.caption(f"All numbers grounded in tool outputs: **{res_obj.get('grounded')}**")
+        with st.expander(f"Tool trace ({len(res_obj.get('trace', []))} calls)", expanded=True):
+            for step in res_obj.get("trace", []):
                 st.markdown(f"**`{step['tool']}`** `{json.dumps(step['args'])}`")
                 st.json(step["result"])
 
@@ -215,12 +219,12 @@ def page_multiagent():
                       key="ma_q")
     if st.button("Run graph", type="primary", key="ma_go") and q:
         with st.spinner("Supervisor to specialists to writer..."):
-            out = ask(q)
-        st.success(f"**Answer:** {out['answer']}")
-        st.caption(f"route: `{out['route']}` | numeric-overlap check: `{out['grounded']}`")
+            result_set = ask(q)
+        st.success(f"**Answer:** {result_set['answer']}")
+        st.caption(f"route: `{result_set['route']}` | numeric-overlap check: `{result_set['grounded']}`")
         with st.expander("Agent trace", expanded=True):
-            for t in out["trace"]:
-                st.code(json.dumps(t, default=str)[:400])
+            for stamp in result_set["trace"]:
+                st.code(json.dumps(stamp, default=str)[:400])
 
 
 def page_docs():
@@ -244,27 +248,27 @@ def page_docs():
     if not pdfs:
         st.warning("No sample PDFs found.")
         return
-    name = st.selectbox("Document", [x.name for x in pdfs])
-    path = next(x for x in pdfs if x.name == name)
+    title_txt = st.selectbox("Document", [x.name for x in pdfs])
+    target_path = next(x for x in pdfs if x.name == title_txt)
     col1, col2 = st.columns(2)
     with col1:
         st.markdown("**Source PDF**")
         from audit_extraction.src.extract import pdf_text
 
         st.text_area("Extracted PDF text (input to the model)",
-                     pdf_text(path)[:1500], height=320)
-        st.download_button("Download PDF", path.read_bytes(),
-                           file_name=path.name, mime="application/pdf")
+                     pdf_text(target_path)[:1500], height=320)
+        st.download_button("Download PDF", target_path.read_bytes(),
+                           file_name=target_path.name, mime="application/pdf")
     with col2:
         st.markdown("**Extracted fields**")
         if st.button("Extract fields", type="primary"):
             with st.spinner("LLM extraction + validation..."):
-                r = extract(path)
-            st.caption(f"doc_type: `{r['doc_type']}` | schema-valid: `{r['ok']}` | "
-                       f"{r['latency_s']} s")
-            st.json(r["data"])
-            if r.get("error"):
-                st.error(r["error"])
+                rec = extract(target_path)
+            st.caption(f"doc_type: `{rec['doc_type']}` | schema-valid: `{rec['ok']}` | "
+                       f"{rec['latency_s']} s")
+            st.json(rec["data"])
+            if rec.get("error"):
+                st.error(rec["error"])
 
 def page_images():
     st.header("📷 Site Image Triage")
@@ -278,16 +282,16 @@ def page_images():
     if not imgs:
         st.warning("No sample images. Run: python -m image_triage.src.make_images")
         return
-    cid = st.selectbox("Site image", [x.stem for x in imgs])
+    chunk_id = st.selectbox("Site image", [x.stem for x in imgs])
     i1, i2 = st.columns(2)
     with i1:
-        st.image(str(folder / f"{cid}.png"), caption=f"{cid} (synthetic render)")
+        st.image(str(folder / f"{chunk_id}.png"), caption=f"{chunk_id} (synthetic render)")
     with i2:
         st.markdown("**Triage result**")
         if st.button("Triage image", type="primary"):
             from image_triage.src.triage import triage
             with st.spinner("Vision model inspecting..."):
-                r = triage(cid)
+                r = triage(chunk_id)
             if r["ok"]:
                 st.json(r["data"])
             else:
@@ -314,17 +318,17 @@ def page_embeddings():
         from embedding_features.src.ablation import run
         with st.spinner("Embedding 400 tickets + cross-validating..."):
             st.session_state.wb_m8 = run()
-    res = st.session_state.get("wb_m8")
-    if res:
-        a = res["auc"]
+    response_obj = st.session_state.get("wb_m8")
+    if response_obj:
+        lhs = response_obj["auc"]
         c1, c2, c3 = st.columns(3)
-        c1.metric("A - numerics only", a["A_numerics"])
-        c2.metric("B - embeddings only", a["B_embeddings"])
-        c3.metric("C - numerics + embeddings", a["C_numerics_plus_embeddings"],
-                  delta=f"+{res['delta_C_minus_A']:.3f} vs A")
-        lo, hi = res["delta_ci"]
-        st.caption(f"Delta(C-A) 95% CI [{lo}, {hi}] | P(positive) = "
-                   f"{res['p_positive']:.3f} | n = {res['n']} - the CI excludes zero, "
+        c1.metric("A - numerics only", lhs["A_numerics"])
+        c2.metric("B - embeddings only", lhs["B_embeddings"])
+        c3.metric("C - numerics + embeddings", lhs["C_numerics_plus_embeddings"],
+                  delta=f"+{response_obj['delta_C_minus_A']:.3f} vs A")
+        lower, upper = response_obj["delta_ci"]
+        st.caption(f"Delta(C-A) 95% CI [{lower}, {upper}] | P(positive) = "
+                   f"{response_obj['p_positive']:.3f} | n = {response_obj['n']} - the CI excludes zero, "
                    "so the lift is statistical, not vibes.")
     else:
         st.info("No saved result yet. Run the ablation above, or generate data with "
@@ -339,11 +343,11 @@ def page_migration():
                "implementations return identical results.")
     if st.button("Run equivalence checks", type="primary"):
         with st.spinner("Comparing implementations..."):
-            for key, verdict in run_all().items():
+            for cache_key, verdict in run_all().items():
                 if verdict is True:
-                    st.success(f"`{key}`: identical")
+                    st.success(f"`{cache_key}`: identical")
                 else:
-                    st.error(f"`{key}`: {verdict}")
+                    st.error(f"`{cache_key}`: {verdict}")
 
 
 def page_quality():
@@ -353,14 +357,14 @@ def page_quality():
     st.caption(f"**{OFF}** - deterministic rules over the synthetic site registry. "
                "No LLM: deterministic checks do not need one.")
     ensure("site_quality/data/sites.csv", "site_quality.src.make_sites", "build")
-    rows = load()
-    s = summary(rows)
+    entries = load()
+    txt = summary(entries)
     c1, c2 = st.columns(2)
-    c1.metric("Rows checked", s["n_rows"])
-    c2.metric("Findings", s["n_findings"])
+    c1.metric("Rows checked", txt["n_rows"])
+    c2.metric("Findings", txt["n_findings"])
     st.markdown("**Findings by rule**")
-    st.bar_chart(pd.Series(s["by_rule"]).sort_values(ascending=False))
-    st.dataframe(pd.DataFrame(check(rows)), use_container_width=True, height=380)
+    st.bar_chart(pd.Series(txt["by_rule"]).sort_values(ascending=False))
+    st.dataframe(pd.DataFrame(check(entries)), use_container_width=True, height=380)
     st.caption("Every finding cites the rule and a suggested action, so a data "
                "steward can act without re-reading the raw file.")
 
@@ -368,19 +372,19 @@ def page_eval():
     st.header("⚖️ LLM Evaluation Harness")
     st.caption(f"**{OFF}** - saved results from the LLM-as-judge harness: scores, "
                "bootstrap confidence intervals and perturbation robustness.")
-    res = ROOT / "llm_eval" / "results"
-    judged = res / "judged_v8_two_hop_k4_dev.csv"
+    answer_payload = ROOT / "llm_eval" / "results"
+    judged = answer_payload / "judged_v8_two_hop_k4_dev.csv"
     if judged.exists():
-        df = pd.read_csv(judged)
-        score_cols = [c for c in df.columns if "score" in c]
+        frame = pd.read_csv(judged)
+        score_cols = [c for c in frame.columns if "score" in c]
         c1, c2 = st.columns(2)
-        c1.metric("Questions judged", len(df))
+        c1.metric("Questions judged", len(frame))
         if score_cols:
-            c2.metric(f"Mean {score_cols[0]}", round(float(df[score_cols[0]].mean()), 3))
-        st.dataframe(df, use_container_width=True, height=360)
+            c2.metric(f"Mean {score_cols[0]}", round(float(frame[score_cols[0]].mean()), 3))
+        st.dataframe(frame, use_container_width=True, height=360)
     else:
         st.info("No judged results yet.")
-    pert = res / "perturbations_v8_two_hop_k4_dev.csv"
+    pert = answer_payload / "perturbations_v8_two_hop_k4_dev.csv"
     if pert.exists():
         with st.expander("Perturbation robustness", expanded=True):
             st.dataframe(pd.read_csv(pert), use_container_width=True, height=280)
@@ -396,22 +400,22 @@ def page_ops():
     st.header("📊 LLMOps Monitor")
     st.caption(f"**{OFF}** - metadata of every LLM call made through the shared "
                "client. Response text is never logged.")
-    s = summarize(read_log())
-    if not s.get("n"):
+    segment = summarize(read_log())
+    if not segment.get("n"):
         st.info("No calls logged yet - use a LIVE page first.")
         return
     c1, c2, c3, c4, c5 = st.columns(5)
-    c1.metric("Logged calls", s["n"])
-    c2.metric("p50 latency", f"{s['p50_latency_s']} s")
-    c3.metric("p95 latency", f"{s['p95_latency_s']} s")
-    c4.metric("Tokens in / out", f"{s['prompt_tokens']:,} / {s['completion_tokens']:,}")
-    c5.metric("Est. cost", f"${s['est_cost_usd']}")
+    c1.metric("Logged calls", segment["n"])
+    c2.metric("p50 latency", f"{segment['p50_latency_s']} s")
+    c3.metric("p95 latency", f"{segment['p95_latency_s']} s")
+    c4.metric("Tokens in / out", f"{segment['prompt_tokens']:,} / {segment['completion_tokens']:,}")
+    c5.metric("Est. cost", f"${segment['est_cost_usd']}")
     st.caption("Estimate at illustrative prices, not a bill. Cache hits return "
                "before logging, so they are not counted here.")
     st.markdown("**Calls per day**")
-    st.bar_chart(pd.Series(s["days"]))
+    st.bar_chart(pd.Series(segment["days"]))
     st.markdown("**Model mix**")
-    st.dataframe(pd.DataFrame(s["models"].items(), columns=["model", "calls"]),
+    st.dataframe(pd.DataFrame(segment["models"].items(), columns=["model", "calls"]),
                  use_container_width=True, hide_index=True)
 
 
@@ -423,17 +427,17 @@ def page_spark():
     if not bench.exists():
         st.warning("No saved benchmark. Run: python -m spark_lab.src.spark_etl")
         return
-    d = json.loads(bench.read_text(encoding="utf-8"))
-    rows = []
-    for key, label in [("rows", "Source records"), ("days", "Region-day groups"),
-                       ("top_cells", "Top-3 cell rows"), ("subscribers", "Subscribers"),
-                       ("total_revenue", "Total revenue (EUR)")]:
-        rows.append({"check": label, "spark": d["spark"][key],
-                     "pandas": d["pandas"][key],
-                     "match": d["spark"][key] == d["pandas"][key]})
-    st.dataframe(pd.DataFrame(rows), use_container_width=True)
-    st.caption(f"Elapsed: Spark {d['spark']['elapsed_s']} s vs pandas "
-               f"{d['pandas']['elapsed_s']} s - **not a fair speedup claim**: the "
+    doc = json.loads(bench.read_text(encoding="utf-8"))
+    checks = [("rows", "Source records"), ("days", "Region-day groups"),
+              ("top_cells", "Top-3 cell rows"), ("subscribers", "Subscribers"),
+              ("total_revenue", "Total revenue (EUR)")]
+    row_set = [{"check": label, "spark": doc["spark"][key],
+                "pandas": doc["pandas"][key],
+                "match": doc["spark"][key] == doc["pandas"][key]}
+               for key, label in checks]
+    st.dataframe(pd.DataFrame(row_set), use_container_width=True)
+    st.caption(f"Elapsed: Spark {doc['spark']['elapsed_s']} s vs pandas "
+               f"{doc['pandas']['elapsed_s']} s - **not a fair speedup claim**: the "
                "Spark path also collected results and exported Parquet files.")
 
 
@@ -458,4 +462,9 @@ choice = st.sidebar.radio("TelcoNova Workbench", list(PAGES))
 st.sidebar.divider()
 st.sidebar.caption("All data synthetic. LIVE pages use the model in GEN_MODEL and "
                    "may consume free-tier quota.")
-PAGES[choice]()
+def show_page(title):
+    """Dispatch a sidebar selection to its Streamlit view."""
+    PAGES[title]()
+
+
+show_page(choice)

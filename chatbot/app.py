@@ -1,8 +1,12 @@
-"""TelcoNova Support Chatbot — Streamlit chat UI.
+"""Part of the Applied AI Portfolio (chatbot / app).
+
+TelcoNova Support Chatbot — Streamlit chat UI.
 
 Run from repo root:
     .venv/Scripts/streamlit.exe run chatbot/app.py
-"""
+
+No real subscriber or network records are used."""
+# Applied AI Portfolio | chatbot | app (synthetic TelcoNova data)
 import pathlib
 import sys
 from uuid import uuid4
@@ -19,7 +23,7 @@ from chatbot.src.session import STORE  # noqa: E402
 st.set_page_config(page_title="TelcoNova Support Chatbot", page_icon="🤖", layout="centered")
 
 st.title("🤖 TelcoNova Support Chatbot")
-st.caption("Multi-turn chatbot grounded on the P1 RAG system (synthetic data — TelcoNova is fictive). "
+st.caption("Multi-turn chatbot grounded on the hybrid RAG knowledge base (synthetic data — TelcoNova is fictive). "
            "Try a follow-up like *and in April?* to see query rewriting.")
 
 if "messages" not in st.session_state:
@@ -68,7 +72,7 @@ with st.sidebar:
         "handled without touching the knowledge base.\n"
         "2. **Follow-up rewriting** — elliptical questions are rewritten into "
         "standalone ones using the chat history.\n"
-        "3. **RAG (P1)** — hybrid BM25+vector retrieval, grounded answer with "
+        "3. **Hybrid RAG** — hybrid BM25+vector retrieval, grounded answer with "
         "citations, safe refusal when unsupported.\n"
         "4. **Feedback loop** — 👍/👎 logged to JSONL.")
     if st.button("Reset conversation"):

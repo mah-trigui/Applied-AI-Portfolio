@@ -1,4 +1,7 @@
-import re, time
+# Applied AI Portfolio | rag_assistant | answer (synthetic TelcoNova data)
+
+import re
+import time
 from shared.llm_client import chat
 from rag_assistant.src.retrieve import search
 
@@ -17,12 +20,12 @@ def build_context(chunks):
 
 
 def answer(question: str, variant: str, model=None) -> dict:
-    t0 = time.time()
+    start_s = time.time()
     chunks = search(question, variant)
-    msgs = [{"role": "system", "content": SYSTEM},
+    prompt_msgs = [{"role": "system", "content": SYSTEM},
             {"role": "user", "content": f"Context:\n{build_context(chunks)}\n\nQuestion: {question}"}]
-    r = chat(msgs, model=model)
-    cited = sorted(set(re.findall(r"\[([A-Z]+-[A-Za-z0-9\-]+)\]", r["text"])))
-    return dict(question=question, answer=r["text"].strip(), cited=cited, chunks=chunks, variant=variant,
-                latency_s=round(time.time() - t0, 2), prompt_tokens=r["prompt_tokens"],
-                completion_tokens=r["completion_tokens"], cached=r["cached"])
+    got = chat(prompt_msgs, model=model)
+    cited = sorted(set(re.findall(r"\[([A-Z]+-[A-Za-z0-9\-]+)\]", got["text"])))
+    return dict(question=question, answer=got["text"].strip(), cited=cited, chunks=chunks, variant=variant,
+                latency_s=round(time.time() - start_s, 2), prompt_tokens=got["prompt_tokens"],
+                completion_tokens=got["completion_tokens"], cached=got["cached"])

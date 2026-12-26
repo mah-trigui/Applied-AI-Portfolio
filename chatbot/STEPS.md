@@ -14,7 +14,7 @@ layer is new, the retrieval/answering is reused from `rag_assistant`.
 | Multi-turn conversation memory (last N turns) | `src/session.py` |
 | **Follow-up rewriting**: "and in the South?" → standalone question | `src/rewrite.py` |
 | Intent routing: small talk / out-of-scope / knowledge question | `src/router.py` |
-| Grounded answers with citations (from the RAG assistant) | reuse `p1.answer()` |
+| Grounded answers with citations (from the RAG assistant) | reuse `rag_assistant.src.answer.answer()` |
 | 👍/👎 feedback logged to JSONL (mini "production feedback" story) | `src/feedback.py` |
 | FastAPI backend `/chat` + `/health` (deployable service) | `server.py` |
 | Chat UI (Streamlit `st.chat_message`) | `app.py` |
@@ -43,7 +43,7 @@ layer is new, the retrieval/answering is reused from `rag_assistant`.
 3. `src/router.py` — `route(text) -> intent`. Test with canned examples.
 4. `src/feedback.py` — append JSONL `{ts, session, turn, question, verdict}`.
 5. `src/brain.py` — orchestration:
-   route → (smalltalk/out) reply directly, else rewrite → `p1.answer()` →
+   route → (smalltalk/out) reply directly, else rewrite → `rag_assistant.src.answer.answer()` →
    return answer + citations + rewritten question + intent.
 6. `server.py` — FastAPI: `POST /chat {session_id, message}` → JSON;
    `POST /feedback`; `GET /health`. Run: `uvicorn chatbot.server:app`.

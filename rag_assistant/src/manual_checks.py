@@ -1,3 +1,5 @@
+# Portfolio code: rag_assistant/src/manual_checks.py
+
 from rag_assistant.src.answer import answer
 
 QS = [

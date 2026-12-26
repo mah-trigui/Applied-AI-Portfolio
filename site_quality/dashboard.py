@@ -1,8 +1,13 @@
-"""M7 site data-quality dashboard (fully offline - rules, no LLM).
+"""TelcoNova sample-data code for site quality (dashboard).
+
+site data-quality site data-quality dashboard (completely offline - rules, no LLM).
 
 Run from repo root:  streamlit run site_quality/dashboard.py
-"""
-import pathlib, sys
+
+All data in this workspace is fictitious TelcoNova data."""
+# --- site_quality / dashboard -----------------------------------
+import pathlib
+import sys
 import pandas as pd
 import streamlit as st
 
@@ -38,7 +43,7 @@ with tab_data:
     st.dataframe(df, use_container_width=True, height=500)
 
 with tab_sql:
-    st.markdown("DuckDB over the registry - the same text-to-SQL pattern as M4, "
+    st.markdown("DuckDB over the registry - the same text-to-SQL pattern as text-to-SQL, "
                 "on public-style data.")
     import duckdb
     con = duckdb.connect(":memory:")

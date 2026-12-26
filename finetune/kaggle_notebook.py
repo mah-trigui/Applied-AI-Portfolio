@@ -1,4 +1,9 @@
-"""Run as a Kaggle notebook cell with dataset.jsonl and score.py attached."""
+"""Finetune workspace module: kaggle_notebook.
+
+Run as a Kaggle notebook cell with dataset.jsonl and score.py attached.
+
+No real subscriber or network records are used."""
+# Portfolio code: finetune/kaggle_notebook.py
 import json
 from pathlib import Path
 import sys
@@ -27,15 +32,15 @@ def prompt(row):
 def measure(model, name):
     model.eval()
     predictions = []
-    for row in test_rows:
-        inputs = tok.apply_chat_template(prompt(row), add_generation_prompt=True,
+    for entry in test_rows:
+        inputs = tok.apply_chat_template(prompt(entry), add_generation_prompt=True,
                                          return_tensors="pt", return_dict=True).to(model.device)
-        out = model.generate(**inputs, max_new_tokens=96, do_sample=False)
-        text = tok.decode(out[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True)
-        predictions.append({"input": row["input"], "pred": text})
-    with Path(f"{name}.jsonl").open("w", encoding="utf-8") as f:
+        payload = model.generate(**inputs, max_new_tokens=96, do_sample=False)
+        body = tok.decode(payload[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True)
+        predictions.append({"input": entry["input"], "pred": body})
+    with Path(f"{name}.jsonl").open("w", encoding="utf-8") as handle:
         for prediction in predictions:
-            f.write(json.dumps(prediction) + "\n")
+            handle.write(json.dumps(prediction) + "\n")
     return evaluate(test_rows, predictions)
 
 

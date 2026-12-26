@@ -1,9 +1,13 @@
-"""Intent router: small talk / out-of-scope / knowledge-base question.
+"""Chatbot workspace module: router.
+
+Intent router: small talk / out-of-scope / knowledge-base question.
 
 Fail-open policy: any parsing or API problem routes to "kb", because the kb
-path is grounded (it can refuse safely) while a wrong "out_of_scope" would
+path is evidence-backed (it can refuse safely) while a wrong "out_of_scope" would
 wrongly refuse a real question.
-"""
+
+No real subscriber or network records are used."""
+# Applied AI Portfolio | chatbot | router (synthetic TelcoNova data)
 import json
 from shared.llm_client import chat
 
@@ -22,9 +26,9 @@ Reply JSON only: {"intent": "kb"|"smalltalk"|"out_of_scope"}"""
 
 def route(text: str) -> str:
     try:
-        r = chat([{"role": "system", "content": SYSTEM},
+        got = chat([{"role": "system", "content": SYSTEM},
                   {"role": "user", "content": text}], temperature=0.0, json_mode=True)
-        intent = json.loads(r["text"])["intent"]
+        intent = json.loads(got["text"])["intent"]
         return intent if intent in INTENTS else "kb"
     except Exception:
         return "kb"

@@ -1,3 +1,5 @@
+# Applied AI Portfolio | rag_assistant | world (synthetic TelcoNova data)
+
 SEGMENTS = {
     "SME": dict(label="SME", base_logo=1.8, accounts=4200, arpa=310),
     "LARGE": dict(label="Large Enterprise", base_logo=0.7, accounts=380, arpa=9800),

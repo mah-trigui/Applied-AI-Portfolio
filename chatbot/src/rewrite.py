@@ -1,11 +1,15 @@
-"""Follow-up rewriting: turn an elliptical follow-up into a standalone question.
+"""Applied AI Portfolio - Chatbot / rewrite.
 
-'What was the SME churn in March?' -> 'and in the South?' becomes
+Follow-up rewriting: turn an elliptical follow-up into a standalone question.
+
+'What was the SME churn in March?' => 'and in the South?' becomes
 'What was the SME churn in the South region in March 2025?'
 
 The LLM output is validated: empty or unchanged-echo rewrites fall back to the
 raw question, so a bad rewrite can never silently break retrieval.
-"""
+
+No real subscriber or network records are used."""
+# Applied AI Portfolio | chatbot | rewrite (synthetic TelcoNova data)
 import json
 from shared.llm_client import chat
 
@@ -18,24 +22,24 @@ Rules:
 - Reply with JSON only: {"question": "..."}"""
 
 
-def _history_text(history):
+def _render_history(history):
     return "\n".join(f"{m['role']}: {m['content']}" for m in history[-6:])
 
 
 def rewrite(question: str, history) -> dict:
-    """Return {"question": standalone, "rewritten": bool}."""
+    """Produce {"question": standalone, "rewritten": bool}."""
     if not history:
         return {"question": question, "rewritten": False}
-    r = chat(
+    got = chat(
         [{"role": "system", "content": SYSTEM},
-         {"role": "user", "content": f"History:\n{_history_text(history)}\n\n"
+         {"role": "user", "content": f"History:\n{_render_history(history)}\n\n"
                                      f"Follow-up: {question}\n\nStandalone question:"}],
         temperature=0.0, json_mode=True)
     try:
-        out = json.loads(r["text"])["question"].strip()
+        payload = json.loads(got["text"])["question"].strip()
     except Exception:
-        out = ""
+        payload = ""
     # validation / fallback
-    if not out or out.lower() == question.lower():
+    if not payload or payload.lower() == question.lower():
         return {"question": question, "rewritten": False}
-    return {"question": out, "rewritten": True}
+    return {"question": payload, "rewritten": True}

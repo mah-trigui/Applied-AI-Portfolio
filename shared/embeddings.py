@@ -1,3 +1,5 @@
+# Portfolio code: shared/embeddings.py
+
 from functools import lru_cache
 
 

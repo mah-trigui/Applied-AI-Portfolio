@@ -1,10 +1,16 @@
-"""LLM-as-judge for RAG answers: correctness, faithfulness, citation quality.
+"""Llm Eval workspace module: judge.
+
+LLM-as-judge for RAG answers: correctness, faithfulness, citation quality.
 
 The judge sees the question, the retrieved context, the gold answer and the
 candidate answer, and must return a strict JSON verdict. Rubric is versioned
 (RUBRIC_VERSION) so judge prompts can be A/B tested like any other artifact.
-"""
-import json, os, re
+
+Uses only generated TelcoNova sample data."""
+# Applied AI Portfolio | llm_eval | judge (synthetic TelcoNova data)
+import json
+import os
+import re
 from shared.llm_client import chat
 
 RUBRIC_VERSION = "v1"
@@ -28,27 +34,27 @@ Output ONLY a JSON object, no other text:
 
 
 def _extract_json(text):
-    m = re.search(r"\{.*\}", text, re.DOTALL)
-    if not m:
+    match_obj = re.search(r"\{.*\}", text, re.DOTALL)
+    if not match_obj:
         raise ValueError(f"No JSON in judge output: {text[:200]}")
-    obj = json.loads(m.group(0))
-    for k in ("correct", "faithful", "cited"):
-        obj[k] = int(obj[k])
-    return obj
+    item_obj = json.loads(match_obj.group(0))
+    for top_k in ("correct", "faithful", "cited"):
+        item_obj[top_k] = int(item_obj[top_k])
+    return item_obj
 
 
 def judge(question, context, gold, candidate, model=None):
     """Return dict(correct, faithful, cited, reason, model, cached)."""
     model = model or os.getenv("JUDGE_MODEL") or os.environ["STRONG_MODEL"]
-    msgs = [{"role": "system", "content": RUBRIC},
+    prompt_msgs = [{"role": "system", "content": RUBRIC},
             {"role": "user", "content": f"QUESTION:\n{question}\n\nCONTEXT:\n{context}\n\n"
                                         f"GOLD:\n{gold}\n\nCANDIDATE:\n{candidate}"}]
-    r = chat(msgs, model=model, temperature=0.0, json_mode=True)
+    got = chat(prompt_msgs, model=model, temperature=0.0, json_mode=True)
     try:
-        v = _extract_json(r["text"])
+        val = _extract_json(got["text"])
     except (ValueError, json.JSONDecodeError, KeyError):
-        v = dict(correct=-1, faithful=-1, cited=-1, reason="unparseable judge output")
-    return dict(**v, model=model, rubric=RUBRIC_VERSION, cached=r["cached"])
+        val = dict(correct=-1, faithful=-1, cited=-1, reason="unparseable judge output")
+    return dict(**val, model=model, rubric=RUBRIC_VERSION, cached=got["cached"])
 
 
 def gold_text(q):

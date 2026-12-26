@@ -1,27 +1,32 @@
-import json, re, sys, pathlib
+# Portfolio code: rag_assistant/src/quick_eval.py
+
+import json
+import pathlib
+import re
+import sys
 import pandas as pd
 from rag_assistant.src.retrieve import search, VARIANTS
 from rag_assistant.src.answer import answer, REFUSAL
 
-P1 = pathlib.Path(__file__).resolve().parents[1]
+RAG_ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
 def load_golden(split):
-    qs = [json.loads(l) for l in (P1 / "data" / "golden_qa.jsonl").read_text(encoding="utf-8").splitlines()]
-    return [q for q in qs if q["split"] == split]
+    questions = [json.loads(l) for l in (RAG_ROOT / "data" / "golden_qa.jsonl").read_text(encoding="utf-8").splitlines()]
+    return [q for q in questions if q["split"] == split]
 
 
 def retrieval_metrics(variant, split):
-    rows = []
-    for q in load_golden(split):
-        if q["type"] == "unanswerable":
+    records = []
+    for ask in load_golden(split):
+        if ask["type"] == "unanswerable":
             continue
-        ids = [c["doc_id"] for c in search(q["question"], variant)]
-        gold = set(q["source_doc_ids"])
-        ranks = [ids.index(g) + 1 for g in gold if g in ids]
-        rows.append(dict(id=q["id"], type=q["type"], hit_any=bool(ranks),
-                         recall_all=len(ranks) == len(gold), rr=1 / min(ranks) if ranks else 0.0))
-    return pd.DataFrame(rows)
+        ids = [c["doc_id"] for c in search(ask["question"], variant)]
+        reference = set(ask["source_doc_ids"])
+        ranks = [ids.index(g) + 1 for g in reference if g in ids]
+        records.append(dict(id=ask["id"], type=ask["type"], hit_any=bool(ranks),
+                         recall_all=len(ranks) == len(reference), rr=1 / min(ranks) if ranks else 0.0))
+    return pd.DataFrame(records)
 
 
 def numbers_in(text):
@@ -29,28 +34,28 @@ def numbers_in(text):
 
 
 def answer_correct(q, a):
-    text = a["answer"]
+    body = a["answer"]
     if q["type"] == "unanswerable":
-        return REFUSAL.lower() in text.lower()
+        return REFUSAL.lower() in body.lower()
     if "expected_number" in q:
         e = q["expected_number"]
-        return any(abs(n - e) <= max(0.011, 0.005 * abs(e)) for n in numbers_in(text))
-    return all(k.lower() in text.lower() for k in q["expected_keywords"])
+        return any(abs(n - e) <= max(0.011, 0.005 * abs(e)) for n in numbers_in(body))
+    return all(k.lower() in body.lower() for k in q["expected_keywords"])
 
 
 def answer_metrics(variant, split, model=None):
-    rows = []
-    for q in load_golden(split):
-        a = answer(q["question"], variant, model=model)
-        rows.append(dict(id=q["id"], type=q["type"], correct=answer_correct(q, a),
-                         cited_gold=bool(set(a["cited"]) & set(q["source_doc_ids"])) if q["source_doc_ids"] else None,
-                         latency_s=a["latency_s"], prompt_tokens=a["prompt_tokens"], answer=a["answer"]))
-    return pd.DataFrame(rows)
+    entries = []
+    for query_txt in load_golden(split):
+        lhs = answer(query_txt["question"], variant, model=model)
+        entries.append(dict(id=query_txt["id"], type=query_txt["type"], correct=answer_correct(query_txt, lhs),
+                         cited_gold=bool(set(lhs["cited"]) & set(query_txt["source_doc_ids"])) if query_txt["source_doc_ids"] else None,
+                         latency_s=lhs["latency_s"], prompt_tokens=lhs["prompt_tokens"], answer=lhs["answer"]))
+    return pd.DataFrame(entries)
 
 
 if __name__ == "__main__":
     mode, split = sys.argv[1], sys.argv[2]  # e.g. retrieval dev | answers test <variant>
-    out = P1 / "results"
+    out = RAG_ROOT / "results"
     if mode == "retrieval":
         summary = []
         for v in VARIANTS:

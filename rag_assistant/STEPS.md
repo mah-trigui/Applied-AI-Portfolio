@@ -27,7 +27,7 @@ Fictive world: **TelcoNova Business**, the B2B arm of a fictive telecom operator
 ### A1. Folders
 ```powershell
 cd <path-to-the-repo-root>
-$dirs = "shared","logs","assets\screenshots\p1","rag_assistant\src","rag_assistant\data","rag_assistant\tests","rag_assistant\results"
+$dirs = "shared","logs","assets\screenshots\rag_assistant","rag_assistant\src","rag_assistant\data","rag_assistant\tests","rag_assistant\results"
 $dirs | ForEach-Object { New-Item -ItemType Directory -Force $_ | Out-Null }
 ```
 - [ ] Check: `Get-ChildItem -Recurse -Directory | Select FullName` lists them.
@@ -953,7 +953,7 @@ streamlit run rag_assistant/app.py
 - [ ] Check: app opens at `localhost:8501`, the 4 examples work, the 4th returns the refusal.
 - [ ] Optional second tab/page "Experiments" showing the retrieval summary table and the failure chart (read the CSV/PNG from `results/`).
 
-### E2. Screenshots (save to `assets/screenshots/p1/`, 1600px wide)
+### E2. Screenshots (save to `assets/screenshots/rag_assistant/`, 1600px wide)
 1. `01_answer_with_sources.png` - numeric question, answer with citation, sources expanded.
 2. `02_refusal.png` - the unanswerable question with the refusal.
 3. `03_variants_table.png` - retrieval summary table (dev) from `results/` (screenshot of a notebook or Streamlit page).

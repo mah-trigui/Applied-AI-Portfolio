@@ -1,4 +1,9 @@
-"""Offline tests for the M10 chatbot (no API calls: router/rewriter are stubbed)."""
+"""TelcoNova sample-data code for chatbot (test_m10).
+
+Unit checks covering the support chatbot chatbot (without network calls: router/rewriter are stubbed).
+
+No real subscriber or network records are used."""
+# Applied AI Portfolio | chatbot | test_m10 (synthetic TelcoNova data)
 import json
 import pytest
 
@@ -24,44 +29,44 @@ def test_api_liveness_and_new_conversations(monkeypatch):
                                                "question": "Hi", "verdict": "bad"}).status_code == 422
 
 
-# ---------------- session ----------------
+# -- session --
 def test_session_trims_history():
-    s = Session("t1", max_turns=2)
-    for i in range(10):
-        s.add("user", f"u{i}")
-        s.add("assistant", f"a{i}")
-    assert len(s.history()) == 4
-    assert s.history()[0]["content"] == "u8"
+    txt = Session("t1", max_turns=2)
+    for idx in range(10):
+        txt.add("user", f"u{idx}")
+        txt.add("assistant", f"a{idx}")
+    assert len(txt.history()) == 4
+    assert txt.history()[0]["content"] == "u8"
 
 
 def test_store_reuses_sessions():
     st_ = SessionStore()
-    a = st_.get("x")
-    a.add("user", "hi")
+    lhs = st_.get("x")
+    lhs.add("user", "hi")
     assert st_.get("x").turns[0]["content"] == "hi"
     st_.reset("x")
     assert len(st_) == 0
 
 
-# ---------------- rewrite fallback ----------------
+# -- rewrite fallback --
 def test_rewrite_no_history_is_identity():
     assert rw.rewrite("What is churn?", []) == {"question": "What is churn?", "rewritten": False}
 
 
 def test_rewrite_falls_back_on_bad_llm_output(monkeypatch):
     monkeypatch.setattr(rw, "chat", lambda *a, **k: {"text": "not json"})
-    out = rw.rewrite("and in April?", [{"role": "user", "content": "SME churn in March?"}])
-    assert out == {"question": "and in April?", "rewritten": False}
+    payload = rw.rewrite("and in April?", [{"role": "user", "content": "SME churn in March?"}])
+    assert payload == {"question": "and in April?", "rewritten": False}
 
 
 def test_rewrite_accepts_good_output(monkeypatch):
     monkeypatch.setattr(rw, "chat",
                         lambda *a, **k: {"text": json.dumps({"question": "SME churn in April?"})})
-    out = rw.rewrite("and in April?", [{"role": "user", "content": "SME churn in March?"}])
-    assert out["rewritten"] and "April" in out["question"]
+    result_set = rw.rewrite("and in April?", [{"role": "user", "content": "SME churn in March?"}])
+    assert result_set["rewritten"] and "April" in result_set["question"]
 
 
-# ---------------- router fail-open ----------------
+# -- router fail-open --
 def test_router_fail_open(monkeypatch):
     monkeypatch.setattr(rt, "chat", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("api down")))
     assert rt.route("what is churn?") == "kb"
@@ -72,15 +77,15 @@ def test_router_unknown_intent_defaults_kb(monkeypatch):
     assert rt.route("recipe for cake") == "kb"
 
 
-# ---------------- brain paths ----------------
+# -- brain paths --
 def test_out_of_scope_never_calls_kb(monkeypatch):
     called = []
     monkeypatch.setattr(brain, "route", lambda t: "out_of_scope")
     monkeypatch.setattr(brain, "kb_answer",
                         lambda *a, **k: called.append(1) or {})
-    out = brain.chat_turn("s-oos", "write me a poem about cats")
-    assert out["intent"] == "out_of_scope"
-    assert "TelcoNova" in out["reply"]
+    final_out = brain.chat_turn("s-oos", "write me a poem about cats")
+    assert final_out["intent"] == "out_of_scope"
+    assert "TelcoNova" in final_out["reply"]
     assert not called  # KB never touched
 
 
@@ -98,13 +103,13 @@ def test_kb_path_uses_rewrite_and_returns_citations(monkeypatch):
     assert "south" in out["standalone"].lower()
 
 
-# ---------------- feedback ----------------
+# -- feedback --
 def test_feedback_jsonl_roundtrip(tmp_path, monkeypatch):
     from chatbot.src import feedback as fb
     monkeypatch.setattr(fb, "LOG", tmp_path / "fb.jsonl")
     rec = log_feedback("s1", 3, "what is churn?", "up")
-    rows = read_feedback()
-    assert rows == [rec]
+    records = read_feedback()
+    assert records == [rec]
     assert set(rec) == {"ts", "session", "turn", "question", "verdict"}
     with pytest.raises(AssertionError):
         log_feedback("s1", 3, "q", "meh")

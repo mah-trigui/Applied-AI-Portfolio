@@ -1,5 +1,11 @@
-"""Capture the LLMOps dashboard screenshot with Playwright."""
-import pathlib, sys
+"""Llmops workspace module: make_screenshot.
+
+Capture the LLMOps dashboard screenshot with Playwright.
+
+All data in this workspace is fictitious TelcoNova data."""
+# Portfolio code: llmops/make_screenshot.py
+import pathlib
+import sys
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]

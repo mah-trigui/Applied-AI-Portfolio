@@ -1,16 +1,20 @@
-"""LangGraph multi-agent analyst over the TelcoNova warehouse + planning history.
+"""TelcoNova sample-data code for multiagent (graph).
+
+LangGraph multi-agent analyst over the TelcoNova warehouse + planning history.
 
 Graph:
-    START -> supervisor (LLM routes: sql | forecast | both)
-              ├─ sql_agent      = M4 text-to-SQL agent (schema RAG + guard + repair)
-              ├─ forecast_agent = M5 tool-calling agent (deterministic tools)
+    START => supervisor (LLM routes: sql | forecast | both)
+              ├─ sql_agent      = text-to-SQL agent (schema RAG + guard + repair)
+              ├─ forecast_agent = forecast copilot tool-calling agent (repeatable tools)
               └─ both: sql runs first, its result is passed to the forecast agent
-          -> writer (synthesize a final business answer, numbers only from
-             agent outputs — same grounding idea as M5, checked offline)
+          => writer (synthesize a final business answer, numbers only from
+             agent outputs - same evidence-checking discipline as the forecast copilot, checked offline)
 
 Honest scope: each "agent" is one specialised sub-system (its own prompt,
-tools and guardrails), orchestrated by LangGraph — not separate models.
-"""
+tools and guardrails), orchestrated by LangGraph - not separate models.
+
+No real subscriber or network records are used."""
+# --- multiagent / graph -----------------------------------------
 import json
 from typing import Literal, TypedDict
 
@@ -43,11 +47,11 @@ Reply JSON only: {"route": "sql"|"forecast"|"both", "reason": "<short>"}"""
 
 
 def supervisor_node(state: State) -> State:
-    r = chat([{"role": "system", "content": SUPERVISOR_SYS},
+    got = chat([{"role": "system", "content": SUPERVISOR_SYS},
               {"role": "user", "content": state["question"]}],
              temperature=0.0, json_mode=True)
     try:
-        route = json.loads(r["text"])["route"]
+        route = json.loads(got["text"])["route"]
     except Exception:
         route = "sql"
     if route not in ("sql", "forecast", "both"):
@@ -56,22 +60,22 @@ def supervisor_node(state: State) -> State:
 
 
 def sql_node(state: State) -> State:
-    res = sql_answer(state["question"])
-    return {"sql_result": res,
+    reply = sql_answer(state["question"])
+    return {"sql_result": reply,
             "trace": state.get("trace", []) + [{"node": "sql_agent",
-                                                "sql": res.get("sql"), "ok": res.get("ok")}]}
+                                                "sql": reply.get("sql"), "ok": reply.get("ok")}]}
 
 
 def forecast_node(state: State) -> State:
-    q = state["question"]
+    query_txt = state["question"]
     if state.get("sql_result", {}).get("ok"):
-        q += ("\nContext from the SQL agent (you may rely on these numbers): "
+        query_txt += ("\nContext from the SQL agent (you may rely on these numbers): "
               + json.dumps(state["sql_result"]["rows"][:10]))
-    res = forecast_run(q)
-    return {"forecast_result": res,
+    response_obj = forecast_run(query_txt)
+    return {"forecast_result": response_obj,
             "trace": state.get("trace", []) + [{"node": "forecast_agent",
-                                                "turns": res.get("turns"),
-                                                "grounded": res.get("grounded")}]}
+                                                "turns": response_obj.get("turns"),
+                                                "grounded": response_obj.get("grounded")}]}
 
 
 WRITER_SYS = """You write the final answer for a telecom manager from the
@@ -82,7 +86,7 @@ specialists' outputs below. Rules:
 Reply JSON only: {"answer": "..."}"""
 
 
-def _numbers_in(text):
+def _pull_numbers_from(text):
     import re
     from decimal import Decimal
     tokens = re.findall(r"-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?", text)
@@ -96,11 +100,11 @@ def writer_node(state: State) -> State:
     if state.get("forecast_result"):
         parts["forecast"] = {"answer": state["forecast_result"].get("answer"),
                              "trace": state["forecast_result"].get("trace")}
-    r = chat([{"role": "system", "content": WRITER_SYS},
+    hit = chat([{"role": "system", "content": WRITER_SYS},
               {"role": "user", "content": json.dumps(parts, default=str)}],
              temperature=0.0, json_mode=True)
     try:
-        ans = json.loads(r["text"])["answer"]
+        ans = json.loads(hit["text"])["answer"]
     except Exception:
         ans = (state.get("forecast_result", {}).get("answer")
                or (state.get("sql_result", {}).get("rows") and "See query result.")
@@ -110,8 +114,8 @@ def writer_node(state: State) -> State:
     sql = state.get("sql_result")
     forecast = state.get("forecast_result")
     evidence = [sql.get("rows") if sql and sql.get("ok") else None, parts.get("forecast")]
-    allowed = _numbers_in(json.dumps(evidence, default=str))
-    missing = _numbers_in(ans) - allowed
+    allowed = _pull_numbers_from(json.dumps(evidence, default=str))
+    missing = _pull_numbers_from(ans) - allowed
     specialists_ok = (sql is None or sql.get("ok") is True) and (
         forecast is None or forecast.get("grounded") is True)
     return {"answer": ans, "grounded": specialists_ok and not missing,
@@ -130,27 +134,27 @@ def after_sql(state: State) -> Literal["forecast_agent", "writer"]:
 
 
 def build_graph():
-    g = StateGraph(State)
-    g.add_node("supervisor", supervisor_node)
-    g.add_node("sql_agent", sql_node)
-    g.add_node("forecast_agent", forecast_node)
-    g.add_node("writer", writer_node)
-    g.add_edge(START, "supervisor")
-    g.add_conditional_edges("supervisor", dispatch,
+    graph_obj = StateGraph(State)
+    graph_obj.add_node("supervisor", supervisor_node)
+    graph_obj.add_node("sql_agent", sql_node)
+    graph_obj.add_node("forecast_agent", forecast_node)
+    graph_obj.add_node("writer", writer_node)
+    graph_obj.add_edge(START, "supervisor")
+    graph_obj.add_conditional_edges("supervisor", dispatch,
                             {"sql_agent": "sql_agent",
                              "forecast_agent_direct": "forecast_agent",
                              "both": "sql_agent"})
-    g.add_conditional_edges("sql_agent", after_sql,
+    graph_obj.add_conditional_edges("sql_agent", after_sql,
                             {"forecast_agent": "forecast_agent", "writer": "writer"})
-    g.add_edge("forecast_agent", "writer")
-    g.add_edge("writer", END)
-    return g.compile()
+    graph_obj.add_edge("forecast_agent", "writer")
+    graph_obj.add_edge("writer", END)
+    return graph_obj.compile()
 
 
 GRAPH = build_graph()
 
 
 def ask(question: str) -> dict:
-    out = GRAPH.invoke({"question": question})
-    return {k: out.get(k) for k in ("route", "answer", "grounded", "trace",
+    payload = GRAPH.invoke({"question": question})
+    return {k: payload.get(k) for k in ("route", "answer", "grounded", "trace",
                                     "sql_result", "forecast_result")}

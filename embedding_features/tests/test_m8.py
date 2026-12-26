@@ -1,5 +1,11 @@
-"""Tests for M8: dataset sanity, leakage control, ablation plumbing (no API)."""
-import csv, pathlib
+"""Part of the Applied AI Portfolio (embedding features / test_m8).
+
+Checks covering embedding features: dataset sanity, leakage control, ablation plumbing (no API).
+
+All data in this workspace is fictitious TelcoNova data."""
+# Applied AI Portfolio | embedding_features | test_m8 (synthetic TelcoNova data)
+import csv
+import pathlib
 import pytest
 from embedding_features.src.ablation import load
 
@@ -14,30 +20,30 @@ def dataset():
 
 
 def test_dataset_shape():
-    with DATA.open(encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-    assert len(rows) == 400
-    assert set(rows[0]) == {"customer_id", "tenure_months", "monthly_charge",
+    with DATA.open(encoding="utf-8") as handle:
+        records = list(csv.DictReader(handle))
+    assert len(records) == 400
+    assert set(records[0]) == {"customer_id", "tenure_months", "monthly_charge",
                             "support_tickets", "churned", "ticket"}
 
 
 def test_churn_balanced_enough():
-    _, y, _ = load()
-    assert 0.25 < y.mean() < 0.75
+    _, y_val, _ = load()
+    assert 0.25 < y_val.mean() < 0.75
 
 
 def test_ticket_text_correlates_with_churn():
     # the generator's hidden sentiment effect must exist in the data,
     # otherwise the ablation has nothing to find
-    with DATA.open(encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-    neg = sum(1 for r in rows if "Unacceptable" in r["ticket"] or "Furious" in r["ticket"]
+    with DATA.open(encoding="utf-8") as fh:
+        entries = list(csv.DictReader(fh))
+    neg = sum(1 for r in entries if "Unacceptable" in r["ticket"] or "Furious" in r["ticket"]
               or "scam" in r["ticket"])
-    neg_churn = sum(1 for r in rows if ("Unacceptable" in r["ticket"] or "Furious" in r["ticket"]
+    neg_churn = sum(1 for r in entries if ("Unacceptable" in r["ticket"] or "Furious" in r["ticket"]
                                         or "scam" in r["ticket"]) and r["churned"] == "1")
     assert neg > 20 and neg_churn / neg > 0.5
 
 
 def test_load_shapes():
-    X, y, texts = load()
-    assert X.shape == (400, 3) and y.shape == (400,) and len(texts) == 400
+    X, target_y, texts = load()
+    assert X.shape == (400, 3) and target_y.shape == (400,) and len(texts) == 400

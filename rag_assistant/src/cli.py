@@ -1,3 +1,5 @@
+# Applied AI Portfolio | rag_assistant | cli (synthetic TelcoNova data)
+
 import sys
 from rag_assistant.src.answer import answer
 

@@ -20,9 +20,9 @@ from chatbot.src.brain import chat_turn  # noqa: E402
 from chatbot.src.feedback import log_feedback  # noqa: E402
 from chatbot.src.session import STORE  # noqa: E402
 
-st.set_page_config(page_title="TelcoNova Support Chatbot", page_icon="🤖", layout="centered")
+st.set_page_config(page_title="TelcoNova Support Chatbot", page_icon="💬", layout="centered")
 
-st.title("🤖 TelcoNova Support Chatbot")
+st.title("💬 TelcoNova Support Chatbot")
 st.caption("Multi-turn chatbot grounded on the hybrid RAG knowledge base (synthetic data — TelcoNova is fictive). "
            "Try a follow-up like *and in April?* to see query rewriting.")
 

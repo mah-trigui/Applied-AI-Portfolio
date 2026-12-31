@@ -23,6 +23,21 @@ ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
 st.set_page_config(page_title="TelcoNova AI Workbench", page_icon="🛰️", layout="wide")
+st.markdown(
+    """
+    <style>
+    [data-testid="stSidebar"] [role="radiogroup"] label {
+        align-items: center;
+        margin-left: 0;
+        padding-left: 0;
+    }
+    [data-testid="stSidebar"] [role="radiogroup"] label p {
+        margin: 0;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 LIVE = "LIVE - uses LLM"
 OFF = "OFFLINE"
@@ -84,7 +99,7 @@ def page_overview():
                "model; OFFLINE pages use saved results or deterministic rules.")
     records = [
         ("💬 RAG Assistant", "Ask questions over 54 internal docs, with citations", OFF),
-        ("🤖 Support Chatbot", "Multi-turn chat: memory, follow-up rewriting, feedback", LIVE),
+        ("💬 Support Chatbot", "Multi-turn chat: memory, follow-up rewriting, feedback", LIVE),
         ("🗄️ Text-to-SQL Analyst", "Natural language to guarded SQL to auditable answer", LIVE),
         ("📈 Planning Copilot", "Forecasting agent: tool calls, grounded numbers only", LIVE),
         ("🕸️ Multi-Agent Analyst", "LangGraph supervisor routes SQL / forecast / both", LIVE),
@@ -161,7 +176,7 @@ def page_chatbot():
     from chatbot.src.feedback import log_feedback
     from chatbot.src.session import STORE
 
-    st.header("🤖 Support Chatbot")
+    st.header("💬 Support Chatbot")
     st.caption(f"**{LIVE}** - multi-turn chat on top of the RAG system. Try a "
                "follow-up like *And in April?* to see query rewriting.")
     if "wb_sid" not in st.session_state:
@@ -497,7 +512,7 @@ PLATFORM_PAGES = {
 
 PROJECT_PAGES = {
     "💬 RAG Assistant": page_rag,
-    "🤖 Support Chatbot": page_chatbot,
+    "💬 Support Chatbot": page_chatbot,
     "🗄️ Text-to-SQL Analyst": page_sql,
     "📈 Planning Copilot": page_forecast,
     "🕸️ Multi-Agent Analyst": page_multiagent,

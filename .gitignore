@@ -13,6 +13,7 @@ __pycache__/
 
 # generated at runtime (all reproducible from the generators)
 .cache/
+var/
 logs/
 chroma_db/
 **/.sparktmp/

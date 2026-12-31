@@ -1,0 +1,7 @@
+**
+!requirements.txt
+!app.py
+!.streamlit/config.toml
+!telconova/**
+!ui/**
+**/__pycache__

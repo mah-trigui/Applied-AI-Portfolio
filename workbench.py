@@ -13,6 +13,7 @@ No real subscriber or network records are used."""
 # Applied AI Portfolio | portfolio root | workbench (synthetic TelcoNova data)
 import json
 import pathlib
+import runpy
 import sys
 
 import pandas as pd
@@ -37,6 +38,43 @@ def ensure(rel_path, module_name, func_name="main", *args):
 
     getattr(importlib.import_module(module_name), func_name)(*args)
     return fpath
+
+
+def ensure_platform():
+    """Build the consolidated TelcoNova platform once, on demand."""
+    from ui.common import get_platform
+
+    platform = get_platform()
+    if platform.ready:
+        return
+    from telconova.build import build
+
+    st.title("Preparing the TelcoNova decision platform")
+    with st.status("Simulating, training and indexing...", expanded=True) as status:
+        build(platform, log=st.write)
+        status.update(label="Platform ready", state="complete")
+    st.rerun()
+
+
+def page_platform_view(view_file):
+    ensure_platform()
+    runpy.run_path(str(ROOT / "ui" / "views" / view_file), run_name="__main__")
+
+
+def page_platform_services():
+    st.header("🔌 TelcoNova Platform Services")
+    st.caption("REST API and MCP endpoints built over the same guarded platform data.")
+    c1, c2 = st.columns(2)
+    c1.markdown("**FastAPI REST API**")
+    c1.code("python -m uvicorn telconova.api:app --host 127.0.0.1 --port 8600")
+    c1.caption("Endpoints: copilot, knowledge search, inbox, account 360, retention planning.")
+    c2.markdown("**Model Context Protocol**")
+    c2.code("python -m telconova.mcp_server")
+    c2.caption("Exposes SQL, knowledge search, account risk, demand forecast and retention tools.")
+    st.divider()
+    st.markdown("**Human approval remains active**")
+    st.write("Campaign-list and action workflows require approval in both the Copilot and "
+             "Retention pages. API access is keyed by `TELCONOVA_API_KEY`.")
 
 
 def page_overview():
@@ -449,6 +487,13 @@ def page_spark():
 
 PAGES = {
     "🏠 Overview": page_overview,
+    "📊 Platform Executive Overview": lambda: page_platform_view("overview.py"),
+    "🧭 Platform Copilot": lambda: page_platform_view("copilot.py"),
+    "👥 Retention & Account 360": lambda: page_platform_view("retention.py"),
+    "📡 Network Operations": lambda: page_platform_view("network.py"),
+    "📚 Knowledge, Inbox & Trust": lambda: page_platform_view("knowledge.py"),
+    "🛡️ Trust & Governance": lambda: page_platform_view("trust.py"),
+    "🔌 Platform REST & MCP": page_platform_services,
     "💬 RAG Assistant": page_rag,
     "🤖 Support Chatbot": page_chatbot,
     "🗄️ Text-to-SQL Analyst": page_sql,

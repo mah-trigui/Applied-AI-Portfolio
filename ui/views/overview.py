@@ -57,15 +57,15 @@ with a.container(border=True):
     st.markdown("**Retention**")
     st.write(f"{len(options):,} accounts have a positive expected value from an offer "
              f"({money(options.expected_value.sum())} over 12 months).")
-    st.page_link("ui/views/retention.py", label="Plan a campaign", icon=":material/arrow_forward:")
+    st.caption("Open Retention & Account 360 in the sidebar.")
 with b.container(border=True):
     st.markdown("**Ask why churn moved**")
     st.write("The copilot can search the incident and market reviews and query the warehouse.")
-    st.page_link("ui/views/copilot.py", label="Open the copilot", icon=":material/arrow_forward:")
+    st.caption("Open Platform Copilot in the sidebar.")
 with c.container(border=True):
     st.markdown("**Field capacity**")
     over = [r for r, v in platform.artifacts["forecast"].items()
             if (v["forecast"].forecast > v["technicians"] * 40).any()]
     st.write(f"Forecast exceeds capacity in: {', '.join(over)}." if over else
              "Forecast demand stays within technician capacity.")
-    st.page_link("ui/views/network.py", label="Check network operations", icon=":material/arrow_forward:")
+    st.caption("Open Network Operations in the sidebar.")

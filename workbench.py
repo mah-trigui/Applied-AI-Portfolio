@@ -485,15 +485,17 @@ def page_spark():
                "Spark path also collected results and exported Parquet files.")
 
 
-PAGES = {
-    "🏠 Overview": page_overview,
-    "📊 Platform Executive Overview": lambda: page_platform_view("overview.py"),
-    "🧭 Platform Copilot": lambda: page_platform_view("copilot.py"),
+PLATFORM_PAGES = {
+    "📊 Executive Overview": lambda: page_platform_view("overview.py"),
+    "🧭 Copilot": lambda: page_platform_view("copilot.py"),
     "👥 Retention & Account 360": lambda: page_platform_view("retention.py"),
     "📡 Network Operations": lambda: page_platform_view("network.py"),
-    "📚 Knowledge, Inbox & Trust": lambda: page_platform_view("knowledge.py"),
+    "📚 Knowledge & Inbox": lambda: page_platform_view("knowledge.py"),
     "🛡️ Trust & Governance": lambda: page_platform_view("trust.py"),
-    "🔌 Platform REST & MCP": page_platform_services,
+    "🔌 REST & MCP": page_platform_services,
+}
+
+PROJECT_PAGES = {
     "💬 RAG Assistant": page_rag,
     "🤖 Support Chatbot": page_chatbot,
     "🗄️ Text-to-SQL Analyst": page_sql,
@@ -509,10 +511,59 @@ PAGES = {
     "⚡ Spark Lab": page_spark,
 }
 
-choice = st.sidebar.radio("TelcoNova Workbench", list(PAGES))
+PAGES = {
+    "🏠 Overview": page_overview,
+    **PLATFORM_PAGES,
+    **PROJECT_PAGES,
+}
+
+st.sidebar.subheader("TelcoNova Platform")
+def select_overview():
+    st.session_state.active_section = "overview"
+    st.session_state.active_title = "🏠 Overview"
+
+st.sidebar.button("🏠 Overview", key="overview_choice", use_container_width=True, on_click=select_overview)
+
+def select_platform():
+    st.session_state.active_section = "platform"
+    st.session_state.active_title = st.session_state.platform_choice
+
+platform_choice = st.sidebar.radio(
+    "Integrated pages",
+    list(PLATFORM_PAGES),
+    key="platform_choice",
+    on_change=select_platform,
+)
+
+st.sidebar.subheader("Mini-projects")
+def select_project():
+    st.session_state.active_section = "project"
+    st.session_state.active_title = st.session_state.project_choice
+
+project_choice = st.sidebar.radio(
+    "Independent demos",
+    list(PROJECT_PAGES),
+    key="project_choice",
+    on_change=select_project,
+)
+
 st.sidebar.divider()
 st.sidebar.caption("All data synthetic. LIVE pages use the model in GEN_MODEL and "
                    "may consume free-tier quota.")
+
+state = st.session_state
+if "active_section" not in state:
+    state.active_section = "overview"
+    state.active_title = "🏠 Overview"
+
+if state.active_section == "platform":
+    choice = state.active_title
+elif state.active_section == "project":
+    choice = state.active_title
+else:
+    choice = "🏠 Overview"
+    st.sidebar.caption("Showing workbench overview")
+
 def show_page(title):
     """Dispatch a sidebar selection to its Streamlit view."""
     PAGES[title]()

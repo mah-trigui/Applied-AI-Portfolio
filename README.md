@@ -1,6 +1,6 @@
 # Applied AI Portfolio — TelcoNova
 
-![TelcoNova AI Workbench — one Streamlit interface for all 15 applications](web%20interface.jpg)
+![TelcoNova AI Workbench — integrated platform and 15 mini-project applications](web%20interface.png)
 
 *The web interface above brings together every proof of concept in this repository.
 All data is synthetic and belongs to **TelcoNova**, a fictive telecom operator —

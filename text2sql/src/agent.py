@@ -18,6 +18,9 @@ import json
 import pathlib
 import re
 import duckdb
+import sqlglot
+from sqlglot import exp
+from sqlglot.errors import SqlglotError
 from shared.embeddings import embed
 from shared.llm_client import chat
 
@@ -75,20 +78,35 @@ def _clean_sql(text):
 
 
 def guard(sql):
-    """Return (ok, reason). Only a single SELECT/WITH statement may pass."""
-    import sqlparse
-    stmts = [s for s in sqlparse.parse(sql) if str(s).strip() not in ("", ";")]
-    if len(stmts) != 1:
-        return False, "more than one statement"
-    txt = stmts[0]
-    first = (txt.token_first(skip_cm=True) or type("x", (), {"ttype": None, "value": ""}))
-    head = str(first.value).upper()
-    if head not in ("SELECT", "WITH"):
-        return False, f"statement starts with {head!r}, only SELECT/WITH allowed"
-    banned = re.search(r"\b(INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|ATTACH|COPY|INSTALL|LOAD|PRAGMA|SET)\b",
-                       sql, re.IGNORECASE)
-    if banned:
-        return False, f"banned keyword {banned.group(0)!r}"
+    """AST-based read guard: allow one SELECT, but no state-changing nodes or external tables."""
+    try:
+        statements = [tree for tree in sqlglot.parse(sql, read="duckdb") if tree is not None]
+    except SqlglotError as exc:
+        return False, f"unparseable SQL: {str(exc)[:120]}"
+    if len(statements) != 1:
+        return False, "exactly one statement is allowed"
+
+    tree = statements[0]
+    forbidden = (exp.Insert, exp.Update, exp.Delete, exp.Drop, exp.Create, exp.Alter,
+                  exp.Command, exp.Copy, exp.Pragma, exp.Set, exp.Merge, exp.TruncateTable,
+                  exp.Attach, exp.Detach, exp.Grant)
+    if not isinstance(tree, exp.Query) or tree.find(*forbidden) or tree.find(exp.Into):
+        return False, "only read-only SELECT queries are allowed"
+
+    ctes = {cte.alias_or_name.lower() for cte in tree.find_all(exp.CTE)}
+    allowed_tables = set(TABLE_DOCS)
+    for table in tree.find_all(exp.Table):
+        name = table.name.lower()
+        if table.args.get("db") or table.args.get("catalog"):
+            return False, "schema-qualified names are not allowed"
+        if name not in allowed_tables and name not in ctes:
+            return False, f"table not allowed: {name}"
+
+    forbidden_prefixes = ("read_", "glob", "getenv", "scan_", "duckdb_", "pragma_", "load_extension")
+    for function in tree.find_all(exp.Func):
+        name = (function.name if isinstance(function, exp.Anonymous) else function.sql_name()).lower()
+        if any(name.startswith(prefix) or name.endswith(prefix) for prefix in forbidden_prefixes):
+            return False, f"function not allowed: {name}"
     return True, ""
 
 

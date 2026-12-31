@@ -6,7 +6,7 @@ Uses only generated TelcoNova sample data."""
 # Portfolio code: llm_eval/tests/test_eval.py
 import pytest
 from llm_eval.src.judge import _extract_json, gold_text
-from llm_eval.src.stats import bootstrap_ci, paired_diff, mcnemar
+from llm_eval.src.stats import bootstrap_ci, paired_diff, mcnemar, human_judge_agreement
 from llm_eval.src.perturb import mutate
 
 
@@ -71,3 +71,17 @@ def test_mcnemar_symmetric_not_significant():
     left_v = [1, 0, 1, 0]
     right_v = [0, 1, 1, 0]
     assert mcnemar(left_v, right_v)["p"] > 0.5
+
+
+def test_kappa_requires_both_human_classes():
+    got = human_judge_agreement([1, 1, 1], [1, 1, 1])
+    assert got["raw_agreement"] == 1.0
+    assert got["kappa"] is None
+    assert got["ci"] is None
+
+
+def test_kappa_reports_agreement_and_interval():
+    got = human_judge_agreement([1, 1, 1, 0, 0, 0], [1, 1, 0, 0, 0, 1])
+    assert got["n"] == 6
+    assert got["raw_agreement"] == 0.667
+    assert got["kappa"] is not None

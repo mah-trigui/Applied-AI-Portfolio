@@ -89,7 +89,7 @@ def page_rag():
     query_txt = st.text_input("Question", "What was the SME churn rate in March 2025?",
                       key="rag_q")
     names = list(VARIANTS)
-    default = names.index("v8_two_hop_k4") if "v8_two_hop_k4" in names else 0
+    default = names.index("v9_hybrid_rerank_k4") if "v9_hybrid_rerank_k4" in names else 0
     variant = st.selectbox("Retrieval variant", names, index=default)
     if st.button("Ask", type="primary", key="rag_go") and query_txt:
         with st.spinner("Retrieving and answering..."):
@@ -97,6 +97,12 @@ def page_rag():
         st.markdown(f"**{got['answer']}**")
         if got["cited"]:
             st.caption("Citations: " + ", ".join(f"`{c}`" for c in got["cited"]))
+        if got.get("unknown_citations") or got.get("unsupported_numbers"):
+            st.warning("Grounding check: " +
+                       ("unknown citations: " + ", ".join(got["unknown_citations"]) + "; "
+                        if got["unknown_citations"] else "") +
+                       ("unsupported numbers: " + ", ".join(got["unsupported_numbers"])
+                        if got["unsupported_numbers"] else ""))
         c1, c2, c3 = st.columns(3)
         c1.metric("Latency", f"{got['latency_s']} s")
         c2.metric("Prompt tokens", got["prompt_tokens"])

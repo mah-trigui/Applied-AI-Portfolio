@@ -13,6 +13,7 @@ an interval: with n=25 the 95% CI is roughly +/- 13 points. This module adds
 Uses only generated TelcoNova sample data."""
 # Portfolio code: llm_eval/src/stats.py
 import numpy as np
+from sklearn.metrics import cohen_kappa_score
 
 
 def bootstrap_ci(values, n_boot=10000, alpha=0.05, seed=42):
@@ -58,3 +59,28 @@ def mcnemar(a, b):
     top_k = min(n01, n10)
     loc = min(1.0, 2 * sum(comb(cnt, i) for i in range(top_k + 1)) / 2 ** cnt)
     return dict(n01=n01, n10=n10, p=round(loc, 4))
+
+
+def human_judge_agreement(human_labels, judge_labels, n_boot=1000, seed=42):
+    """Return agreement and Cohen's kappa without claiming kappa from degenerate labels."""
+    human = np.asarray(human_labels, dtype=int)
+    judge = np.asarray(judge_labels, dtype=int)
+    mask = ~np.isnan(human) & ~np.isnan(judge)
+    human, judge = human[mask], judge[mask]
+    out = dict(n=int(len(human)), raw_agreement=None, kappa=None, ci=None)
+    if not len(human):
+        return out
+    out["raw_agreement"] = round(float((human == judge).mean()), 3)
+    if len(set(human)) < 2 or len(set(judge)) < 2:
+        return out
+    out["kappa"] = round(float(cohen_kappa_score(human, judge)), 3)
+    sampler = np.random.default_rng(seed)
+    values = []
+    for _ in range(n_boot):
+        indices = sampler.integers(0, len(human), len(human))
+        if len(set(human[indices])) < 2 or len(set(judge[indices])) < 2:
+            continue
+        values.append(cohen_kappa_score(human[indices], judge[indices]))
+    if values:
+        out["ci"] = [round(float(x), 3) for x in np.percentile(values, [2.5, 97.5])]
+    return out

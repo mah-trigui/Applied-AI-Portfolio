@@ -31,6 +31,7 @@ text2sql/data/*.duckdb*
 forecast_copilot/data/
 image_triage/data/
 site_quality/data/sites.csv
+site_quality/data/
 embedding_features/data/
 spark_lab/data/
 finetune/results_api.jsonl

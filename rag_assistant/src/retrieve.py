@@ -119,6 +119,36 @@ def two_hop(question, chunker, k, idtok=True):
     return _unique_chunks(hops + joined, k + 2)
 
 
+@lru_cache(maxsize=1)
+def _cross_encoder():
+    try:
+        from sentence_transformers import CrossEncoder
+        return CrossEncoder("cross-encoder/ms-marco-MiniLM-L6-v2")
+    except Exception:
+        return None
+
+
+def reranked_hybrid_search(question, chunker, k, pool=20, idtok=True):
+    """Hybrid retrieval followed by cross-encoder reranking and document diversity."""
+    candidates = hybrid_search(question, chunker, pool, idtok=idtok)
+    reranker = _cross_encoder()
+    if reranker is None:
+        return candidates[:k]
+    scores = reranker.predict([(question, item["text"]) for item in candidates],
+                              show_progress_bar=False)
+    ranked = sorted(zip(candidates, scores), key=lambda pair: pair[1], reverse=True)
+    kept, seen = [], set()
+    for item, score in ranked:
+        doc_id = item["doc_id"]
+        if seen.intersection([doc_id]) and sum(c["doc_id"] == doc_id for c in kept) >= 2:
+            continue
+        seen.add(doc_id)
+        kept.append(dict(item, score=round(float(score), 4)))
+        if len(kept) == k:
+            break
+    return kept
+
+
 VARIANTS = {
     "v1_fixed_k4": dict(chunker="fixed", k=4),
     "v2_sections_k4": dict(chunker="sections", k=4),
@@ -129,12 +159,15 @@ VARIANTS = {
     "v6_hybrid_rewrite_k4": dict(chunker="sections", k=4, hybrid=True, rewrite=True),
     "v7_hybrid_idtok_k4": dict(chunker="sections", k=4, hybrid=True, idtok=True),
     "v8_two_hop_k4": dict(chunker="sections", k=4, two_hop=True),
+    "v9_hybrid_rerank_k4": dict(chunker="sections", k=4, hybrid=True, idtok=True, rerank=True),
 }
 
 
 def search(question: str, variant: str):
     cfg = VARIANTS[variant]
     ask = rewrite_query(question) if cfg.get("rewrite") else question
+    if cfg.get("rerank"):
+        return reranked_hybrid_search(ask, cfg["chunker"], cfg["k"], idtok=cfg.get("idtok", False))
     if cfg.get("two_hop"):
         return two_hop(ask, cfg["chunker"], cfg["k"])
     if cfg.get("hybrid"):
